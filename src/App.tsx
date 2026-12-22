@@ -1,7 +1,7 @@
 import { InstallAppButton } from "./components/InstallAppButton";
 import React, { useEffect, useState, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { Home, Flame, Heart, Clock, User, Coins, IndianRupee, PhoneIncoming, PhoneOff, Share2 } from 'lucide-react';
+import { Home, Flame, Heart, Radio, Clock, User, Coins, IndianRupee, PhoneIncoming, PhoneOff, Share2 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import type { Profile } from './lib/supabase';
 import { useProfile } from './lib/hooks';
@@ -10,6 +10,7 @@ import ProfileSetup from './components/ProfileSetup';
 import HomeConnect from './components/HomeConnect';
 import Discover from './components/Discover';
 import Recents from './components/Recents';
+import ClubsAndGames from './components/ClubsAndGames';
 import Matches, { type MatchWithProfile } from './components/Matches';
 import Chat from './components/Chat';
 import LiveCallRoom from './components/LiveCallRoom';
@@ -17,7 +18,7 @@ import WalletModal from './components/WalletModal';
 import AdminPanel from './components/AdminPanel';
 import { Avatar, Spinner } from './components/ui';
 
-type Tab = 'home' | 'discover' | 'matches' | 'recents' | 'profile';
+type Tab = 'home' | 'discover' | 'clubs' | 'matches' | 'recents' | 'profile';
 type ExtendedProfile = Profile & { coins?: number; earnings?: number; referral_code?: string; referred_by?: string | null; last_daily_claim?: string | null };
 type IncomingCall = { id: string; caller_name: string; call_type: 'voice' | 'video'; room_id: string };
 
@@ -136,6 +137,7 @@ export default function App() {
             {tab === 'home' && <HomeConnect me={ext} onProfileUpdated={refreshProfile} onOpenWallet={() => setShowWallet(true)} onStartDirectChat={handleDirectChat} />}
             {tab === 'discover' && <Discover me={profile} />}
             {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} />}
+        {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} />}
         {tab === 'recents' && <Recents me={profile} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
             {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onDone={() => { refreshProfile(); setTab('home'); }} />}
             {tab === 'profile' && (
@@ -154,7 +156,7 @@ export default function App() {
             )}
           </main>
           <nav className="safe-bottom flex border-t bg-white">
-            {([{ id: 'home', label: 'Home', icon: Home }, { id: 'discover', label: 'Discover', icon: Flame }, { id: 'matches', label: 'Connect', icon: Heart }, { id: 'recents', label: 'Recents', icon: Clock }, { id: 'profile', label: 'Profile', icon: User }] as const).map(({ id, label, icon: Icon }) => (
+            {([{ id: 'home', label: 'Home', icon: Home }, { id: 'discover', label: 'Discover', icon: Flame }, { id: 'matches', label: 'Connect', icon: Heart }, { id: 'clubs', label: 'Clubs', icon: Radio }, { id: 'recents', label: 'Recents', icon: Clock }, { id: 'profile', label: 'Profile', icon: User }] as const).map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => setTab(id)} className={`flex flex-1 flex-col items-center py-2.5 text-[11px] font-extrabold ${tab === id ? 'text-rose-600' : 'text-slate-400'}`}><Icon className="h-5 w-5" />{label}</button>
             ))}
           </nav>
