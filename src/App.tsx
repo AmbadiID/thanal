@@ -25,6 +25,7 @@ type IncomingCall = { id: string; caller_name: string; call_type: 'voice' | 'vid
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
   const [tab, setTab] = useState<Tab>('home');
   const [activeChat, setActiveChat] = useState<MatchWithProfile | null>(null);
   const [showWallet, setShowWallet] = useState(false);
@@ -95,6 +96,20 @@ export default function App() {
   if (!session) return <Auth onSignedIn={() => supabase.auth.getSession().then(({ data }) => setSession(data.session))} />;
   if (!profile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={null} onDone={refreshProfile} />;
 
+  useEffect(() => {
+    if (!profile?.id) return;
+    const ch = supabase.channel("thanal-presence", { config: { presence: { key: profile.id } } });
+    ch.on("presence", { event: "sync" }, () => {
+      const state = ch.presenceState();
+      setOnlineUsers(Object.keys(state));
+    }).subscribe(async (status) => {
+      if (status === "SUBSCRIBED") {
+        await ch.track({ online_at: new Date().toISOString() });
+      }
+    });
+    return () => { supabase.removeChannel(ch); };
+  }, [profile?.id]);
+
   const ext = profile as ExtendedProfile;
   const isMan = ext.gender === 'man';
 
@@ -138,7 +153,7 @@ export default function App() {
             {tab === 'discover' && <Discover me={profile} />}
             {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} />}
         {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} />}
-        {tab === 'recents' && <Recents me={profile} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
+        {tab === 'recents' && <Recents me={profile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
             {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onOpenWallet={() => setShowWallet(true)} onDone={() => { refreshProfile(); setTab('home'); }} />}
             {tab === 'profile' && (
               <div className="mt-4 text-center">

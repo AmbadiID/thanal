@@ -17,10 +17,12 @@ type RecentUser = {
 
 export default function Recents({
   me,
+  onlineIds = [],
   onRandomConnect,
   onOpenChat,
 }: {
   me: Profile;
+  onlineIds?: string[];
   onRandomConnect: () => void;
   onOpenChat: (match: any) => void;
 }) {
@@ -69,7 +71,7 @@ export default function Recents({
               district: p.district || 'Kerala',
               photo_url: p.photo_url,
               timeLabel: dt,
-              isOnline: idx % 2 === 0,
+              isOnline: onlineIds.includes(p.id),
               isFriend: true,
               matchRow: { ...r, profile: p },
             });
@@ -85,7 +87,7 @@ export default function Recents({
               district: p.district || 'Kerala',
               photo_url: p.photo_url,
               timeLabel: 'Yesterday',
-              isOnline: idx % 3 === 0,
+              isOnline: onlineIds.includes(p.id),
               isFriend: otherIds.includes(p.id),
             });
           }
@@ -101,7 +103,7 @@ export default function Recents({
     return () => {
       cancelled = true;
     };
-  }, [me.id]);
+  }, [me.id, onlineIds.join(",")]);
 
   const handleAddFriend = async (user: RecentUser) => {
     if (user.isFriend && user.matchRow) {
