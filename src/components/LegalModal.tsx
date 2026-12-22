@@ -139,8 +139,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <p>ആപ്പിലെ ഉള്ളടക്കത്തെക്കുറിച്ചോ പെയ്മെന്റുകളെക്കുറിച്ചോ പരാതികളുണ്ടെങ്കിൽ താഴെ പറയുന്ന വിലാസത്തിൽ ബന്ധപ്പെടുക (പ്രവർത്തി സമയം: തിങ്കൾ - വെള്ളി, 10:30 AM - 01:00 PM):</p>
               <div className="rounded-xl bg-slate-50 p-4 text-xs font-medium text-slate-800 space-y-1">
                 <p><strong>Grievance Officer:</strong> Support & Safety Team</p>
-                <p><strong>Email:</strong> grievance@thanalapp.in</p>
-                <p><strong>Law Enforcement / Nodal Officer:</strong> nodal@thanalapp.in</p>
+                <p><strong>Email:</strong> Thanalapp484@gmail.com</p>
+                <p><strong>Law Enforcement / Nodal Officer:</strong> Thanalapp484@gmail.com</p>
                 <p><strong>മറുപടി സമയം:</strong> പരാതി ലഭിച്ച് 24 മണിക്കൂറിനുള്ളിൽ മറുപടി നൽകുകയും 15 ദിവസത്തിനുള്ളിൽ പരിഹരിക്കുകയും ചെയ്യും.</p>
               </div>
             </div>
