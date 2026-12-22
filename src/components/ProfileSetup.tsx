@@ -8,16 +8,33 @@ import { uploadProfilePhoto } from '../lib/hooks';
 import { Chip, Field, inputClass } from './ui';
 import { LiveSelfieVerification } from './LiveSelfieVerification';
 type Errors = Partial<Record<'name' | 'age' | 'photo' | 'form', string>>;
+const FREE_AVATARS = [
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+];
+
 export default function ProfileSetup({
   userId,
   email,
   existing,
   onDone,
+  onOpenWallet,
 }: {
   userId: string;
   email: string;
   existing: Profile | null;
   onDone: () => void;
+  onOpenWallet?: () => void;
 }) {
   const [name, setName] = useState(existing?.name ?? '');
   const [age, setAge] = useState(existing?.age ? String(existing.age) : '');
@@ -28,6 +45,7 @@ export default function ProfileSetup({
   const [interests, setInterests] = useState<string[]>(existing?.interests ?? []);
   const [photoUrl, setPhotoUrl] = useState<string | null>(existing?.photo_url ?? null);
   const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoUnlocked, setPhotoUnlocked] = useState<boolean>(Boolean((existing as any)?.photo_unlocked || ((existing as any)?.earnings ?? 0) >= 99));
   const [busy, setBusy] = useState(false);
   const [isSelfieVerified, setIsSelfieVerified] = useState(Boolean(existing));
 
@@ -118,7 +136,22 @@ export default function ProfileSetup({
           <div className="flex flex-col items-center gap-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-rose-100">
             <button
               type="button"
-              onClick={() => fileRef.current?.click()}
+              onClick={async () => {
+              if (photoUnlocked) {
+                fileRef.current?.click();
+                return;
+              }
+              const bal = Number((existing as any)?.earnings ?? 0);
+              if (bal >= 99) {
+                await supabase.from("profiles").update({ earnings: bal - 99 }).eq("id", userId);
+                setPhotoUnlocked(true);
+                fileRef.current?.click();
+              } else if (onOpenWallet) {
+                onOpenWallet();
+              } else {
+                alert("Real Photo Upload is a VIP feature! Please add ₹99 to your wallet to unlock.");
+              }
+            }}
               className="group relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-rose-200 transition hover:ring-rose-400"
             >
               {photoUrl ? (
