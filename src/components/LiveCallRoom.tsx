@@ -1,28 +1,36 @@
-import React, { useEffect, useState } from 'react';
-import { PhoneOff, Video, Mic, MicOff, Flower2, Coins } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Mic, MicOff, PhoneOff, Video, VideoOff, Coins, Sparkles } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 interface LiveCallRoomProps {
   roomId: string;
   userId: string;
-  userName: string;
-  callType: string;
+  userName?: string;
+  callType: 'voice' | 'video' | 'audio';
   onLeave: () => void;
 }
 
-export default function LiveCallRoom({
-  roomId,
-  userId,
-  userName,
-  callType,
-  onLeave,
-}: LiveCallRoomProps) {
+const ICE_SERVERS = {
+  iceServers: [
+    { urls: 'stun:https://google.com' },
+    { urls: 'stun:https://google.com' },
+  ],
+};
+
+export default function LiveCallRoom({ roomId, userId, userName, callType, onLeave }: LiveCallRoomProps) {
   const [seconds, setSeconds] = useState(0);
   const [muted, setMuted] = useState(false);
+  const [camOff, setCamOff] = useState(false);
   const [earnedRoses, setEarnedRoses] = useState(0);
   const [spentCoins, setSpentCoins] = useState(0);
   const [userGender, setUserGender] = useState<string | null>(null);
-  const [statusText, setStatusText] = useState('Connected');
+  const [statusText, setStatusText] = useState('Connecting...');
+
+  const localVideoRef = useRef<HTMLVideoElement | null>(null);
+  const remoteVideoRef = useRef<HTMLVideoElement | null>(null);
+  const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
+  const localStreamRef = useRef<MediaStream | null>(null);
+  const pcRef = useRef<RTCPeerConnection | null>(null);
 
   const isVideo = callType === 'video';
   const intervalSec = isVideo ? 15 : 10;
@@ -30,121 +38,150 @@ export default function LiveCallRoom({
   const coinCost = isVideo ? 6 : 2;
 
   useEffect(() => {
-    const fetchProfile = async () => {
-      if (!userId) return;
-      const { data } = await supabase
-        .from('profiles')
-        .select('gender')
-        .eq('id', userId)
-        .single();
+    if (!userId) return;
+    supabase.from('profiles').select('gender').eq('id', userId).single().then(({ data }) => {
       if (data) setUserGender(data.gender);
-    };
-    fetchProfile();
+    });
   }, [userId]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setSeconds((prev) => prev + 1);
-    }, 1000);
+    let active = true;
+    const pc = new RTCPeerConnection(ICE_SERVERS);
+    pcRef.current = pc;
+    const channel = supabase.channel(`webrtc-room-${roomId}`, { config: { broadcast: { self: false } } });
 
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (seconds === 0 || seconds % intervalSec !== 0) return;
-
-    const updateWallet = async () => {
-      if (!userId) return;
-      const { data: prof } = await supabase
-        .from('profiles')
-        .select('coins, earnings')
-        .eq('id', userId)
-        .single();
-
-      const currentCoins = prof?.coins ?? 0;
-      const currentRoses = prof?.earnings ?? 0;
-
-      if (userGender === 'woman') {
-        const newRoses = currentRoses + roseRate;
-        await supabase
-          .from('profiles')
-          .update({ earnings: newRoses })
-          .eq('id', userId);
-        setEarnedRoses((prev) => prev + roseRate);
-      } else {
-        if (currentCoins < coinCost) {
-          setStatusText('Coins തീർന്നു! കോൾ അവസാനിക്കുന്നു...');
-          setTimeout(() => onLeave(), 1500);
-          return;
-        }
-        const newCoins = currentCoins - coinCost;
-        await supabase
-          .from('profiles')
-          .update({ coins: newCoins })
-          .eq('id', userId);
-        setSpentCoins((prev) => prev + coinCost);
-      }
+    pc.onicecandidate = (e) => {
+      if (e.candidate) channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, candidate: e.candidate } });
+    };
+    pc.ontrack = (e) => {
+      const [remoteStream] = e.streams;
+      if (!remoteStream) return;
+      setStatusText('Connected • Live');
+      if (remoteVideoRef.current) remoteVideoRef.current.srcObject = remoteStream;
+      if (remoteAudioRef.current) remoteAudioRef.current.srcObject = remoteStream;
+    };
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState === 'connected') setStatusText('Connected • Live');
     };
 
-    updateWallet();
-  }, [seconds, intervalSec, roseRate, coinCost, userGender, userId, onLeave]);
+    (async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo ? { facingMode: 'user' } : false });
+        if (!active) { stream.getTracks().forEach((t) => t.stop()); return; }
+        localStreamRef.current = stream;
+        if (localVideoRef.current) localVideoRef.current.srcObject = stream;
+        stream.getTracks().forEach((track) => pc.addTrack(track, stream));
+      } catch {
+        setStatusText('Mic/Camera permission needed');
+      }
 
-  const formatTime = (totalSec: number) => {
-    const mins = Math.floor(totalSec / 60).toString().padStart(2, '0');
-    const secs = (totalSec % 60).toString().padStart(2, '0');
-    return `${mins}:${secs}`;
+      channel.on('broadcast', { event: 'signal' }, async ({ payload }) => {
+        if (!payload || payload.sender === userId) return;
+        try {
+          if (payload.ready) {
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, sdp: pc.localDescription } });
+          } else if (payload.sdp) {
+            await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+            if (payload.sdp.type === 'offer') {
+              const answer = await pc.createAnswer();
+              await pc.setLocalDescription(answer);
+              channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, sdp: pc.localDescription } });
+            }
+          } else if (payload.candidate) {
+            await pc.addIceCandidate(new RTCIceCandidate(payload.candidate));
+          }
+        } catch {}
+      }).subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          setStatusText('Waiting for partner...');
+          channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, ready: true } });
+        }
+      });
+    })();
+
+    return () => {
+      active = false;
+      localStreamRef.current?.getTracks().forEach((t) => t.stop());
+      pc.close();
+      supabase.removeChannel(channel);
+    };
+  }, [roomId, userId, isVideo]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSeconds((prev) => {
+        const next = prev + 1;
+        if (next % intervalSec === 0) {
+          if (userGender === 'female') setEarnedRoses((r) => r + roseRate);
+          else setSpentCoins((c) => c + coinCost);
+        }
+        return next;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [intervalSec, roseRate, coinCost, userGender]);
+
+  const toggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    localStreamRef.current?.getAudioTracks().forEach((t) => { t.enabled = !next; });
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-slate-950 p-6 text-white">
-      <div className="mt-8 flex flex-col items-center text-center">
-        <span className="rounded-full bg-rose-500/20 px-4 py-1 text-xs font-semibold text-rose-400">
-          {isVideo ? 'Live Video Call' : 'Live Audio Call'} • {statusText}
-        </span>
-        <h2 className="mt-4 text-2xl font-bold">{userName || 'Thanal User'}</h2>
-        <p className="mt-1 font-mono text-lg text-slate-300">{formatTime(seconds)}</p>
+  const toggleCamera = () => {
+    const next = !camOff;
+    setCamOff(next);
+    localStreamRef.current?.getVideoTracks().forEach((t) => { t.enabled = !next; });
+  };
 
-        <div className="mt-4 flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2 text-xs font-semibold">
-          {userGender === 'woman' ? (
-            <span className="flex items-center gap-1.5 text-yellow-400">
-              <Flower2 className="h-4 w-4" />
-              ലഭിച്ച Roses: +{earnedRoses} ({intervalSec}s = {roseRate} Rose)
-            </span>
+  const handleEndCall = () => {
+    localStreamRef.current?.getTracks().forEach((t) => t.stop());
+    pcRef.current?.close();
+    onLeave();
+  };
+
+  const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const secs = String(seconds % 60).padStart(2, '0');
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-slate-950 text-white p-6">
+      <audio ref={remoteAudioRef} autoPlay playsInline />
+      <div className="z-10 flex flex-col items-center gap-2 mt-4">
+        <span className="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-4 py-1 text-xs font-bold text-emerald-300">
+          {statusText} • {mins}:{secs}
+        </span>
+        <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-amber-300">
+          {userGender === 'female' ? (
+            <><Sparkles className="h-3.5 w-3.5" /><span>Earned Roses: {earnedRoses}</span></>
           ) : (
-            <span className="flex items-center gap-1.5 text-amber-400">
-              <Coins className="h-4 w-4" />
-              ചെലവായ Coins: {spentCoins} ({intervalSec}s = {coinCost} Coins)
-            </span>
+            <><Coins className="h-3.5 w-3.5" /><span>Coins: {spentCoins} ({intervalSec}s = {coinCost} Coins)</span></>
           )}
         </div>
       </div>
 
-      <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-4 border-rose-500/40 bg-slate-900 shadow-2xl">
-        {isVideo ? (
-          <Video className="h-16 w-16 text-rose-400 animate-pulse" />
-        ) : (
-          <div className="text-5xl font-extrabold text-rose-500">
-            {(userName || 'T')[0].toUpperCase()}
+      {isVideo ? (
+        <div className="relative w-full max-w-md flex-1 my-4 overflow-hidden rounded-3xl border-2 border-rose-500/40 bg-slate-900 shadow-2xl">
+          <video ref={remoteVideoRef} autoPlay playsInline className="h-full w-full object-cover" />
+          <div className="absolute bottom-3 right-3 h-32 w-24 overflow-hidden rounded-2xl border-2 border-white/70 bg-slate-800 shadow-lg">
+            <video ref={localVideoRef} autoPlay muted playsInline className="h-full w-full object-cover scale-x-[-1]" />
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-4 border-rose-500/40 bg-slate-900 shadow-2xl">
+          <div className="text-5xl font-extrabold text-rose-500">{(userName || 'T')[0].toUpperCase()}</div>
+        </div>
+      )}
 
-      <div className="mb-8 flex items-center gap-6">
-        <button
-          type="button"
-          onClick={() => setMuted(!muted)}
-          className={`rounded-full p-4 transition ${
-            muted ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'
-          }`}
-        >
+      <div className="z-10 mb-6 flex items-center gap-5">
+        <button type="button" onClick={toggleMute} className={`rounded-full p-4 transition ${muted ? 'bg-amber-500 text-slate-950' : 'bg-white/15 text-white'}`}>
           {muted ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
         </button>
-
-        <button
-          type="button"
-          onClick={onLeave}
-          className="flex items-center gap-2 rounded-full bg-red-600 px-8 py-4 font-bold text-white shadow-lg hover:bg-red-700"
-        >
+        {isVideo && (
+          <button type="button" onClick={toggleCamera} className={`rounded-full p-4 transition ${camOff ? 'bg-amber-500 text-slate-950' : 'bg-white/15 text-white'}`}>
+            {camOff ? <VideoOff className="h-6 w-6" /> : <Video className="h-6 w-6" />}
+          </button>
+        )}
+        <button type="button" onClick={handleEndCall} className="flex items-center gap-2 rounded-full bg-red-600 px-8 py-4 font-bold text-white shadow-lg">
           <PhoneOff className="h-6 w-6" /> End Call
         </button>
       </div>
