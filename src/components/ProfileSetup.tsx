@@ -1,3 +1,4 @@
+import LegalModal, { type LegalTab } from './LegalModal';
 import React, { useRef, useState } from 'react';
 import { Camera, Check, Loader2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -23,6 +24,7 @@ export default function ProfileSetup({
   const [gender, setGender] = useState<Profile['gender'] | ''>(existing?.gender ?? '');
   const [district, setDistrict] = useState(existing?.district ?? '');
   const [bio, setBio] = useState(existing?.bio ?? '');
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [interests, setInterests] = useState<string[]>(existing?.interests ?? []);
   const [photoUrl, setPhotoUrl] = useState<string | null>(existing?.photo_url ?? null);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -279,6 +281,15 @@ export default function ProfileSetup({
             {existing ? 'Save changes' : 'Start swiping'}
           </button>
         </form>
+        <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-slate-500">
+          <button type="button" onClick={() => setLegalTab("terms")} className="hover:text-rose-500 underline">Terms</button>
+          <button type="button" onClick={() => setLegalTab("privacy")} className="hover:text-rose-500 underline">Privacy Policy</button>
+          <button type="button" onClick={() => setLegalTab("guidelines")} className="hover:text-rose-500 underline">Guidelines</button>
+          <button type="button" onClick={() => setLegalTab("safety")} className="hover:text-rose-500 underline">Safety</button>
+          <button type="button" onClick={() => setLegalTab("refund")} className="hover:text-rose-500 underline">Refund Policy</button>
+          <button type="button" onClick={() => setLegalTab("contact")} className="hover:text-rose-500 underline">Contact Us</button>
+        </div>
+        {legalTab && <LegalModal tab={legalTab} onSelectTab={setLegalTab} onClose={() => setLegalTab(null)} />}
       </div>
     </div>
   );
