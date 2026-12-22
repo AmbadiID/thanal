@@ -49,6 +49,7 @@ export default function ProfileSetup({
       return;
     }
     setPhotoBusy(true);
+      setPhotoUrl(URL.createObjectURL(file));
     setErrors((e) => ({ ...e, photo: undefined }));
     try {
       const url = await uploadProfilePhoto(userId, file);
@@ -121,7 +122,7 @@ export default function ProfileSetup({
               className="group relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-rose-200 transition hover:ring-rose-400"
             >
               {photoUrl ? (
-                <img src={photoUrl} alt="Profile" className="h-full w-full object-cover" />
+                <img src={photoUrl} alt="Profile" onError={() => setPhotoUrl(null)} className="h-full w-full object-cover" />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-rose-100">
                   <Camera className="h-9 w-9 text-rose-400" />

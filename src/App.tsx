@@ -127,7 +127,7 @@ export default function App() {
           <header className="flex items-center justify-between border-b border-rose-100 bg-white px-4 py-2.5">
             <div className="flex items-center gap-2"><button onClick={() => setTab('profile')}><Avatar src={ext.photo_url} name={ext.name} size="sm" /></button><img src="/logo.png" alt="Thanal" className="h-7 w-7 rounded-lg object-cover shadow-sm" /><span className="text-lg font-black text-rose-600">Thanal</span></div>
             <div className="flex items-center gap-2">
-              <button onClick={handleShareApp} className="flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1.5 text-xs font-extrabold text-rose-600"><Share2 className="h-3.5 w-3.5" /><span>Invite +50</span></button>
+              <button onClick={() => setTab('profile')} className="flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1.5 text-xs font-extrabold text-rose-600"><User className="h-3.5 w-3.5" /><span>Profile</span></button>
               <button onClick={() => setShowWallet(true)} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold ${isMan ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
                 {isMan ? <><Coins className="h-4 w-4 text-amber-500" /><span>{ext.coins ?? 0} +</span></> : <><IndianRupee className="h-3.5 w-3.5" /><span>{(ext.earnings ?? 0).toFixed(2)}</span></>}
               </button>
