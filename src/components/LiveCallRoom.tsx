@@ -57,8 +57,8 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, onLea
       const [remoteStream] = e.streams;
       if (!remoteStream) return;
       setStatusText('Connected • Live');
-      if (remoteVideoRef.current) remoteVideoRef.current.srcObject = remoteStream;
-      if (remoteAudioRef.current) remoteAudioRef.current.srcObject = remoteStream;
+      if (remoteVideoRef.current) { remoteVideoRef.current.srcObject = remoteStream; remoteVideoRef.current.play().catch(() => {}); }
+      if (remoteAudioRef.current) { remoteAudioRef.current.srcObject = remoteStream; remoteAudioRef.current.play().catch(() => {}); }
     };
     pc.onconnectionstatechange = () => {
       if (pc.connectionState === 'connected') setStatusText('Connected • Live');
@@ -113,7 +113,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, onLea
       setSeconds((prev) => {
         const next = prev + 1;
         if (next % intervalSec === 0) {
-          if (userGender === 'female') setEarnedRoses((r) => r + roseRate);
+          if ((userGender === 'woman' || userGender === 'female')) setEarnedRoses((r) => r + roseRate);
           else setSpentCoins((c) => c + coinCost);
         }
         return next;
