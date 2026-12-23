@@ -11,10 +11,7 @@ interface LiveCallRoomProps {
 }
 
 const ICE_SERVERS = {
-  iceServers: [
-    { urls: 'stun:https://google.com' },
-    { urls: 'stun:https://google.com' },
-  ],
+  iceServers: [{ urls: "stun:https://google.com" }, { urls: "stun:https://google.com" }],
 };
 
 export default function LiveCallRoom({ roomId, userId, userName, callType, onLeave }: LiveCallRoomProps) {
