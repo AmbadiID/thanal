@@ -7,12 +7,16 @@ interface LiveCallRoomProps {
   userId: string;
   userName?: string;
   callType: 'voice' | 'video' | 'audio';
+  receiverId?: string;
+  isCaller?: boolean;
+  onCoinsDeducted?: () => void;
   onLeave: () => void;
 }
 
 const ICE_SERVERS = { iceServers: [{ urls: "stun:twilio.com" }, { urls: "stun:cloudflare.com" }] };
 
-export default function LiveCallRoom({ roomId, userId, userName, callType, onLeave }: LiveCallRoomProps) {
+export default function LiveCallRoom({ roomId, userId, userName, callType, receiverId, isCaller, onCoinsDeducted, onLeave }: LiveCallRoomProps) {
+  const deductedRef = useRef(false);
   const [seconds, setSeconds] = useState(0);
   const [muted, setMuted] = useState(false);
   const [camOff, setCamOff] = useState(false);
@@ -51,7 +55,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, onLea
     pc.ontrack = (e) => {
       const [remoteStream] = e.streams;
       if (!remoteStream) return;
-      setStatusText('Connected • Live');
+      setStatusText('Connected • Live'); if (isCaller && receiverId && !deductedRef.current) { deductedRef.current = true; supabase.rpc('deduct_call_coins', { caller_uuid: userId, receiver_uuid: receiverId, call_type: callType === 'video' ? 'video' : 'voice' }).then(() => onCoinsDeducted?.()); }
       if (remoteVideoRef.current) { remoteVideoRef.current.srcObject = remoteStream; remoteVideoRef.current.play().catch(() => {}); }
       if (remoteAudioRef.current) { remoteAudioRef.current.srcObject = remoteStream; remoteAudioRef.current.play().catch(() => {}); }
     };
