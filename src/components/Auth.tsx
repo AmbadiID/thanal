@@ -49,7 +49,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
         });
         if (err) throw err;
       } else {
-        const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+        const { error: err } = await supabase.auth.signInWithPassword({ email, password }); if (err && err.message.includes("Invalid login")) { await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin } }); throw new Error("നിങ്ങളുടെ ഇമെയിലിലേക്ക് ഒരു Login Link അയച്ചിട്ടുണ്ട്! Gmail തുറന്ന് ആ ലിങ്കിൽ ക്ലിക്ക് ചെയ്താൽ പാസ്‌വേഡ് ഇല്ലാതെ നേരിട്ട് കയറാം."); }
         if (err) throw err;
       }
       onSignedIn();
