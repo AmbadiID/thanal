@@ -27,6 +27,15 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
     }
   }
 
+  async function handleForgotPassword() {
+    if (!email) { setError("ആദ്യം മുകളിൽ നിങ്ങളുടെ Email നൽകുക."); return; }
+    setError(null); setBusy(true);
+    const { error: err } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+    setBusy(false);
+    if (err) setError(err.message);
+    else alert("പാസ്‌വേഡ് മാറ്റാനുള്ള ലിങ്ക് നിങ്ങളുടെ ഇമെയിലിലേക്ക് അയച്ചിട്ടുണ്ട്!");
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -179,6 +188,14 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
                 className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-rose-400 focus:bg-white focus:ring-2 focus:ring-rose-200"
               />
             </div>
+
+            {mode === "signin" && (
+              <div className="text-right">
+                <button type="button" onClick={handleForgotPassword} className="text-xs font-bold text-rose-600 hover:underline">
+                  Forgot Password?
+                </button>
+              </div>
+            )}
 
             {error && (
               <p className="rounded-2xl bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-600 ring-1 ring-red-100">
