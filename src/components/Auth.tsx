@@ -59,7 +59,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
         message.includes('already registered')
           ? 'ഈ ഇമെയിൽ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട് — Sign In ചെയ്യുക.'
           : message.includes('Invalid login')
-            ? 'ഇമെയിലോ പാസ്‌വേഡോ തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.'
+            ? 'പാസ്‌വേഡ് തെറ്റാണ്! Google വഴിയാണ് അക്കൗണ്ട് തുടങ്ങിയതെങ്കിൽ മുകളിലെ Continue with Google അമർത്തുക, അല്ലെങ്കിൽ Forgot Password അമർത്തി പാസ്‌വേഡ് മാറ്റുക.'
             : message,
       );
     } finally {
@@ -192,7 +192,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
             {mode === "signin" && (
               <div className="text-right">
                 <button type="button" onClick={handleForgotPassword} className="text-xs font-bold text-rose-600 hover:underline">
-                  Forgot Password?
+                  Set / Forgot Password?
                 </button>
               </div>
             )}
