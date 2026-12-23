@@ -25,6 +25,8 @@ type IncomingCall = { id: string; caller_name: string; call_type: 'voice' | 'vid
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 2400); return () => clearTimeout(t); }, []);
   const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
   const [tab, setTab] = useState<Tab>('home');
   const [activeChat, setActiveChat] = useState<MatchWithProfile | null>(null);
@@ -105,6 +107,17 @@ export default function App() {
     setActiveChat({ id: `direct-${profile.id}-${target.id}`, user_a: profile.id, user_b: target.id, created_at: new Date().toISOString(), profile: target } as any);
   }
 
+  if (showSplash) return (
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-rose-600 via-pink-600 to-orange-500 text-white">
+      <div className="relative flex flex-col items-center animate-bounce">
+        <div className="flex h-28 w-28 items-center justify-center rounded-[32px] bg-white p-3 shadow-2xl ring-4 ring-white/30">
+          <img src="/logo.png" alt="Thanal" className="h-full w-full object-contain" />
+        </div>
+        <h1 className="mt-5 text-5xl font-black tracking-tight drop-shadow-md">Thanal</h1>
+        <p className="mt-2 text-sm font-semibold text-rose-100 animate-pulse">Where Malayali hearts connect...</p>
+      </div>
+    </div>
+  );
   if (!authReady || loading) return <Spinner label="Loading…" />;
   if (!session) return <Auth onSignedIn={() => supabase.auth.getSession().then(({ data }) => setSession(data.session))} />;
   if (!profile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={null} onDone={refreshProfile} />;
