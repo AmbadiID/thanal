@@ -35,7 +35,7 @@ export default function App() {
   const { profile, loading, setProfile } = useProfile(session?.user?.id);
 
   useEffect(() => {
-    if (window.location.hash && window.location.hash.includes('access_token')) {
+    if (window.location.search.includes('code=') || (window.location.hash && window.location.hash.includes('access_token'))) {
       supabase.auth.getSession().then(({ data: { session } }) => {
         if (session) {
           window.history.replaceState(null, '', window.location.pathname);
