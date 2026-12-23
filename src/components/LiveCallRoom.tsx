@@ -10,7 +10,7 @@ interface LiveCallRoomProps {
   onLeave: () => void;
 }
 
-const ICE_SERVERS = { iceServers: [{ urls: "stun:https://twilio.com" }, { urls: "stun:https://cloudflare.com" }] };
+const ICE_SERVERS = { iceServers: [{ urls: "stun:twilio.com" }, { urls: "stun:cloudflare.com" }] };
 
 export default function LiveCallRoom({ roomId, userId, userName, callType, onLeave }: LiveCallRoomProps) {
   const [seconds, setSeconds] = useState(0);
