@@ -3,6 +3,7 @@ import { Radio, Users, Sparkles, Music, Coins, Gamepad2, Flame, Volume2, CheckCi
 import { supabase } from '../lib/supabase';
 import type { Profile } from '../lib/supabase';
 import { Avatar } from './ui';
+import LiveCallRoom from './LiveCallRoom';
 
 const CLUBS = [
   { id: 'star', title: 'Star Live', sub: 'Top Hosts & Celebs', tag: 'LIVE', bg: 'from-rose-500 via-pink-600 to-purple-700', icon: Sparkles },
@@ -23,9 +24,10 @@ const QUIZ = [
   { q: 'Longest river in Kerala?', opts: ['Periyar', 'Pamba', 'Chaliyar'], ans: 0 },
   { q: 'District without railway line?', opts: ['Idukki', 'Kannur', 'Kollam'], ans: 0 },
 ];
-export default function ClubsAndGames({ me, onJoinRandom }: { me: Profile; onJoinRandom: () => void }) {
+export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { me: Profile; onJoinRandom: () => void; onProfileUpdated?: () => void }) {
   const [tag, setTag] = useState('All');
   const [active, setActive] = useState<(typeof ROOMS)[0] | null>(null);
+  const [inAudioRoom, setInAudioRoom] = useState(false);
   const [coins, setCoins] = useState<number>((me as any).coins ?? 0);
   const [msg, setMsg] = useState<string | null>(null);
   const [wheelDeg, setWheelDeg] = useState(0);
@@ -40,6 +42,7 @@ export default function ClubsAndGames({ me, onJoinRandom }: { me: Profile; onJoi
     setMsg(`🎉 +${amt} Coins won in ${name}!`);
     setTimeout(() => setMsg(null), 3500);
     await supabase.from('profiles').update({ coins: next }).eq('id', me.id);
+    onProfileUpdated?.();
   };
 
   const handleSpin = () => {
@@ -71,6 +74,7 @@ export default function ClubsAndGames({ me, onJoinRandom }: { me: Profile; onJoi
 
   return (
     <div className="mx-auto max-w-md px-4 pt-3 pb-28 space-y-6">
+      {active && inAudioRoom && <LiveCallRoom roomId={`club-lounge-${active.id}`} userId={me.id} userName={me.name} callType="voice" onLeave={() => { setInAudioRoom(false); setActive(null); }} />}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-black tracking-tight text-slate-900">Thanal Vibe</h1>
@@ -177,7 +181,7 @@ export default function ClubsAndGames({ me, onJoinRandom }: { me: Profile; onJoi
                   <p className="text-[11px] font-semibold text-slate-500 mt-0.5">★ {r.rating} • {r.lang} • 🎧 {r.listeners}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => setActive(r)} className={`shrink-0 rounded-full px-4 py-2 text-xs font-black ${active?.id === r.id ? 'bg-emerald-600 text-white flex items-center gap-1' : 'bg-slate-900 text-white hover:bg-rose-600'}`}>
+              <button type="button" onClick={() => { setActive(r); setInAudioRoom(true); }} className={`shrink-0 rounded-full px-4 py-2 text-xs font-black ${active?.id === r.id ? 'bg-emerald-600 text-white flex items-center gap-1' : 'bg-slate-900 text-white hover:bg-rose-600'}`}>
                 {active?.id === r.id ? <><CheckCircle2 className="h-3.5 w-3.5" /> Live</> : 'Join'}
               </button>
             </div>

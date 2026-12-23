@@ -28,6 +28,7 @@ export default function HomeConnect({
   const [claimMsg, setClaimMsg] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState<string | null>(null);
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
+  const filteredUsers = activeRoom === "Thanal Celeb Connect" ? onlineUsers.filter((_, i) => i % 2 === 0) : activeRoom === "Love & Friendship" ? onlineUsers.filter((u) => u.gender !== me.gender) : onlineUsers;
 
   const isMan = me.gender === 'man';
 
@@ -165,12 +166,12 @@ export default function HomeConnect({
 
         {/* Horizontal Profile Cards */}
         <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-          {onlineUsers.length === 0 ? (
+          {filteredUsers.length === 0 ? (
             <div className="w-full rounded-2xl border border-dashed border-rose-200 bg-white p-6 text-center text-xs text-slate-500">
               നിലവിൽ ഓൺലൈനിലുള്ള പ്രൊഫൈലുകൾ ലോഡ് ചെയ്യുന്നു...
             </div>
           ) : (
-            onlineUsers.map((u, idx) => (
+            filteredUsers.map((u, idx) => (
               <div
                 key={u.id}
                 className="min-w-[155px] flex-shrink-0 overflow-hidden rounded-3xl border border-purple-100 bg-gradient-to-b from-purple-100/70 via-white to-white p-3 text-center shadow-sm transition hover:shadow-md"
@@ -249,7 +250,7 @@ export default function HomeConnect({
 
           <button
             type="button"
-            onClick={() => setActiveRoom('Video Call Lounge')}
+            onClick={() => { setActiveRoom('Video Call Lounge'); handleRandomConnect(); }}
             className="relative flex h-28 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 to-blue-600 p-4 text-left text-white shadow-lg shadow-indigo-500/20 transition active:scale-95"
           >
             <Video className="h-5 w-5 text-indigo-100" />
