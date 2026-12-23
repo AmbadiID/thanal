@@ -51,7 +51,7 @@ export const LiveSelfieVerification: React.FC<LiveSelfieVerificationProps> = ({
         const MODEL_URL = CDN_BASE + '@vladmandic/face-api/model';
         await Promise.all([
           faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-          faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+          faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL),
           faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
           faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL),
         ]);
@@ -97,8 +97,8 @@ export const LiveSelfieVerification: React.FC<LiveSelfieVerificationProps> = ({
 
     try {
       const detection = await faceapi
-        .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions())
-        .withFaceLandmarks()
+        .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.45 }))
+        .withFaceLandmarks(true)
         .withFaceDescriptor()
         .withAgeAndGender();
 

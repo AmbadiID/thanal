@@ -34,8 +34,7 @@ export default function App() {
   const [joinedCall, setJoinedCall] = useState<IncomingCall | null>(null);
   const { profile, loading, setProfile } = useProfile(session?.user?.id);
 
-   useEffect(() => {
-    // URL-ൽ access_token ഉണ്ടെങ്കിൽ അത് റീഡ് ചെയ്ത് URL ക്ലീൻ ആക്കുന്നു
+  useEffect(() => {
     if (window.location.hash && window.location.hash.includes('access_token')) {
       supabase.auth.getSession().then(({ data: { session } }) => {
         if (session) {
@@ -71,6 +70,20 @@ export default function App() {
     return () => { supabase.removeChannel(ch); };
   }, [profile?.id]);
 
+  useEffect(() => {
+    if (!profile?.id) return;
+    const ch = supabase.channel("thanal-presence", { config: { presence: { key: profile.id } } });
+    ch.on("presence", { event: "sync" }, () => {
+      const state = ch.presenceState();
+      setOnlineUsers(Object.keys(state));
+    }).subscribe(async (status) => {
+      if (status === "SUBSCRIBED") {
+        await ch.track({ online_at: new Date().toISOString() });
+      }
+    });
+    return () => { supabase.removeChannel(ch); };
+  }, [profile?.id]);
+
   function handleShareApp() {
     const code = (profile as ExtendedProfile | null)?.referral_code || '';
     const url = code ? `${window.location.origin}/?ref=${code}` : window.location.origin;
@@ -95,20 +108,6 @@ export default function App() {
   if (!authReady || loading) return <Spinner label="Loading…" />;
   if (!session) return <Auth onSignedIn={() => supabase.auth.getSession().then(({ data }) => setSession(data.session))} />;
   if (!profile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={null} onDone={refreshProfile} />;
-
-  useEffect(() => {
-    if (!profile?.id) return;
-    const ch = supabase.channel("thanal-presence", { config: { presence: { key: profile.id } } });
-    ch.on("presence", { event: "sync" }, () => {
-      const state = ch.presenceState();
-      setOnlineUsers(Object.keys(state));
-    }).subscribe(async (status) => {
-      if (status === "SUBSCRIBED") {
-        await ch.track({ online_at: new Date().toISOString() });
-      }
-    });
-    return () => { supabase.removeChannel(ch); };
-  }, [profile?.id]);
 
   const ext = profile as ExtendedProfile;
   const isMan = ext.gender === 'man';
@@ -142,7 +141,6 @@ export default function App() {
           <header className="flex items-center justify-between border-b border-rose-100 bg-white px-4 py-2.5">
             <div></div>
             <div className="flex items-center gap-2">
-              
               <button onClick={() => setShowWallet(true)} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold ${isMan ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
                 {isMan ? <><Coins className="h-4 w-4 text-amber-500" /><span>{ext.coins ?? 0} +</span></> : <><IndianRupee className="h-3.5 w-3.5" /><span>{(ext.earnings ?? 0).toFixed(2)}</span></>}
               </button>
@@ -152,15 +150,15 @@ export default function App() {
             {tab === 'home' && <HomeConnect me={ext} onProfileUpdated={refreshProfile} onOpenWallet={() => setShowWallet(true)} onStartDirectChat={handleDirectChat} />}
             {tab === 'discover' && <Discover me={profile} />}
             {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} />}
-        {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} />}
-        {tab === 'recents' && <Recents me={profile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
+            {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} />}
+            {tab === 'recents' && <Recents me={profile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
             {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onOpenWallet={() => setShowWallet(true)} onDone={() => { refreshProfile(); setTab('home'); }} />}
             {tab === 'profile' && (
               <div className="mt-4 text-center">
                 <button
                   type="button"
                   onClick={() => {
-                    const pin = window.prompt('Admin Passcode നൽകുക:');
+const pin = window.prompt('Admin Passcode നൽകുക:');
                     if (pin === 'thanal2026') setShowAdmin(true);
                   }}
                   className="text-xs text-slate-400 underline hover:text-slate-600"
