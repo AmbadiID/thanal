@@ -43,7 +43,7 @@ export function ProfileTopAndDrawer({
   return (
     <>
       <div className="sticky top-0 z-30 flex items-center justify-between bg-white/90 backdrop-blur-md px-4 py-3 border-b border-slate-200">
-        <span className="text-lg font-black text-rose-600">{T.brand} • {lang === 'ml' ? T.ml : 'EN'}</span>
+        <div></div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={onOpenWallet} className="flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-sm font-extrabold text-amber-700">
             <IndianRupee className="h-3.5 w-3.5" />{earnings}
