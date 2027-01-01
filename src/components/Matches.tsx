@@ -71,12 +71,12 @@ export default function Matches({
             <button key={f.id} type="button" onClick={() => setFilter(f.id)} className={`rounded-full px-3.5 py-1 text-xs font-bold ${filter === f.id ? 'bg-emerald-600 text-white' : 'bg-white/80 text-slate-600 border border-slate-200/70'}`}>{f.label}</button>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 p-3 text-white shadow-sm">
+        <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-amber-500 to-emerald-500 p-3 text-white shadow-sm">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20"><Gift className="h-5 w-5 text-amber-100" /></div>
             <div><p className="text-xs font-extrabold">Invite Friends & Get 25 Free Coins!</p><p className="text-[10px] text-amber-100">{'\u0d38\u0d41\u0d39\u0d43\u0d24\u0d4d\u0d24\u0d41\u0d15\u0d4d\u0d15\u0d33\u0d46 \u0d15\u0d4d\u0d37\u0d23\u0d3f\u0d15\u0d4d\u0d15\u0d42, \u0d38\u0d57\u0d1c\u0d28\u0d4d\u0d2f \u0d15\u0d4b\u0d2f\u0d3f\u0d28\u0d41\u0d15\u0d7e \u0d28\u0d47\u0d1f\u0d42!'}</p></div>
           </div>
-          <button type="button" onClick={() => onInvite?.()} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-xs font-black text-rose-600 active:scale-95">Invite</button>
+          <button type="button" onClick={() => onInvite?.()} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-xs font-black text-emerald-600 active:scale-95">Invite</button>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ export default function Matches({
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-6 text-center">
           <div className="relative mb-4 flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-100 via-teal-50 to-amber-100 shadow-inner">
             <Leaf className="h-14 w-14 text-emerald-600 animate-pulse" />
-            <span className="absolute -top-1 right-2 flex h-8 w-8 items-center justify-center rounded-2xl bg-rose-500 text-white shadow-md"><MessageCircle className="h-4 w-4" /></span>
+            <span className="absolute -top-1 right-2 flex h-8 w-8 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-md"><MessageCircle className="h-4 w-4" /></span>
             <span className="absolute bottom-1 left-2 flex h-7 w-7 items-center justify-center rounded-2xl bg-amber-400 text-slate-900 shadow-md"><Sparkles className="h-3.5 w-3.5" /></span>
           </div>
           <p className="text-base font-extrabold text-slate-800">{'\u0d06\u0d26\u0d4d\u0d2f \u0d38\u0d28\u0d4d\u0d26\u0d47\u0d36\u0d02 \u0d05\u0d2f\u0d15\u0d4d\u0d15\u0d42!'}</p>
@@ -136,12 +136,12 @@ export default function Matches({
             <button key={f.id} type="button" onClick={() => setFilter(f.id)} className={`rounded-full px-3.5 py-1 text-xs font-bold ${filter === f.id ? 'bg-emerald-600 text-white' : 'bg-white/80 text-slate-600 border border-slate-200/70'}`}>{f.label}</button>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 p-3 text-white shadow-sm">
+        <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-amber-500 to-emerald-500 p-3 text-white shadow-sm">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20"><Gift className="h-5 w-5 text-amber-100" /></div>
             <div><p className="text-xs font-extrabold">Invite Friends & Get 25 Free Coins!</p><p className="text-[10px] text-amber-100">{'\u0d38\u0d41\u0d39\u0d43\u0d24\u0d4d\u0d24\u0d41\u0d15\u0d4d\u0d15\u0d33\u0d46 \u0d15\u0d4d\u0d37\u0d23\u0d3f\u0d15\u0d4d\u0d15\u0d42, \u0d38\u0d57\u0d1c\u0d28\u0d4d\u0d2f \u0d15\u0d4b\u0d2f\u0d3f\u0d28\u0d41\u0d15\u0d7e \u0d28\u0d47\u0d1f\u0d42!'}</p></div>
           </div>
-          <button type="button" onClick={() => onInvite?.()} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-xs font-black text-rose-600 active:scale-95">Invite</button>
+          <button type="button" onClick={() => onInvite?.()} className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-xs font-black text-emerald-600 active:scale-95">Invite</button>
         </div>
       </div>
 
@@ -149,7 +149,7 @@ export default function Matches({
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-6 text-center">
           <div className="relative mb-4 flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-100 via-teal-50 to-amber-100 shadow-inner">
             <Leaf className="h-14 w-14 text-emerald-600 animate-pulse" />
-            <span className="absolute -top-1 right-2 flex h-8 w-8 items-center justify-center rounded-2xl bg-rose-500 text-white shadow-md"><MessageCircle className="h-4 w-4" /></span>
+            <span className="absolute -top-1 right-2 flex h-8 w-8 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-md"><MessageCircle className="h-4 w-4" /></span>
             <span className="absolute bottom-1 left-2 flex h-7 w-7 items-center justify-center rounded-2xl bg-amber-400 text-slate-900 shadow-md"><Sparkles className="h-3.5 w-3.5" /></span>
           </div>
           <p className="text-base font-extrabold text-slate-800">{'\u0d06\u0d26\u0d4d\u0d2f \u0d38\u0d28\u0d4d\u0d26\u0d47\u0d36\u0d02 \u0d05\u0d2f\u0d15\u0d4d\u0d15\u0d42!'}</p>

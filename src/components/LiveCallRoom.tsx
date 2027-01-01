@@ -182,15 +182,15 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
       </div>
 
       {isVideo ? (
-        <div className="relative w-full max-w-md flex-1 my-4 overflow-hidden rounded-3xl border-2 border-rose-500/40 bg-slate-900 shadow-2xl">
+        <div className="relative w-full max-w-md flex-1 my-4 overflow-hidden rounded-3xl border-2 border-emerald-500/40 bg-slate-900 shadow-2xl">
           <video ref={remoteVideoRef} autoPlay playsInline className="h-full w-full object-cover" />
           <div className="absolute bottom-3 right-3 h-32 w-24 overflow-hidden rounded-2xl border-2 border-white/70 bg-slate-800 shadow-lg">
             <video ref={localVideoRef} autoPlay muted playsInline className="h-full w-full object-cover scale-x-[-1]" />
           </div>
         </div>
       ) : (
-        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-4 border-rose-500/40 bg-slate-900 shadow-2xl">
-          <div className="text-5xl font-extrabold text-rose-500">{(userName || 'T')[0].toUpperCase()}</div>
+        <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-4 border-emerald-500/40 bg-slate-900 shadow-2xl">
+          <div className="text-5xl font-extrabold text-emerald-500">{(userName || 'T')[0].toUpperCase()}</div>
         </div>
       )}
 

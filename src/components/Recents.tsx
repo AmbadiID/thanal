@@ -171,7 +171,7 @@ export default function Recents({
                   <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-0.5">
                     <span>{u.district}</span>
                     <span>•</span>
-                    <PhoneCall className="h-3 w-3 text-rose-400" />
+                    <PhoneCall className="h-3 w-3 text-emerald-400" />
                     <span>{u.timeLabel}</span>
                   </div>
                 </div>

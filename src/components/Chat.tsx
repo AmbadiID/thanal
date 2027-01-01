@@ -131,7 +131,7 @@ export default function Chat({
   }
 
   return (
-    <div className="relative flex h-full flex-col bg-gradient-to-b from-rose-50 to-orange-50">
+    <div className="relative flex h-full flex-col bg-gradient-to-b from-emerald-50 to-orange-50">
       {callState && (
         <LiveCallRoom
           roomId={callState.roomId}
@@ -153,7 +153,7 @@ export default function Chat({
           </div>
         </div>
       )}
-      <header className="flex items-center justify-between border-b border-rose-100 bg-white px-3 py-3">
+      <header className="flex items-center justify-between border-b border-emerald-100 bg-white px-3 py-3">
         <div className="flex items-center gap-2">
           <button onClick={onBack} className="p-1.5 text-slate-500"><ArrowLeft className="h-5 w-5" /></button>
           <Avatar src={match.profile.photo_url} name={match.profile.name} size="sm" />
@@ -163,8 +163,8 @@ export default function Chat({
           {isMan && <button onClick={onOpenWallet} className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-xs font-extrabold text-amber-800"><Coins className="h-3 w-3" />{myCoins}</button>}
           {isMan && (
             <>
-              <button onClick={() => startCall('voice')} className="rounded-full bg-rose-50 p-2 text-rose-600"><Phone className="h-4 w-4" /></button>
-              <button onClick={() => startCall('video')} className="rounded-full bg-rose-50 p-2 text-rose-600"><Video className="h-4 w-4" /></button>
+              <button onClick={() => startCall('voice')} className="rounded-full bg-emerald-50 p-2 text-emerald-600"><Phone className="h-4 w-4" /></button>
+              <button onClick={() => startCall('video')} className="rounded-full bg-emerald-50 p-2 text-emerald-600"><Video className="h-4 w-4" /></button>
             </>
           )}
           <button onClick={() => setShowBlock(true)} className="rounded-full bg-red-50 p-2 text-red-600"><ShieldAlert className="h-4 w-4" /></button>
@@ -174,7 +174,7 @@ export default function Chat({
       <div className="flex-1 space-y-2 overflow-y-auto px-4 py-4">
         {messages.map((m) => (
           <div key={m.id} className={`flex ${m.sender_id === me.id ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[78%] rounded-2xl px-4 py-2 text-sm ${m.sender_id === me.id ? 'bg-rose-500 text-white' : 'bg-white text-slate-800 ring-1 ring-rose-100'}`}>{m.body}</div>
+            <div className={`max-w-[78%] rounded-2xl px-4 py-2 text-sm ${m.sender_id === me.id ? 'bg-emerald-500 text-white' : 'bg-white text-slate-800 ring-1 ring-emerald-100'}`}>{m.body}</div>
           </div>
         ))}
         <div ref={bottomRef} />
@@ -186,8 +186,8 @@ export default function Chat({
       )}
       <form onSubmit={send} className="safe-bottom flex items-center gap-2 border-t bg-white px-3 pt-2">
         <button type="button" onClick={() => setShowGifts(!showGifts)} className="rounded-full bg-amber-100 p-2.5 text-amber-600"><Gift className="h-5 w-5" /></button>
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={isMan ? 'Message (1 Coin)…' : 'Message (Free)…'} className="flex-1 rounded-full bg-rose-50 px-4 py-2.5 text-sm outline-none" />
-        <button type="submit" disabled={!draft.trim() || sending} className="rounded-full bg-rose-500 p-2.5 text-white"><Send className="h-4 w-4" /></button>
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={isMan ? 'Message (1 Coin)…' : 'Message (Free)…'} className="flex-1 rounded-full bg-emerald-50 px-4 py-2.5 text-sm outline-none" />
+        <button type="submit" disabled={!draft.trim() || sending} className="rounded-full bg-emerald-500 p-2.5 text-white"><Send className="h-4 w-4" /></button>
       </form>
     </div>
   );

@@ -35,7 +35,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             type="button"
             onClick={() => onSelectTab('guidelines')}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition ${
-              tab === 'guidelines' ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+              tab === 'guidelines' ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
             }`}
           >
             <Shield className="h-3.5 w-3.5" /> Community Guidelines
@@ -44,7 +44,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             type="button"
             onClick={() => onSelectTab('terms')}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition ${
-              tab === 'terms' ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+              tab === 'terms' ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
             }`}
           >
             <FileText className="h-3.5 w-3.5" /> Terms & Coins Policy
@@ -53,7 +53,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             type="button"
             onClick={() => onSelectTab('privacy')}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition ${
-              tab === 'privacy' ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+              tab === 'privacy' ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
             }`}
           >
             <Lock className="h-3.5 w-3.5" /> Privacy Policy (DPDP)
@@ -62,7 +62,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             type="button"
             onClick={() => onSelectTab('safety')}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition ${
-              tab === 'safety' ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+              tab === 'safety' ? 'bg-emerald-500 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
             }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" /> Child Safety & Grievance

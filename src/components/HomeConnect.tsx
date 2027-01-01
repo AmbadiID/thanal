@@ -93,7 +93,7 @@ export default function HomeConnect({
     onStartDirectChat(randomUser);
   }
   return (
-    <div className="space-y-6 bg-gradient-to-b from-rose-50/60 via-white to-orange-50/40 px-4 py-5">
+    <div className="space-y-6 bg-gradient-to-b from-emerald-50/60 via-white to-orange-50/40 px-4 py-5">
       {/* 1. Daily Free Coins Banner (FRND Style) */}
       <div className="relative overflow-hidden rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100/70 p-4 shadow-sm">
         <div className="flex items-center justify-between">
@@ -168,7 +168,7 @@ export default function HomeConnect({
         {/* Horizontal Profile Cards */}
         <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
           {filteredUsers.length === 0 ? (
-            <div className="w-full rounded-2xl border border-dashed border-rose-200 bg-white p-6 text-center text-xs text-slate-500">
+            <div className="w-full rounded-2xl border border-dashed border-emerald-200 bg-white p-6 text-center text-xs text-slate-500">
               നിലവിൽ ഓൺലൈനിലുള്ള പ്രൊഫൈലുകൾ ലോഡ് ചെയ്യുന്നു...
             </div>
           ) : (
@@ -186,7 +186,7 @@ export default function HomeConnect({
                 </p>
                 <p className="truncate text-[11px] text-slate-500">📍 {u.district}</p>
                 <div className="mt-1.5 flex items-center justify-center gap-1">
-                  <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
                     മലയാളം
                   </span>
                   {idx % 2 === 0 && (
@@ -228,12 +228,12 @@ export default function HomeConnect({
           <button
             type="button"
             onClick={() => setActiveRoom('Thanal Connect Rooms')}
-            className="relative flex h-32 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-pink-500 via-rose-500 to-orange-500 p-4 text-left text-white shadow-lg shadow-rose-500/20 transition active:scale-95"
+            className="relative flex h-32 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-pink-500 via-emerald-500 to-orange-500 p-4 text-left text-white shadow-lg shadow-emerald-500/20 transition active:scale-95"
           >
-            <Users className="h-6 w-6 text-rose-100" />
+            <Users className="h-6 w-6 text-emerald-100" />
             <div>
               <p className="text-base font-black leading-tight">Thanal Connect Rooms</p>
-              <p className="mt-1 text-[10px] font-medium text-rose-100">Group audio hangout</p>
+              <p className="mt-1 text-[10px] font-medium text-emerald-100">Group audio hangout</p>
             </div>
           </button>
 
@@ -265,8 +265,8 @@ export default function HomeConnect({
 
       {/* Live Room Info Toast */}
       {activeRoom && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-center">
-          <div className="flex items-center justify-center gap-1.5 text-rose-600">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-center">
+          <div className="flex items-center justify-center gap-1.5 text-emerald-600">
             <Flame className="h-4 w-4" />
             <span className="text-xs font-extrabold">{activeRoom}</span>
           </div>
@@ -276,7 +276,7 @@ export default function HomeConnect({
           <button
             type="button"
             onClick={() => setActiveRoom(null)}
-            className="mt-2 text-[11px] font-bold text-rose-600 underline"
+            className="mt-2 text-[11px] font-bold text-emerald-600 underline"
           >
             Close
           </button>

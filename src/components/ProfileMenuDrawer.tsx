@@ -63,7 +63,7 @@ export function ProfileTopAndDrawer({
               <button type="button" onClick={() => setOpen(false)} className="p-1.5 rounded-full bg-slate-100"><X className="h-4 w-4" /></button>
             </div>
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-1">Quick Links</p>
-            <button type="button" onClick={() => { setOpen(false); setModal('warnings'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><AlertTriangle className="h-4 w-4 text-rose-500" /> Warnings</button>
+            <button type="button" onClick={() => { setOpen(false); setModal('warnings'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><AlertTriangle className="h-4 w-4 text-emerald-500" /> Warnings</button>
             <button type="button" onClick={() => { setOpen(false); onOpenWallet?.(); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><Wallet className="h-4 w-4 text-amber-500" /> Wallet (₹{earnings})</button>
             <button type="button" onClick={() => { setOpen(false); setModal('tx'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><ArrowLeftRight className="h-4 w-4 text-sky-500" /> Transactions</button>
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-2">Help & Support</p>
@@ -91,18 +91,18 @@ export function ProfileTopAndDrawer({
             {modal === 'ai' && (
               <div className="space-y-3">
                 <div className="h-48 overflow-y-auto space-y-2 bg-slate-50 p-3 rounded-2xl text-xs">
-                  {msgs.map((m, i) => <div key={i} className={`p-2.5 rounded-xl ${m.r === 'u' ? 'bg-rose-500 text-white ml-6' : 'bg-white border mr-6'}`}><Bot className="inline h-3 w-3 mr-1" />{m.t}</div>)}
+                  {msgs.map((m, i) => <div key={i} className={`p-2.5 rounded-xl ${m.r === 'u' ? 'bg-emerald-500 text-white ml-6' : 'bg-white border mr-6'}`}><Bot className="inline h-3 w-3 mr-1" />{m.t}</div>)}
                 </div>
                 <form onSubmit={askAi} className="flex gap-2">
                   <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask anything..." className="flex-1 rounded-xl border px-3 py-2 text-xs" />
-                  <button type="submit" className="rounded-xl bg-rose-500 px-3 text-white"><Send className="h-4 w-4" /></button>
+                  <button type="submit" className="rounded-xl bg-emerald-500 px-3 text-white"><Send className="h-4 w-4" /></button>
                 </form>
               </div>
             )}
             {modal === 'feedback' && (fbOk ? <p className="text-center py-4 text-emerald-600 font-bold">{T.thanks}</p> : (
               <div className="space-y-3">
                 <textarea rows={3} value={fb} onChange={(e) => setFb(e.target.value)} placeholder="Write feedback..." className="w-full rounded-xl border p-2.5 text-sm" />
-                <button type="button" onClick={() => fb.trim() && setFbOk(true)} className="w-full rounded-xl bg-rose-500 py-2.5 text-white font-bold text-sm">Submit</button>
+                <button type="button" onClick={() => fb.trim() && setFbOk(true)} className="w-full rounded-xl bg-emerald-500 py-2.5 text-white font-bold text-sm">Submit</button>
               </div>
             ))}
             {modal === 'lang' && (
@@ -116,10 +116,10 @@ export function ProfileTopAndDrawer({
             )}
             {modal === 'settings' && (
               <div className="space-y-3 text-sm font-semibold">
-                {onEditProfile && <button type="button" onClick={() => { setModal(null); onEditProfile(); }} className="flex w-full items-center justify-between rounded-xl bg-rose-50 px-3.5 py-2.5 text-rose-600 font-bold mb-2"><span>Edit Profile</span><span>→</span></button>}
-                <label className="flex justify-between"><span>Notifications</span><input type="checkbox" defaultChecked className="accent-rose-500" /></label>
-                <label className="flex justify-between"><span>Call Sounds</span><input type="checkbox" defaultChecked className="accent-rose-500" /></label>
-                <label className="flex justify-between"><span>Online Status</span><input type="checkbox" defaultChecked className="accent-rose-500" /></label>
+                {onEditProfile && <button type="button" onClick={() => { setModal(null); onEditProfile(); }} className="flex w-full items-center justify-between rounded-xl bg-emerald-50 px-3.5 py-2.5 text-emerald-600 font-bold mb-2"><span>Edit Profile</span><span>→</span></button>}
+                <label className="flex justify-between"><span>Notifications</span><input type="checkbox" defaultChecked className="accent-emerald-500" /></label>
+                <label className="flex justify-between"><span>Call Sounds</span><input type="checkbox" defaultChecked className="accent-emerald-500" /></label>
+                <label className="flex justify-between"><span>Online Status</span><input type="checkbox" defaultChecked className="accent-emerald-500" /></label>
               </div>
             )}
           </div>

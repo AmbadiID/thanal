@@ -258,14 +258,14 @@ export default function ProfileSetup({
   }
 
   return (
-    <div className="min-h-dvh bg-gradient-to-b from-rose-50 to-orange-50">
+    <div className="min-h-dvh bg-gradient-to-b from-emerald-50 to-orange-50">
       {existing && <ProfileTopAndDrawer name={name} district={district} earnings={Number((existing as any)?.earnings ?? 0)} coins={Number((existing as any)?.coins ?? 0)} onOpenWallet={onOpenWallet} onOpenLegal={setLegalTab} onEditProfile={() => setIsEditing(true)} />}
       {existing && !isEditing ? (
         <div className="mx-auto max-w-lg px-5 py-8">
-          <div className="flex flex-col items-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-rose-100">
+          <div className="flex flex-col items-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-emerald-100">
             <div className="relative">
-              <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-pink-500 opacity-75 blur-sm "></div>
-              <div className="relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-white bg-rose-100 flex items-center justify-center shadow-md">
+              <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-pink-500 opacity-75 blur-sm "></div>
+              <div className="relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-white bg-emerald-100 flex items-center justify-center shadow-md">
                 {(photoUrl && photoUrl.startsWith("http") && !photoUrl.includes("dicebear")) ? (
                   <img src={photoUrl} alt={name} className="h-full w-full object-cover" />
                 ) : (
@@ -277,7 +277,7 @@ export default function ProfileSetup({
             <button
               type="button"
               onClick={() => setShowAvatars(!showAvatars)}
-              className="mt-3 rounded-full bg-rose-50 px-3.5 py-1 text-xs font-bold text-rose-600 ring-1 ring-rose-200 hover:bg-rose-100 transition"
+              className="mt-3 rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-600 ring-1 ring-emerald-200 hover:bg-emerald-100 transition"
             >
               🌿 പ്രൊഫൈൽ തീം മാറ്റുക
             </button>
@@ -292,7 +292,7 @@ export default function ProfileSetup({
                       setShowAvatars(false);
                       await supabase.from("profiles").update({ photo_url: av.id }).eq("id", userId);
                     }}
-                    className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av.id ? "border-rose-500 ring-2 ring-rose-300" : "border-white"}`}
+                    className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av.id ? "border-emerald-500 ring-2 ring-emerald-300" : "border-white"}`}
                   >
                     <CartoonAvatar id={av.id} className="h-full w-full" />
                   </button>
@@ -304,15 +304,15 @@ export default function ProfileSetup({
             {bio && <p className="mt-4 text-sm text-slate-600">{bio}</p>}
             {interests.length > 0 && (
               <div className="mt-5 flex flex-wrap justify-center gap-2">
-                {interests.map((item) => <span key={item} className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-600">{item}</span>)}
+                {interests.map((item) => <span key={item} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600">{item}</span>)}
               </div>
             )}
           </div>
 
           {gender === "woman" ? (
             <div className="mt-5 grid grid-cols-2 gap-3 text-left">
-              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-rose-100">
-                <p className="text-xs font-extrabold text-rose-600">💬 100% സൗജന്യ ചാറ്റ്</p>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-emerald-100">
+                <p className="text-xs font-extrabold text-emerald-600">💬 100% സൗജന്യ ചാറ്റ്</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-500">കോയിനുകളൊന്നും ചെലവാക്കാതെ തന്നെ പരിധിയില്ലാതെ ചാറ്റ് ചെയ്യാം.</p>
               </div>
               <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-pink-100">
@@ -338,8 +338,8 @@ export default function ProfileSetup({
                 <p className="text-xs font-extrabold text-amber-600">📞 കണക്ട് ആയാൽ മാത്രം</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-500">മറുതലയ്ക്കൽ കോൾ എടുത്താൽ മാത്രമേ കോയിൻ കുറയുകയുള്ളൂ.</p>
               </div>
-              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-rose-100">
-                <p className="text-xs font-extrabold text-rose-600">🎁 ചാറ്റ് & ഗിഫ്റ്റുകൾ</p>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-emerald-100">
+                <p className="text-xs font-extrabold text-emerald-600">🎁 ചാറ്റ് & ഗിഫ്റ്റുകൾ</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-500">ഇഷ്ടപ്പെട്ടവരുമായി നേരിട്ട് സംസാരിക്കാനും ഗിഫ്റ്റുകൾ അയക്കാനും സാധിക്കും.</p>
               </div>
               <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-indigo-100">
@@ -359,7 +359,7 @@ export default function ProfileSetup({
         </header>
 
         <form onSubmit={save} className="space-y-5">
-          <div className="flex flex-col items-center gap-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-rose-100">
+          <div className="flex flex-col items-center gap-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-emerald-100">
             <button
               type="button"
               onClick={async () => {
@@ -378,13 +378,13 @@ export default function ProfileSetup({
                 alert("Real Photo Upload is a VIP feature! Please add ₹99 to your wallet to unlock.");
               }
             }}
-              className="group relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-rose-200 transition hover:ring-rose-400"
+              className="group relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-emerald-200 transition hover:ring-emerald-400"
             >
               {photoUrl ? (
                 <img src={photoUrl} alt="Profile" onError={() => setPhotoUrl(null)} className="h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-rose-100">
-                  <Camera className="h-9 w-9 text-rose-400" />
+                <div className="flex h-full w-full items-center justify-center bg-emerald-100">
+                  <Camera className="h-9 w-9 text-emerald-400" />
                 </div>
               )}
               {photoBusy && (
@@ -392,7 +392,7 @@ export default function ProfileSetup({
                   <Loader2 className="h-7 w-7 animate-spin text-white" />
                 </div>
               )}
-              <div className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow group-hover:bg-rose-600">
+              <div className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white shadow group-hover:bg-emerald-600">
                 <Camera className="h-4.5 w-4.5" />
               </div>
             </button>
@@ -403,7 +403,7 @@ export default function ProfileSetup({
                   key={av.id}
                   type="button"
                   onClick={() => setPhotoUrl(av.id)}
-                  className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av.id ? "border-rose-500 ring-2 ring-rose-300" : "border-slate-200"}`}
+                  className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av.id ? "border-emerald-500 ring-2 ring-emerald-300" : "border-slate-200"}`}
                 >
                   <CartoonAvatar id={av.id} className="h-full w-full" />
                 </button>
@@ -423,7 +423,7 @@ export default function ProfileSetup({
             />
           </div>
 
-          <div className="space-y-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-rose-100">
+          <div className="space-y-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-emerald-100">
             <Field label="Name">
               <input
                 type="text"
@@ -464,8 +464,8 @@ export default function ProfileSetup({
                     onClick={() => setGender(g.value)}
                     className={`rounded-xl border py-2.5 text-sm font-bold transition active:scale-95 ${
                       gender === g.value
-                        ? 'border-rose-500 bg-rose-500 text-white shadow'
-                        : 'border-slate-200 text-slate-600 hover:border-rose-300'
+                        ? 'border-emerald-500 bg-emerald-500 text-white shadow'
+                        : 'border-slate-200 text-slate-600 hover:border-emerald-300'
                     }`}
                   >
                     {g.label}
@@ -543,7 +543,7 @@ export default function ProfileSetup({
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 py-4 font-bold text-white shadow-lg shadow-rose-500/30 transition hover:shadow-xl active:scale-[0.98] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-orange-500 py-4 font-bold text-white shadow-lg shadow-emerald-500/30 transition hover:shadow-xl active:scale-[0.98] disabled:opacity-60"
           >
             {busy ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -554,12 +554,12 @@ export default function ProfileSetup({
           </button>
         </form>
         <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-slate-500">
-          <button type="button" onClick={() => setLegalTab("terms")} className="hover:text-rose-500 underline">Terms</button>
-          <button type="button" onClick={() => setLegalTab("privacy")} className="hover:text-rose-500 underline">Privacy Policy</button>
-          <button type="button" onClick={() => setLegalTab("guidelines")} className="hover:text-rose-500 underline">Guidelines</button>
-          <button type="button" onClick={() => setLegalTab("safety")} className="hover:text-rose-500 underline">Safety</button>
-          <button type="button" onClick={() => setLegalTab("refund")} className="hover:text-rose-500 underline">Refund Policy</button>
-          <button type="button" onClick={() => setLegalTab("contact")} className="hover:text-rose-500 underline">Contact Us</button>
+          <button type="button" onClick={() => setLegalTab("terms")} className="hover:text-emerald-500 underline">Terms</button>
+          <button type="button" onClick={() => setLegalTab("privacy")} className="hover:text-emerald-500 underline">Privacy Policy</button>
+          <button type="button" onClick={() => setLegalTab("guidelines")} className="hover:text-emerald-500 underline">Guidelines</button>
+          <button type="button" onClick={() => setLegalTab("safety")} className="hover:text-emerald-500 underline">Safety</button>
+          <button type="button" onClick={() => setLegalTab("refund")} className="hover:text-emerald-500 underline">Refund Policy</button>
+          <button type="button" onClick={() => setLegalTab("contact")} className="hover:text-emerald-500 underline">Contact Us</button>
         </div>
         {legalTab && <LegalModal tab={legalTab} onSelectTab={setLegalTab} onClose={() => setLegalTab(null)} />}
       </div>

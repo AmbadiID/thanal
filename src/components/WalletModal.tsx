@@ -110,7 +110,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
       <div className="flex max-h-[88vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between bg-gradient-to-r from-rose-500 to-amber-500 px-6 py-4 text-white">
+        <div className="flex items-center justify-between bg-gradient-to-r from-emerald-500 to-amber-500 px-6 py-4 text-white">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5" />
             <h2 className="text-lg font-bold">എന്റെ വാലറ്റ് (My Wallet)</h2>
@@ -148,7 +148,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
             type="button"
             onClick={() => { setTab("coins"); setMessage(null); }}
             className={`flex-1 border-b-2 py-2.5 text-center transition ${
-              tab === "coins" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500"
+              tab === "coins" ? "border-emerald-500 text-emerald-600" : "border-transparent text-slate-500"
             }`}
           >
             Coins വാങ്ങുക
@@ -159,7 +159,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
                 type="button"
                 onClick={() => { setTab("roses"); setMessage(null); }}
                 className={`flex-1 border-b-2 py-2.5 text-center transition ${
-                  tab === "roses" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500"
+                  tab === "roses" ? "border-emerald-500 text-emerald-600" : "border-transparent text-slate-500"
                 }`}
               >
                 എങ്ങനെ സമ്പാദിക്കാം?
@@ -168,7 +168,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
                 type="button"
                 onClick={() => { setTab("withdraw"); setMessage(null); }}
                 className={`flex-1 border-b-2 py-2.5 text-center transition ${
-                  tab === "withdraw" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500"
+                  tab === "withdraw" ? "border-emerald-500 text-emerald-600" : "border-transparent text-slate-500"
                 }`}
               >
                 Withdraw (₹)
@@ -196,7 +196,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
                     type="button"
                     disabled={busy}
                     onClick={() => handleBuyCoins(pack.coins)}
-                    className="flex flex-col items-center rounded-2xl border-2 border-slate-100 p-4 transition hover:border-rose-400 hover:bg-rose-50/40"
+                    className="flex flex-col items-center rounded-2xl border-2 border-slate-100 p-4 transition hover:border-emerald-400 hover:bg-emerald-50/40"
                   >
                     <span className="flex items-center gap-1 text-lg font-extrabold text-amber-600">
                       <Coins className="h-5 w-5" /> {pack.coins}

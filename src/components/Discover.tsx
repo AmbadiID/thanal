@@ -83,7 +83,7 @@ export default function Discover({ me }: { me: Profile }) {
     <div className="flex h-full flex-col">
       <div className="px-5 pt-2">
         <h2 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
-          <Sparkles className="h-6 w-6 text-rose-500" />
+          <Sparkles className="h-6 w-6 text-emerald-500" />
           Discover
         </h2>
       </div>
@@ -91,11 +91,11 @@ export default function Discover({ me }: { me: Profile }) {
       <div className="relative mx-auto mt-4 w-full max-w-md flex-1 px-5 pb-3">
         {loading ? (
           <div className="flex h-full items-center justify-center">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-rose-200 border-t-rose-500" />
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-500" />
           </div>
         ) : feed.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-            <Frown className="h-14 w-14 text-rose-300" />
+            <Frown className="h-14 w-14 text-emerald-300" />
             <div>
               <p className="font-bold text-slate-700">You're all caught up</p>
               <p className="mt-1 text-sm text-slate-500">
@@ -122,7 +122,7 @@ export default function Discover({ me }: { me: Profile }) {
                   style={!isTop ? { transform: 'scale(0.96) translateY(8px)' } : undefined}
                 >
                   <div
-                    className={`h-full overflow-hidden rounded-3xl bg-white shadow-xl shadow-rose-900/10 ring-1 ring-rose-100 ${
+                    className={`h-full overflow-hidden rounded-3xl bg-white shadow-xl shadow-emerald-900/10 ring-1 ring-emerald-100 ${
                       isTop ? 'transition duration-300' : ''
                     } ${!isTop ? 'pointer-events-none' : ''}`}
                   >
@@ -132,8 +132,8 @@ export default function Discover({ me }: { me: Profile }) {
                         className="h-[62%] w-full object-cover"
                        />
                     ) : (
-                      <div className="flex h-[62%] w-full items-center justify-center bg-gradient-to-br from-rose-200 to-orange-200">
-                        <span className="text-6xl font-extrabold text-rose-600/70">
+                      <div className="flex h-[62%] w-full items-center justify-center bg-gradient-to-br from-emerald-200 to-orange-200">
+                        <span className="text-6xl font-extrabold text-emerald-600/70">
                           {p.name.charAt(0)}
                         </span>
                       </div>
@@ -146,7 +146,7 @@ export default function Discover({ me }: { me: Profile }) {
                         <span className="text-lg font-semibold text-slate-500">{p.age}</span>
                       </div>
                       <p className="flex items-center gap-1 text-sm font-medium text-slate-500">
-                        <MapPin className="h-4 w-4 text-rose-400" />
+                        <MapPin className="h-4 w-4 text-emerald-400" />
                         {p.district}, Kerala
                       </p>
                       {p.bio && (
@@ -157,7 +157,7 @@ export default function Discover({ me }: { me: Profile }) {
                           {p.interests.slice(0, 3).map((i) => (
                             <span
                               key={i}
-                              className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-700"
+                              className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700"
                             >
                               {i}
                             </span>
@@ -188,7 +188,7 @@ export default function Discover({ me }: { me: Profile }) {
             aria-label="Like"
             disabled={likeBusy}
             onClick={() => decide('like')}
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/40 transition hover:shadow-xl active:scale-90 disabled:opacity-50"
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-orange-500 text-white shadow-lg shadow-emerald-500/40 transition hover:shadow-xl active:scale-90 disabled:opacity-50"
           >
             <Heart className="h-8 w-8 fill-current" />
           </button>
@@ -196,13 +196,13 @@ export default function Discover({ me }: { me: Profile }) {
       )}
 
       {matchPopup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-rose-900/60 p-6 backdrop-blur-sm">
-          <div className="animate-pop-in w-full max-w-sm rounded-3xl bg-gradient-to-br from-rose-500 via-rose-600 to-orange-500 p-8 text-center shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-emerald-900/60 p-6 backdrop-blur-sm">
+          <div className="animate-pop-in w-full max-w-sm rounded-3xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-orange-500 p-8 text-center shadow-2xl">
             <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-white/20">
               <Heart className="h-10 w-10 animate-heart-burst fill-white text-white" />
             </div>
             <h3 className="text-3xl font-extrabold text-white">It's a match!</h3>
-            <p className="mt-2 text-rose-100">
+            <p className="mt-2 text-emerald-100">
               You and {matchPopup.name} liked each other. Say a big hi!
             </p>
             {matchPopup.photo_url && (
@@ -214,7 +214,7 @@ export default function Discover({ me }: { me: Profile }) {
             <button
               type="button"
               onClick={() => setMatchPopup(null)}
-              className="mt-6 w-full rounded-xl bg-white py-3 font-bold text-rose-600 shadow transition active:scale-95"
+              className="mt-6 w-full rounded-xl bg-white py-3 font-bold text-emerald-600 shadow transition active:scale-95"
             >
               Keep swiping
             </button>

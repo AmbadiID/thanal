@@ -6,14 +6,14 @@ import { Avatar } from './ui';
 import LiveCallRoom from './LiveCallRoom';
 
 const CLUBS = [
-  { id: 'star', title: 'Star Live', sub: 'Top Hosts & Celebs', tag: 'LIVE', bg: 'from-rose-500 via-pink-600 to-purple-700', icon: Sparkles },
+  { id: 'star', title: 'Star Live', sub: 'Top Hosts & Celebs', tag: 'LIVE', bg: 'from-emerald-500 via-pink-600 to-purple-700', icon: Sparkles },
   { id: 'adda', title: 'Thanal Adda', sub: 'Malayalam Hangouts', tag: 'HOT', bg: 'from-blue-600 via-indigo-600 to-violet-700', icon: Users },
-  { id: 'radio', title: 'Vibe Radio', sub: 'Non-stop Music & RJ', tag: 'FM', bg: 'from-amber-500 via-orange-600 to-rose-600', icon: Radio },
+  { id: 'radio', title: 'Vibe Radio', sub: 'Non-stop Music & RJ', tag: 'FM', bg: 'from-amber-500 via-orange-600 to-emerald-600', icon: Radio },
   { id: 'chill', title: 'Chill Zone', sub: 'Late Night Stories', tag: 'NEW', bg: 'from-teal-500 via-emerald-600 to-cyan-700', icon: Music },
 ];
 
 const ROOMS = [
-  { id: 'r1', host: 'Meera Nair', title: 'Night Melody & Old Hits 🎶', tag: '#Music', rating: '4.9', listeners: 18, lang: 'മലയാളം', color: 'border-rose-200 bg-rose-50/40' },
+  { id: 'r1', host: 'Meera Nair', title: 'Night Melody & Old Hits 🎶', tag: '#Music', rating: '4.9', listeners: 18, lang: 'മലയാളം', color: 'border-emerald-200 bg-emerald-50/40' },
   { id: 'r2', host: 'Arjun Krishna', title: 'Kochi to Munnar Stories ✈️', tag: '#Travel', rating: '4.8', listeners: 12, lang: 'മലയാളം', color: 'border-sky-200 bg-sky-50/40' },
   { id: 'r3', host: 'Anjali Menon', title: 'Weekend Movie Gossips 🎬', tag: '#Movies', rating: '5.0', listeners: 24, lang: 'മലയാളം', color: 'border-purple-200 bg-purple-50/40' },
   { id: 'r4', host: 'Rahul Dev', title: 'Chaya & Charcha ☕', tag: '#Trending', rating: '4.7', listeners: 9, lang: 'മലയാളം', color: 'border-amber-200 bg-amber-50/40' },
@@ -137,7 +137,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
             <p className="text-[11px] text-purple-200 mt-2.5">Guess the side & win +10 Coins</p>
             <div className="mt-3 flex gap-3">
               <button type="button" onClick={() => handleToss('Heads')} className="rounded-full bg-cyan-500 px-5 py-1.5 text-xs font-black shadow">Heads</button>
-              <button type="button" onClick={() => handleToss('Tails')} className="rounded-full bg-rose-500 px-5 py-1.5 text-xs font-black shadow">Tails</button>
+              <button type="button" onClick={() => handleToss('Tails')} className="rounded-full bg-emerald-500 px-5 py-1.5 text-xs font-black shadow">Tails</button>
             </div>
           </div>
         )}
@@ -155,7 +155,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
       </div>
 
       {active && (
-        <div className="flex items-center justify-between rounded-full bg-gradient-to-r from-rose-500 to-orange-500 px-4 py-2.5 text-white shadow-lg">
+        <div className="flex items-center justify-between rounded-full bg-gradient-to-r from-emerald-500 to-orange-500 px-4 py-2.5 text-white shadow-lg">
           <div className="flex items-center gap-2 min-w-0"><Volume2 className="h-4 w-4 animate-ping shrink-0" /><p className="truncate text-xs font-black">{active.title}</p></div>
           <button type="button" onClick={() => setActive(null)} className="rounded-full bg-black/25 px-3 py-1 text-[10px] font-black shrink-0">Leave</button>
         </div>
@@ -181,7 +181,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
                   <p className="text-[11px] font-semibold text-slate-500 mt-0.5">★ {r.rating} • {r.lang} • 🎧 {r.listeners}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => { setActive(r); setInAudioRoom(true); }} className={`shrink-0 rounded-full px-4 py-2 text-xs font-black ${active?.id === r.id ? 'bg-emerald-600 text-white flex items-center gap-1' : 'bg-slate-900 text-white hover:bg-rose-600'}`}>
+              <button type="button" onClick={() => { setActive(r); setInAudioRoom(true); }} className={`shrink-0 rounded-full px-4 py-2 text-xs font-black ${active?.id === r.id ? 'bg-emerald-600 text-white flex items-center gap-1' : 'bg-slate-900 text-white hover:bg-emerald-600'}`}>
                 {active?.id === r.id ? <><CheckCircle2 className="h-3.5 w-3.5" /> Live</> : 'Join'}
               </button>
             </div>
