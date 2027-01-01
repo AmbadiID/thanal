@@ -37,6 +37,7 @@ export default function ProfileSetup({
   onDone: () => void;
   onOpenWallet?: () => void;
 }) {
+  const [isEditing, setIsEditing] = useState(!existing);
   const [name, setName] = useState(existing?.name ?? '');
   const [age, setAge] = useState(existing?.age ? String(existing.age) : '');
   const [gender, setGender] = useState<Profile['gender'] | ''>(existing?.gender ?? '');
@@ -113,7 +114,7 @@ export default function ProfileSetup({
         .select()
         .maybeSingle();
       if (error) throw error;
-      onDone();
+      if (existing) setIsEditing(false); else onDone();
     } catch (err) {
       setErrors({
         form: JSON.stringify(err) + ' - ' + String(err),
@@ -125,7 +126,24 @@ export default function ProfileSetup({
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-rose-50 to-orange-50">
-      {existing && <ProfileTopAndDrawer name={name} district={district} earnings={Number((existing as any)?.earnings ?? 0)} coins={Number((existing as any)?.coins ?? 0)} onOpenWallet={onOpenWallet} onOpenLegal={setLegalTab} />}
+      {existing && <ProfileTopAndDrawer name={name} district={district} earnings={Number((existing as any)?.earnings ?? 0)} coins={Number((existing as any)?.coins ?? 0)} onOpenWallet={onOpenWallet} onOpenLegal={setLegalTab} onEditProfile={() => setIsEditing(true)} />}
+      {existing && !isEditing ? (
+        <div className="mx-auto max-w-lg px-5 py-8">
+          <div className="flex flex-col items-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-rose-100">
+            <div className="h-28 w-28 overflow-hidden rounded-full ring-4 ring-rose-200 bg-rose-100 flex items-center justify-center">
+              {photoUrl ? <img src={photoUrl} alt={name} className="h-full w-full object-cover" /> : <Camera className="h-10 w-10 text-rose-400" />}
+            </div>
+            <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{name}{age ? `, ${age}` : ""}</h1>
+            {district && <p className="mt-1 text-sm font-medium text-slate-500">{district}</p>}
+            {bio && <p className="mt-4 text-sm text-slate-600">{bio}</p>}
+            {interests.length > 0 && (
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {interests.map((item) => <span key={item} className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-600">{item}</span>)}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
       <div className="mx-auto max-w-lg px-5 py-8">
         <header className="mb-8 text-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
@@ -327,6 +345,7 @@ export default function ProfileSetup({
         </div>
         {legalTab && <LegalModal tab={legalTab} onSelectTab={setLegalTab} onClose={() => setLegalTab(null)} />}
       </div>
+      )}
     </div>
   );
 }

@@ -15,10 +15,10 @@ const T = {
 };
 
 export function ProfileTopAndDrawer({
-  name, district, earnings, coins, onOpenWallet, onOpenLegal,
+  name, district, earnings, coins, onOpenWallet, onOpenLegal, onEditProfile,
 }: {
   name: string; district: string; earnings: number; coins: number;
-  onOpenWallet?: () => void; onOpenLegal: (t: LegalTab) => void;
+  onOpenWallet?: () => void; onOpenLegal: (t: LegalTab) => void; onEditProfile?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState<'warnings' | 'tx' | 'ai' | 'feedback' | 'lang' | 'settings' | null>(null);
@@ -69,8 +69,7 @@ export function ProfileTopAndDrawer({
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-2">Help & Support</p>
             <button type="button" onClick={() => { setOpen(false); setModal('ai'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl bg-pink-50 text-pink-700 font-bold"><Headset className="h-4 w-4" /> AI Customer Support</button>
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-2">Profile & Settings</p>
-            <button type="button" onClick={() => setOpen(false)} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><UserCog className="h-4 w-4 text-indigo-500" /> Edit Profile</button>
-            <button type="button" onClick={() => { setOpen(false); setModal('lang'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><Globe className="h-4 w-4 text-emerald-600" /> App Language</button>
+                        <button type="button" onClick={() => { setOpen(false); setModal('lang'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><Globe className="h-4 w-4 text-emerald-600" /> App Language</button>
             <button type="button" onClick={() => { setOpen(false); setModal('settings'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><Settings className="h-4 w-4 text-slate-600" /> Settings</button>
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-2">Other</p>
             <button type="button" onClick={() => { setOpen(false); setFbOk(false); setModal('feedback'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><MessageSquareHeart className="h-4 w-4 text-slate-700" /> Feedback</button>
@@ -117,6 +116,7 @@ export function ProfileTopAndDrawer({
             )}
             {modal === 'settings' && (
               <div className="space-y-3 text-sm font-semibold">
+                {onEditProfile && <button type="button" onClick={() => { setModal(null); onEditProfile(); }} className="flex w-full items-center justify-between rounded-xl bg-rose-50 px-3.5 py-2.5 text-rose-600 font-bold mb-2"><span>Edit Profile</span><span>→</span></button>}
                 <label className="flex justify-between"><span>Notifications</span><input type="checkbox" defaultChecked className="accent-rose-500" /></label>
                 <label className="flex justify-between"><span>Call Sounds</span><input type="checkbox" defaultChecked className="accent-rose-500" /></label>
                 <label className="flex justify-between"><span>Online Status</span><input type="checkbox" defaultChecked className="accent-rose-500" /></label>
