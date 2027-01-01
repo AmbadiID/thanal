@@ -31,6 +31,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const isMan = me.gender === "man";
   const currentCoins = me.coins ?? 0;
   const currentRoses = me.earnings ?? me.yellow_roses ?? 0;
   const rupeesValue = (currentRoses * 0.5).toFixed(2);
@@ -201,7 +202,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
             </div>
           )}
 
-          {tab === 'roses' && (
+          {!isMan && tab === 'roses' && (
             <div className="space-y-3 text-sm text-slate-700">
               <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2">
                 <h3 className="font-bold text-amber-900">Yellow Roses സമ്പാദിക്കാനുള്ള വഴികൾ:</h3>
@@ -231,7 +232,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
             </div>
           )}
 
-          {tab === 'withdraw' && (
+          {!isMan && tab === 'withdraw' && (
             <form onSubmit={handleWithdraw} className="space-y-4">
               <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
                 <strong>നിരക്ക്:</strong> 1 Yellow Rose = ₹0.50 (കുറഞ്ഞത് 100 Roses വേണം).
