@@ -9,7 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['logo.png', 'logo.svg'],
-      workbox: {
+      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
