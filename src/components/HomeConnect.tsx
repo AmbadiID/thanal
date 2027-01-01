@@ -201,7 +201,7 @@ export default function HomeConnect({
                   className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-teal-500 py-2 text-xs font-extrabold text-white shadow-sm shadow-cyan-500/20 transition active:scale-95"
                 >
                   <Phone className="h-3.5 w-3.5" />
-                  <span>Join</span>
+                  <span>{isMan ? "Call" : "Chat"}</span>
                 </button>
               </div>
             ))

@@ -52,6 +52,7 @@ export default function Chat({
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages.length]);
 
   async function startCall(type: 'voice' | 'video') {
+    if (!isMan) return;
     setAlertMsg(null);
     const minCoins = type === 'video' ? 6 : 2;
     if (isMan && myCoins < minCoins) {
@@ -160,8 +161,12 @@ export default function Chat({
         </div>
         <div className="flex items-center gap-1">
           {isMan && <button onClick={onOpenWallet} className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-xs font-extrabold text-amber-800"><Coins className="h-3 w-3" />{myCoins}</button>}
-          <button onClick={() => startCall('voice')} className="rounded-full bg-rose-50 p-2 text-rose-600"><Phone className="h-4 w-4" /></button>
-          <button onClick={() => startCall('video')} className="rounded-full bg-rose-50 p-2 text-rose-600"><Video className="h-4 w-4" /></button>
+          {isMan && (
+            <>
+              <button onClick={() => startCall('voice')} className="rounded-full bg-rose-50 p-2 text-rose-600"><Phone className="h-4 w-4" /></button>
+              <button onClick={() => startCall('video')} className="rounded-full bg-rose-50 p-2 text-rose-600"><Video className="h-4 w-4" /></button>
+            </>
+          )}
           <button onClick={() => setShowBlock(true)} className="rounded-full bg-red-50 p-2 text-red-600"><ShieldAlert className="h-4 w-4" /></button>
         </div>
       </header>
