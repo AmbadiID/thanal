@@ -1,26 +1,11 @@
+import { ProfileAvatar } from "./ScenicAvatar";
 import type { ReactNode } from 'react';
 
-export function Avatar({
-  src,
-  name,
-  size = 'md',
-}: {
-  src: string | null;
-  name: string;
-  size?: 'sm' | 'md' | 'lg';
-}) {
-  const sizes = { sm: 'h-10 w-10', md: 'h-14 w-14', lg: 'h-20 w-20' } as const;
-  return src ? (
-    <img
-      src={src}
-      alt={name}
-      className={`${sizes[size]} rounded-full object-cover ring-2 ring-white`}
-    />
-  ) : (
-    <div
-      className={`${sizes[size]} flex items-center justify-center rounded-full bg-rose-200 font-bold text-rose-700 ring-2 ring-white`}
-    >
-      {name.charAt(0).toUpperCase()}
+export function Avatar({ src, name, size = "md" }: { src?: string | null; name?: string | null; size?: "sm" | "md" | "lg" }) {
+  const cls = size === "sm" ? "h-10 w-10" : size === "lg" ? "h-24 w-24" : "h-16 w-16";
+  return (
+    <div className={`${cls} overflow-hidden rounded-full bg-rose-100 ring-2 ring-white shadow-sm`}>
+      <ProfileAvatar name={name} photoUrl={src} className="h-full w-full object-cover" />
     </div>
   );
 }
