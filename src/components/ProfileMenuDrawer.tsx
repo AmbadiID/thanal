@@ -15,9 +15,9 @@ const T = {
 };
 
 export function ProfileTopAndDrawer({
-  name, district, earnings, coins, onOpenWallet, onOpenLegal, onEditProfile,
+  name, district, gender, earnings, coins, onOpenWallet, onOpenLegal, onEditProfile,
 }: {
-  name: string; district: string; earnings: number; coins: number;
+  name: string; district: string; gender?: string; earnings: number; coins: number;
   onOpenWallet?: () => void; onOpenLegal: (t: LegalTab) => void; onEditProfile?: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -45,9 +45,11 @@ export function ProfileTopAndDrawer({
       <div className="sticky top-0 z-30 flex items-center justify-between bg-white/90 backdrop-blur-md px-4 py-3 border-b border-slate-200">
         <div></div>
         <div className="flex items-center gap-2">
+          {gender !== "man" && (
           <button type="button" onClick={onOpenWallet} className="flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-sm font-extrabold text-amber-700">
             <IndianRupee className="h-3.5 w-3.5" />{earnings}
           </button>
+          )}
           <button type="button" onClick={onOpenWallet} className="flex items-center gap-1.5 rounded-full bg-yellow-50 border border-yellow-200 px-3 py-1 text-sm font-extrabold text-yellow-800">
             <Coins className="h-4 w-4 text-yellow-500" />{coins}<span className="rounded-full bg-slate-300 px-1.5 text-[10px]">+</span>
           </button>
@@ -64,7 +66,7 @@ export function ProfileTopAndDrawer({
             </div>
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-1">Quick Links</p>
             <button type="button" onClick={() => { setOpen(false); setModal('warnings'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><AlertTriangle className="h-4 w-4 text-emerald-500" /> Warnings</button>
-            <button type="button" onClick={() => { setOpen(false); onOpenWallet?.(); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><Wallet className="h-4 w-4 text-amber-500" /> Wallet (₹{earnings})</button>
+            <button type="button" onClick={() => { setOpen(false); onOpenWallet?.(); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><Wallet className="h-4 w-4 text-amber-500" /> {gender !== "man" ? `Wallet (₹${earnings})` : "Wallet"}</button>
             <button type="button" onClick={() => { setOpen(false); setModal('tx'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 font-semibold"><ArrowLeftRight className="h-4 w-4 text-sky-500" /> Transactions</button>
             <p className="text-[11px] font-bold text-slate-400 uppercase pt-2">Help & Support</p>
             <button type="button" onClick={() => { setOpen(false); setModal('ai'); }} className="flex w-full items-center gap-3 p-2.5 rounded-xl bg-pink-50 text-pink-700 font-bold"><Headset className="h-4 w-4" /> AI Customer Support</button>
@@ -87,7 +89,7 @@ export function ProfileTopAndDrawer({
               <button type="button" onClick={() => setModal(null)}><X className="h-5 w-5 text-slate-500" /></button>
             </div>
             {modal === 'warnings' && <p className="text-sm text-center py-4 text-emerald-700 font-semibold">{T.noWarn}</p>}
-            {modal === 'tx' && <div className="text-center py-4"><p className="text-lg font-black">₹{earnings} • {coins} Coins</p><p className="text-xs text-slate-500 mt-1">No recent transactions.</p></div>}
+            {modal === 'tx' && <div className="text-center py-4"><p className="text-lg font-black">{gender !== "man" ? `₹${earnings} • ${coins} Coins` : `${coins} Coins`}</p><p className="text-xs text-slate-500 mt-1">No recent transactions.</p></div>}
             {modal === 'ai' && (
               <div className="space-y-3">
                 <div className="h-48 overflow-y-auto space-y-2 bg-slate-50 p-3 rounded-2xl text-xs">

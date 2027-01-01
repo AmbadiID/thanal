@@ -259,7 +259,7 @@ export default function ProfileSetup({
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-emerald-50 to-orange-50">
-      {existing && <ProfileTopAndDrawer name={name} district={district} earnings={Number((existing as any)?.earnings ?? 0)} coins={Number((existing as any)?.coins ?? 0)} onOpenWallet={onOpenWallet} onOpenLegal={setLegalTab} onEditProfile={() => setIsEditing(true)} />}
+      {existing && <ProfileTopAndDrawer name={name} district={district} gender={gender} earnings={Number((existing as any)?.earnings ?? 0)} coins={Number((existing as any)?.coins ?? 0)} onOpenWallet={onOpenWallet} onOpenLegal={setLegalTab} onEditProfile={() => setIsEditing(true)} />}
       {existing && !isEditing ? (
         <div className="mx-auto max-w-lg px-5 py-8">
           <div className="flex flex-col items-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-emerald-100">
