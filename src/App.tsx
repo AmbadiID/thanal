@@ -1,3 +1,4 @@
+import { ProfileAvatar } from "./components/ScenicAvatar";
 import { InstallAppButton } from "./components/InstallAppButton";
 import React, { useEffect, useState, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
@@ -280,7 +281,15 @@ export default function App() {
       {activeChat ? <Chat me={ext} match={activeChat} onBack={() => { setActiveChat(null); refreshProfile(); }} onOpenWallet={() => setShowWallet(true)} onProfileUpdated={refreshProfile} /> : (
         <>
           <header className="flex items-center justify-between border-b border-rose-100 thanal-animated-bg px-4 py-2.5">
-            <div></div>
+            <button type="button" onClick={() => setTab('profile')} className="flex items-center gap-2.5 text-left">
+              <div className="h-9 w-9 overflow-hidden rounded-full ring-2 ring-rose-300 bg-rose-100 shadow-sm">
+                <ProfileAvatar name={ext.name} photoUrl={ext.photo_url} className="h-full w-full object-cover" />
+              </div>
+              <div className="leading-tight">
+                <p className="text-xs font-extrabold text-slate-900 truncate max-w-[120px]">{ext.name}</p>
+                <p className="text-[10px] font-semibold text-rose-500">തണൽ</p>
+              </div>
+            </button>
             <div className="flex items-center gap-2">
               <button onClick={() => setShowWallet(true)} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold ${isMan ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
                 {isMan ? <><Coins className="h-4 w-4 text-amber-500" /><span>{ext.coins ?? 0} +</span></> : <><IndianRupee className="h-3.5 w-3.5" /><span>{(ext.earnings ?? 0).toFixed(2)}</span></>}
