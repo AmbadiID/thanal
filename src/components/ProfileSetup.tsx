@@ -381,7 +381,11 @@ export default function ProfileSetup({
               className="group relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-emerald-200 transition hover:ring-emerald-400"
             >
               {photoUrl ? (
-                <img src={photoUrl} alt="Profile" onError={() => setPhotoUrl(null)} className="h-full w-full object-cover" />
+                photoUrl.startsWith("http") || photoUrl.startsWith("data:") || photoUrl.startsWith("/") ? (
+                  <img src={photoUrl} alt="Profile" onError={() => setPhotoUrl(null)} className="h-full w-full object-cover" />
+                ) : (
+                  <CartoonAvatar id={photoUrl} className="h-full w-full" />
+                )
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-emerald-100">
                   <Camera className="h-9 w-9 text-emerald-400" />
