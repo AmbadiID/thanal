@@ -51,48 +51,42 @@ export default function Chat({
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages.length]);
 
-  useEffect(() => {
-    if (!callState) return;
-    const timer = setInterval(() => {
-      if (isMan) {
-        supabase.rpc('deduct_call_coins', { caller_uuid: me.id, receiver_uuid: match.profile.id, call_type: callState.type })
-          .then(({ data }) => {
-            onProfileUpdated?.();
-            if (!(data as { success: boolean } | null)?.success) {
-              endCall();
-              setAlertMsg('കോയിനുകൾ തീർന്നതിനാൽ കോൾ അവസാനിപ്പിച്ചു.');
-              onOpenWallet?.();
-            }
-          });
-      }
-    }, 60000);
-    return () => clearInterval(timer);
-  }, [callState, isMan, me.id, match.profile.id]);
-
   async function startCall(type: 'voice' | 'video') {
     setAlertMsg(null);
-    if (isMan) {
-      const { data, error } = await supabase.rpc('deduct_call_coins', { caller_uuid: me.id, receiver_uuid: match.profile.id, call_type: type });
-      const res = data as { success: boolean; required_coins?: number } | null;
-      if (error || !res?.success) {
-        setAlertMsg(`കോൾ ചെയ്യാൻ കുറഞ്ഞത് ${res?.required_coins ?? 15} Coins ആവശ്യമാണ്.`);
-        onOpenWallet?.();
-        return;
-      }
-      onProfileUpdated?.();
+    const minCoins = type === 'video' ? 6 : 2;
+    if (isMan && myCoins < minCoins) {
+      setAlertMsg(`കോൾ ചെയ്യാൻ കുറഞ്ഞത് ${minCoins} Coins ആവശ്യമാണ്.`);
+      onOpenWallet?.();
+      return;
     }
+
     const roomId = `thanal_${roomMatchId}_${Date.now()}`;
-    const { data: session } = await supabase.from('call_sessions')
-      .insert({ caller_id: me.id, caller_name: me.name, receiver_id: match.profile.id, call_type: type, room_id: roomId })
+    const { data: session, error } = await supabase.from('call_sessions')
+      .insert({
+        caller_id: me.id,
+        caller_name: me.name,
+        receiver_id: match.profile.id,
+        call_type: type,
+        room_id: roomId,
+        status: 'ringing'
+      })
       .select().maybeSingle();
+
+    if (error) {
+      setAlertMsg(`Call Error: ${error.message}`);
+      return;
+    }
     setCallState({ type, roomId, sessionId: session?.id });
   }
 
   async function endCall() {
     if (callState?.sessionId) {
       await supabase.from('call_sessions').update({ status: 'ended' }).eq('id', callState.sessionId);
+    } else if (callState?.roomId) {
+      await supabase.from('call_sessions').update({ status: 'ended' }).eq('room_id', callState.roomId);
     }
     setCallState(null);
+    onProfileUpdated?.();
   }
 
   async function handleBlock() {
@@ -138,7 +132,16 @@ export default function Chat({
   return (
     <div className="relative flex h-full flex-col bg-gradient-to-b from-rose-50 to-orange-50">
       {callState && (
-        <LiveCallRoom roomId={callState.roomId} userId={me.id} userName={me.name} callType={callState.type} onLeave={endCall} />
+        <LiveCallRoom
+          roomId={callState.roomId}
+          userId={me.id}
+          userName={me.name}
+          callType={callState.type}
+          receiverId={match.profile.id}
+          isCaller={true}
+          onCoinsDeducted={onProfileUpdated}
+          onLeave={endCall}
+        />
       )}
       {showBlock && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
@@ -179,7 +182,7 @@ export default function Chat({
       <form onSubmit={send} className="safe-bottom flex items-center gap-2 border-t bg-white px-3 pt-2">
         <button type="button" onClick={() => setShowGifts(!showGifts)} className="rounded-full bg-amber-100 p-2.5 text-amber-600"><Gift className="h-5 w-5" /></button>
         <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={isMan ? 'Message (1 Coin)…' : 'Message (Free)…'} className="flex-1 rounded-full bg-rose-50 px-4 py-2.5 text-sm outline-none" />
-<button type="submit" disabled={!draft.trim() || sending} className="rounded-full bg-rose-500 p-2.5 text-white"><Send className="h-4 w-4" /></button>
+        <button type="submit" disabled={!draft.trim() || sending} className="rounded-full bg-rose-500 p-2.5 text-white"><Send className="h-4 w-4" /></button>
       </form>
     </div>
   );

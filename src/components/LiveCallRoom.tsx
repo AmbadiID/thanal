@@ -158,7 +158,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
     if (channelRef.current) {
       await channelRef.current.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, hangup: true } });
     }
-    await supabase.from('call_sessions').update({ status: 'ended' }).eq('id', roomId);
+    await supabase.from('call_sessions').update({ status: 'ended' }).eq('room_id', roomId);
     cleanupAndLeave();
   };
 
