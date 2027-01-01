@@ -17,10 +17,18 @@ interface WalletModalProps {
 }
 
 const COIN_PACKS = [
-  { id: 'pack_1', coins: 50, price: 49, bonus: '' },
-  { id: 'pack_2', coins: 150, price: 129, bonus: '+10 Free' },
-  { id: 'pack_3', coins: 500, price: 399, bonus: '+50 Free' },
-  { id: 'pack_4', coins: 1200, price: 899, bonus: '+150 Free' },
+  { id: 'pack_t1', coins: 10, bonusCoins: 0, price: 9, bonus: 'Trial' },
+  { id: 'pack_0', coins: 15, bonusCoins: 0, price: 19, bonus: 'Starter' },
+  { id: 'pack_t2', coins: 30, bonusCoins: 0, price: 29, bonus: '' },
+  { id: 'pack_1', coins: 50, bonusCoins: 0, price: 49, bonus: '' },
+  { id: 'pack_2', coins: 100, bonusCoins: 5, price: 89, bonus: '+5 Free' },
+  { id: 'pack_3', coins: 150, bonusCoins: 10, price: 129, bonus: '+10 Free' },
+  { id: 'pack_t3', coins: 250, bonusCoins: 20, price: 199, bonus: '+20 Free' },
+  { id: 'pack_4', coins: 300, bonusCoins: 25, price: 249, bonus: '+25 Free' },
+  { id: 'pack_5', coins: 500, bonusCoins: 50, price: 399, bonus: '+50 Free' },
+  { id: 'pack_6', coins: 1200, bonusCoins: 150, price: 899, bonus: '+150 Free' },
+  { id: 'pack_7', coins: 2500, bonusCoins: 400, price: 1799, bonus: '+400 Free' },
+  { id: 'pack_8', coins: 5000, bonusCoins: 1000, price: 3499, bonus: '+1000 Free' },
 ];
 
 export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated }) => {
