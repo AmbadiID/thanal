@@ -25,20 +25,20 @@ const FREE_AVATARS = [
 ];
 
 const AVATAR_CHOICES = [
-  "https://dicebear.com",
-  "https://dicebear.com",
-  "https://dicebear.com",
-  "https://dicebear.com",
-  "https://dicebear.com",
-  "https://dicebear.com",
-  "https://dicebear.com",
-  "https://dicebear.com",
+  "https://api.https://dicebear.comlorelei/svg?seed=Anju&backgroundColor=ffe4e6",
+  "https://api.https://dicebear.comlorelei/svg?seed=Meera&backgroundColor=ffedd5",
+  "https://api.https://dicebear.comlorelei/svg?seed=Diya&backgroundColor=e0e7ff",
+  "https://api.https://dicebear.comlorelei/svg?seed=Nila&backgroundColor=dcfce7",
+  "https://api.https://dicebear.comadventurer/svg?seed=Arjun&backgroundColor=e0f2fe",
+  "https://api.https://dicebear.comadventurer/svg?seed=Rahul&backgroundColor=fef3c7",
+  "https://api.https://dicebear.comadventurer/svg?seed=Kiran&backgroundColor=f3e8ff",
+  "https://api.https://dicebear.comadventurer/svg?seed=Dev&backgroundColor=ffe4e6",
 ];
 
 const getAnimatedAvatar = (name: string, gender: string) => {
   const seed = encodeURIComponent(name || "thanal");
   const style = gender === "woman" ? "lorelei" : gender === "man" ? "adventurer" : "bottts";
-  return `https://dicebear.com{style}/svg?seed=${seed}&backgroundColor=ffe4e6,ffedd5,e0e7ff`;
+  return `https://api.https://dicebear.com${style}/svg?seed=${seed}&backgroundColor=ffe4e6,ffedd5,e0e7ff`;
 };
 
 export default function ProfileSetup({
