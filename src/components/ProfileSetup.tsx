@@ -24,6 +24,12 @@ const FREE_AVATARS = [
   "https://dicebear.com",
 ];
 
+const getAnimatedAvatar = (name: string, gender: string) => {
+  const seed = encodeURIComponent(name || "thanal");
+  const style = gender === "woman" ? "lorelei" : gender === "man" ? "adventurer" : "bottts";
+  return `https://dicebear.com{style}/svg?seed=${seed}&backgroundColor=ffe4e6,ffedd5,e0e7ff`;
+};
+
 export default function ProfileSetup({
   userId,
   email,
@@ -106,7 +112,7 @@ export default function ProfileSetup({
         district,
         bio: bio.trim(),
         interests,
-        photo_url: photoUrl,
+        photo_url: photoUrl || getAnimatedAvatar(name.trim(), gender),
       };
       const { error } = await supabase
         .from('profiles')
@@ -130,8 +136,12 @@ export default function ProfileSetup({
       {existing && !isEditing ? (
         <div className="mx-auto max-w-lg px-5 py-8">
           <div className="flex flex-col items-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-rose-100">
-            <div className="h-28 w-28 overflow-hidden rounded-full ring-4 ring-rose-200 bg-rose-100 flex items-center justify-center">
-              {photoUrl ? <img src={photoUrl} alt={name} className="h-full w-full object-cover" /> : <Camera className="h-10 w-10 text-rose-400" />}
+            <div className="relative">
+              <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-pink-500 opacity-75 blur-sm animate-pulse"></div>
+              <div className="relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-white bg-rose-100 flex items-center justify-center shadow-md">
+                <img src={photoUrl || getAnimatedAvatar(name, gender)} alt={name} className="h-full w-full object-cover animate-[bounce_3s_infinite]" />
+              </div>
+              <span className="absolute -bottom-1 right-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow">Live</span>
             </div>
             <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{name}{age ? `, ${age}` : ""}</h1>
             {district && <p className="mt-1 text-sm font-medium text-slate-500">{district}</p>}
@@ -142,6 +152,46 @@ export default function ProfileSetup({
               </div>
             )}
           </div>
+
+          {gender === "woman" ? (
+            <div className="mt-5 grid grid-cols-2 gap-3 text-left">
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-rose-100">
+                <p className="text-xs font-extrabold text-rose-600">💬 100% സൗജന്യ ചാറ്റ്</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">കോയിനുകളൊന്നും ചെലവാക്കാതെ തന്നെ പരിധിയില്ലാതെ ചാറ്റ് ചെയ്യാം.</p>
+              </div>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-pink-100">
+                <p className="text-xs font-extrabold text-pink-600">🔒 കർശന സുരക്ഷ</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">ലൈവ് സെൽഫി വെരിഫിക്കേഷൻ വഴി വ്യാജ അക്കൗണ്ടുകളെ തടയുന്നു.</p>
+              </div>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-emerald-100">
+                <p className="text-xs font-extrabold text-emerald-600">💰 വരുമാന അവസരം</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">കോളുകളിലൂടെയും ഗിഫ്റ്റുകളിലൂടെയും മികച്ച വരുമാനം നേടാം.</p>
+              </div>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-amber-100">
+                <p className="text-xs font-extrabold text-amber-600">🏦 24 മണിക്കൂറിൽ UPI</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">വാലറ്റിലെ തുക നേരിട്ട് നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ടിലേക്ക് പിൻവലിക്കാം.</p>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-5 grid grid-cols-2 gap-3 text-left">
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-sky-100">
+                <p className="text-xs font-extrabold text-sky-600">✅ 100% വെരിഫൈഡ്</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">ലൈവ് സെൽഫി പരിശോധന പൂർത്തിയാക്കിയ യഥാർത്ഥ പ്രൊഫൈലുകൾ മാത്രം.</p>
+              </div>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-amber-100">
+                <p className="text-xs font-extrabold text-amber-600">📞 കണക്ട് ആയാൽ മാത്രം</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">മറുതലയ്ക്കൽ കോൾ എടുത്താൽ മാത്രമേ കോയിൻ കുറയുകയുള്ളൂ.</p>
+              </div>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-rose-100">
+                <p className="text-xs font-extrabold text-rose-600">🎁 ചാറ്റ് & ഗിഫ്റ്റുകൾ</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">ഇഷ്ടപ്പെട്ടവരുമായി നേരിട്ട് സംസാരിക്കാനും ഗിഫ്റ്റുകൾ അയക്കാനും സാധിക്കും.</p>
+              </div>
+              <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-indigo-100">
+                <p className="text-xs font-extrabold text-indigo-600">🎙️ ക്ലബ്ബുകൾ & AI സഹായം</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">പുതിയ സൗഹൃദങ്ങൾക്കായി ലൈവ് ക്ലബ്ബുകളും 24/7 AI സപ്പോർട്ടും.</p>
+              </div>
+            </div>
+          )}
         </div>
       ) : (
       <div className="mx-auto max-w-lg px-5 py-8">
