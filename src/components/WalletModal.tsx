@@ -116,52 +116,57 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 border-b border-slate-100 bg-slate-50 p-4">
+        <div className={`grid ${isMan ? "grid-cols-1" : "grid-cols-2"} gap-3 border-b border-slate-100 bg-slate-50 p-4`}>
           <div className="rounded-2xl bg-white p-3 shadow-sm border border-amber-100">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-600">
               <Coins className="h-4 w-4" /> ലഭ്യമായ Coins
             </div>
             <p className="mt-1 text-2xl font-extrabold text-slate-900">{currentCoins}</p>
           </div>
-
-          <div className="rounded-2xl bg-white p-3 shadow-sm border border-yellow-200">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-yellow-600">
-              <Flower2 className="h-4 w-4" /> Yellow Roses
+          {!isMan && (
+            <div className="rounded-2xl bg-white p-3 shadow-sm border border-yellow-200">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-yellow-600">
+                <Flower2 className="h-4 w-4" /> Yellow Roses
+              </div>
+              <p className="mt-1 text-2xl font-extrabold text-slate-900">
+                {currentRoses} <span className="text-xs font-medium text-emerald-600">(₹{rupeesValue})</span>
+              </p>
             </div>
-            <p className="mt-1 text-2xl font-extrabold text-slate-900">
-              {currentRoses} <span className="text-xs font-medium text-emerald-600">(₹{rupeesValue})</span>
-            </p>
-          </div>
+          )}
         </div>
 
         <div className="flex border-b border-slate-100 px-4 pt-2 text-xs font-bold">
           <button
             type="button"
-            onClick={() => { setTab('coins'); setMessage(null); }}
+            onClick={() => { setTab("coins"); setMessage(null); }}
             className={`flex-1 border-b-2 py-2.5 text-center transition ${
-              tab === 'coins' ? 'border-rose-500 text-rose-600' : 'border-transparent text-slate-500'
+              tab === "coins" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500"
             }`}
           >
             Coins വാങ്ങുക
           </button>
-          <button
-            type="button"
-            onClick={() => { setTab('roses'); setMessage(null); }}
-            className={`flex-1 border-b-2 py-2.5 text-center transition ${
-              tab === 'roses' ? 'border-rose-500 text-rose-600' : 'border-transparent text-slate-500'
-            }`}
-          >
-            എങ്ങനെ സമ്പാദിക്കാം?
-          </button>
-          <button
-            type="button"
-            onClick={() => { setTab('withdraw'); setMessage(null); }}
-            className={`flex-1 border-b-2 py-2.5 text-center transition ${
-              tab === 'withdraw' ? 'border-rose-500 text-rose-600' : 'border-transparent text-slate-500'
-            }`}
-          >
-            Withdraw (₹)
-          </button>
+          {!isMan && (
+            <>
+              <button
+                type="button"
+                onClick={() => { setTab("roses"); setMessage(null); }}
+                className={`flex-1 border-b-2 py-2.5 text-center transition ${
+                  tab === "roses" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500"
+                }`}
+              >
+                എങ്ങനെ സമ്പാദിക്കാം?
+              </button>
+              <button
+                type="button"
+                onClick={() => { setTab("withdraw"); setMessage(null); }}
+                className={`flex-1 border-b-2 py-2.5 text-center transition ${
+                  tab === "withdraw" ? "border-rose-500 text-rose-600" : "border-transparent text-slate-500"
+                }`}
+              >
+                Withdraw (₹)
+              </button>
+            </>
+          )}
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
