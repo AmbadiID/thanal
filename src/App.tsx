@@ -108,13 +108,47 @@ export default function App() {
   }
 
   if (showSplash) return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-rose-600 via-pink-600 to-orange-500 text-white">
-      <div className="relative flex flex-col items-center animate-bounce">
-        <div className="flex h-28 w-28 items-center justify-center rounded-[32px] bg-white p-3 shadow-2xl ring-4 ring-white/30">
-          <img src="/logo.png" alt="Thanal" className="h-full w-full object-contain" />
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#031c0c] via-[#062b14] to-[#021007] text-white overflow-hidden">
+      <style>{`
+        @keyframes introReveal {
+          0% { opacity: 0; transform: scale(0.84) translateY(22px); }
+          100% { opacity: 1; transform: scale(1) translateY(0px); }
+        }
+        @keyframes gentleFloat {
+          0%, 100% { transform: translateY(0px) scale(1); }
+          50% { transform: translateY(-6px) scale(1.025); }
+        }
+        @keyframes sunGlow {
+          0%, 100% { opacity: 0.4; transform: scale(1); }
+          50% { opacity: 0.9; transform: scale(1.18); }
+        }
+        .animate-intro-reveal {
+          animation: introReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                     gentleFloat 3s ease-in-out 0.9s infinite;
+        }
+        .animate-sun-glow {
+          animation: sunGlow 2.8s ease-in-out infinite;
+        }
+      `}</style>
+      <div className="absolute h-80 w-80 rounded-full bg-amber-400/20 blur-3xl animate-sun-glow pointer-events-none" />
+      <div className="absolute h-64 w-64 rounded-full bg-emerald-400/20 blur-2xl animate-pulse pointer-events-none" />
+      <div className="relative z-10 flex flex-col items-center justify-center px-6">
+        <div className="animate-intro-reveal relative w-64 sm:w-72 aspect-[3/4] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(16,185,129,0.45)] ring-2 ring-emerald-400/35 bg-[#04210e]">
+          <img
+            src="/thanal-intro.png"
+            alt="Thanal - Together Always..."
+            className="w-[110%] max-w-none h-full object-cover object-left"
+          />
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent pointer-events-none" />
         </div>
-        <h1 className="mt-5 text-5xl font-black tracking-tight drop-shadow-md">Thanal</h1>
-        <p className="mt-2 text-sm font-semibold text-rose-100 animate-pulse">Where Malayali hearts connect...</p>
+        <p className="mt-6 text-xs font-semibold tracking-widest uppercase text-emerald-200/90 animate-pulse">
+          Where Malayali hearts connect...
+        </p>
+      </div>
+      <div className="absolute bottom-10 flex items-center gap-2">
+        <span className="h-2 w-2 rounded-full bg-amber-300 animate-bounce [animation-delay:-0.3s]" />
+        <span className="h-2 w-2 rounded-full bg-emerald-400 animate-bounce [animation-delay:-0.15s]" />
+        <span className="h-2 w-2 rounded-full bg-lime-300 animate-bounce" />
       </div>
     </div>
   );
