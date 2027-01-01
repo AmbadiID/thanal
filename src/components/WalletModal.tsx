@@ -32,6 +32,8 @@ const COIN_PACKS = [
 ];
 
 export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated }) => {
+  const [pack, setPack] = useState<any>(null);
+  const [utr, setUtr] = useState("");
   const [tab, setTab] = useState<'coins' | 'roses' | 'withdraw'>('coins');
   const [upiId, setUpiId] = useState('');
   const [withdrawRoses, setWithdrawRoses] = useState('100');
@@ -44,7 +46,8 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
   const currentRoses = me.earnings ?? me.yellow_roses ?? 0;
   const rupeesValue = (currentRoses * 0.5).toFixed(2);
 
-  const handleBuyCoins = async (coinsToAdd: number) => {
+  const submitUtr = async (e: any) => { e.preventDefault(); if (!pack || utr.trim().length < 8) { setMessage("Enter valid 12-digit UTR"); return; } setBusy(true); const { error } = await supabase.from("coin_orders").insert({ user_id: me.id, user_name: me.name, coins: pack.coins, rupees: pack.price, utr_number: utr.trim(), status: "pending" }); setBusy(false); if (error) setMessage(error.message); else { setMessage("Payment submitted! Admin will approve soon."); setPack(null); setUtr(""); } };
+  const oldBuy = async (coinsToAdd: number) => {
     setBusy(true);
     setMessage(null);
     try {
@@ -184,7 +187,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
             </div>
           )}
 
-          {tab === 'coins' && (
+          {tab === 'coins' && pack && (<form onSubmit={submitUtr} className="space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><div className="flex justify-between font-bold text-sm"><span>{pack.coins} Coins = Rs.{pack.price}</span><button type="button" onClick={()=>setPack(null)} className="text-xs underline">Back</button></div><p className="text-xs font-bold">1. Pay Rs.{pack.price} to UPI: <span className="font-mono text-indigo-700">thanalapp484@oksbi</span></p><a href={`upi://pay?pa=thanalapp484@oksbi&pn=Thanal&am=${pack.price}&cu=INR`} className="block rounded-xl bg-indigo-600 py-2 text-center text-xs font-bold text-white">Pay via GPay / PhonePe</a><input type="text" required placeholder="2. Enter 12-digit UTR Number" value={utr} onChange={(e)=>setUtr(e.target.value)} className="w-full rounded-xl border bg-white px-3 py-2 text-sm font-mono" /><button type="submit" disabled={busy} className="w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white">{busy?"Sending...":"Submit UTR"}</button></form>)}{tab === 'coins' && !pack && (
             <div className="space-y-3">
               <p className="text-xs text-slate-500">
                 ഗിഫ്റ്റുകൾ നൽകാനും ഓഡിയോ/വീഡിയോ കോളുകൾ വിളിക്കാനും Coins ഉപയോഗിക്കുക (Non-refundable).
@@ -195,7 +198,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({ me, onClose, onUpdated
                     key={pack.id}
                     type="button"
                     disabled={busy}
-                    onClick={() => handleBuyCoins(pack.coins)}
+                    onClick={() => { setPack(pack); setMessage(null); }}
                     className="flex flex-col items-center rounded-2xl border-2 border-slate-100 p-4 transition hover:border-emerald-400 hover:bg-emerald-50/40"
                   >
                     <span className="flex items-center gap-1 text-lg font-extrabold text-amber-600">
