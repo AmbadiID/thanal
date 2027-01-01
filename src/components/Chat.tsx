@@ -31,7 +31,7 @@ export default function Chat({
   const [alertMsg, setAlertMsg] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const isMan = me.gender === 'man';
+  const isMan = me.gender === 'man' || me.gender === 'male';
   const myCoins = me.coins ?? 0;
 
   const roomMatchId = match.id.startsWith('direct-')
