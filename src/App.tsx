@@ -290,7 +290,7 @@ export default function App() {
           <main className="flex-1 overflow-y-auto no-scrollbar">
             {tab === 'home' && <HomeConnect me={ext} onProfileUpdated={refreshProfile} onOpenWallet={() => setShowWallet(true)} onStartDirectChat={handleDirectChat} />}
             {tab === 'discover' && <Discover me={profile} />}
-            {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} />}
+            {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} onFindMate={() => setTab("discover")} onInvite={handleShareApp} />}
             {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} onProfileUpdated={refreshProfile} />}
             {tab === 'recents' && <Recents me={profile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
             {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onOpenWallet={() => setShowWallet(true)} onDone={() => { refreshProfile(); setTab('home'); }} />}
