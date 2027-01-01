@@ -105,8 +105,12 @@ export default function App() {
 
   useEffect(() => {
     if (!profile?.id) return;
-    const ch = supabase.channel(`calls-${profile.id}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'call_sessions', filter: `receiver_id=eq.${profile.id}` },
-      (p) => { const r = p.new as IncomingCall & { status: string }; if (r.status === 'ringing') setIncomingCall(r); }).subscribe();
+    const ch = supabase.channel(`calls-${profile.id}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'call_sessions', filter: `receiver_id=eq.${profile.id}` },
+        (p) => { const r = p.new as IncomingCall & { status: string }; if (r.status === 'ringing') setIncomingCall(r); })
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'call_sessions', filter: `receiver_id=eq.${profile.id}` },
+        (p) => { const r = p.new as IncomingCall & { status: string }; if (r.status !== 'ringing') setIncomingCall((prev) => (prev?.id === r.id ? null : prev)); })
+      .subscribe();
     return () => { supabase.removeChannel(ch); };
   }, [profile?.id]);
 
