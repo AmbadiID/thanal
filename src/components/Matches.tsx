@@ -51,7 +51,7 @@ export default function Matches({
     <div className="flex h-full flex-col overflow-y-auto pb-6">
       <div className="flex items-center justify-between px-5 pt-4 pb-2">
         <div className="flex items-center gap-2.5">
-          {me.photo_url ? <ProfileAvatar name={me.name} photoUrl={me.photo_url}  alt={me.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-emerald-400"  /> : <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-sm font-black text-white">{me.name?.charAt(0) || 'T'}</div>}
+          <ProfileAvatar name={me.name} photoUrl={me.photo_url}  alt={me.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-emerald-400"  />
           <div className="flex items-center gap-1 rounded-full bg-amber-100/95 px-3 py-1 text-xs font-extrabold text-amber-800"><Coins className="h-3.5 w-3.5 text-amber-600" /><span>{coins}</span></div>
         </div>
         <button type="button" onClick={() => onFindMate?.()} className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-white/90 px-4 py-1.5 text-xs font-extrabold text-emerald-800 shadow-xs active:scale-95"><Compass className="h-4 w-4 text-emerald-600" /><span>Find Mate</span></button>
@@ -116,7 +116,7 @@ export default function Matches({
     <div className="flex h-full flex-col overflow-y-auto pb-6">
       <div className="flex items-center justify-between px-5 pt-4 pb-2">
         <div className="flex items-center gap-2.5">
-          {me.photo_url ? <ProfileAvatar name={me.name} photoUrl={me.photo_url}  alt={me.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-emerald-400"  /> : <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-sm font-black text-white">{me.name?.charAt(0) || 'T'}</div>}
+          <ProfileAvatar name={me.name} photoUrl={me.photo_url}  alt={me.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-emerald-400"  />
           <div className="flex items-center gap-1 rounded-full bg-amber-100/95 px-3 py-1 text-xs font-extrabold text-amber-800"><Coins className="h-3.5 w-3.5 text-amber-600" /><span>{coins}</span></div>
         </div>
         <button type="button" onClick={() => onFindMate?.()} className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-white/90 px-4 py-1.5 text-xs font-extrabold text-emerald-800 shadow-xs active:scale-95"><Compass className="h-4 w-4 text-emerald-600" /><span>Find Mate</span></button>
