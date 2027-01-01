@@ -26,7 +26,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
-  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 2400); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 3800); return () => clearTimeout(t); }, []);
   const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
   const [tab, setTab] = useState<Tab>('home');
   const [activeChat, setActiveChat] = useState<MatchWithProfile | null>(null);
@@ -108,44 +108,138 @@ export default function App() {
   }
 
   if (showSplash) return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#031c0c] via-[#062b14] to-[#021007] text-white overflow-hidden">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#021208] text-white overflow-hidden">
       <style>{`
-        @keyframes introReveal {
-          0% { opacity: 0; transform: scale(0.84) translateY(22px); }
-          100% { opacity: 1; transform: scale(1) translateY(0px); }
+        @keyframes walkLeft {
+          0% { transform: translateX(-140px); opacity: 0; }
+          15% { opacity: 1; }
+          30% { transform: translateX(-105px) translateY(-5px); }
+          45% { transform: translateX(-70px) translateY(0px); }
+          60% { transform: translateX(-35px) translateY(-5px); }
+          75% { transform: translateX(0px) translateY(0px); opacity: 1; }
+          82% { opacity: 0; }
+          100% { opacity: 0; }
         }
-        @keyframes gentleFloat {
-          0%, 100% { transform: translateY(0px) scale(1); }
-          50% { transform: translateY(-6px) scale(1.025); }
+        @keyframes walkRight {
+          0% { transform: translateX(140px); opacity: 0; }
+          15% { opacity: 1; }
+          30% { transform: translateX(105px) translateY(-5px); }
+          45% { transform: translateX(70px) translateY(0px); }
+          60% { transform: translateX(35px) translateY(-5px); }
+          75% { transform: translateX(0px) translateY(0px); opacity: 1; }
+          82% { opacity: 0; }
+          100% { opacity: 0; }
         }
-        @keyframes sunGlow {
-          0%, 100% { opacity: 0.4; transform: scale(1); }
-          50% { opacity: 0.9; transform: scale(1.18); }
+        @keyframes sitAppear {
+          0%, 72% { opacity: 0; transform: translateY(-6px) scale(0.95); }
+          84% { opacity: 1; transform: translateY(0px) scale(1); }
+          100% { opacity: 1; transform: translateY(0px) scale(1); }
         }
-        .animate-intro-reveal {
-          animation: introReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-                     gentleFloat 3s ease-in-out 0.9s infinite;
+        @keyframes sunBurst {
+          0%, 65% { opacity: 0.15; transform: scale(0.7); }
+          85% { opacity: 0.95; transform: scale(1.15); }
+          100% { opacity: 0.85; transform: scale(1.05); }
         }
-        .animate-sun-glow {
-          animation: sunGlow 2.8s ease-in-out infinite;
+        @keyframes logoRise {
+          0%, 75% { opacity: 0; transform: translateY(16px) scale(0.94); }
+          92% { opacity: 1; transform: translateY(0px) scale(1); }
+          100% { opacity: 1; transform: translateY(0px) scale(1); }
         }
+        .anim-walk-left { animation: walkLeft 3.4s ease-out forwards; }
+        .anim-walk-right { animation: walkRight 3.4s ease-out forwards; }
+        .anim-sit { animation: sitAppear 3.4s ease-out forwards; }
+        .anim-sun { animation: sunBurst 3.4s ease-out forwards; }
+        .anim-logo { animation: logoRise 3.4s ease-out forwards; }
       `}</style>
-      <div className="absolute h-80 w-80 rounded-full bg-amber-400/20 blur-3xl animate-sun-glow pointer-events-none" />
-      <div className="absolute h-64 w-64 rounded-full bg-emerald-400/20 blur-2xl animate-pulse pointer-events-none" />
-      <div className="relative z-10 flex flex-col items-center justify-center px-6">
-        <div className="animate-intro-reveal relative w-64 sm:w-72 aspect-[3/4] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(16,185,129,0.45)] ring-2 ring-emerald-400/35 bg-[#04210e]">
-          <img
-            src="/thanal-intro.png"
-            alt="Thanal - Together Always..."
-            className="w-[110%] max-w-none h-full object-cover object-left"
+
+      {/* Background Forest & Golden Light */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#042410] via-[#083819] to-[#021208]" />
+      <div className="anim-sun absolute top-[28%] h-72 w-72 rounded-full bg-amber-300/35 blur-3xl pointer-events-none" />
+
+      {/* Full Screen Interactive Scene */}
+      <div className="relative z-10 flex h-full w-full max-w-md flex-col items-center justify-center px-4">
+        <svg viewBox="0 0 400 440" className="w-full max-w-[380px] overflow-visible drop-shadow-2xl">
+          <defs>
+            <radialGradient id="sunGlowGrad" cx="50%" cy="55%" r="45%">
+              <stop offset="0%" stopColor="#fef08a" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#84cc16" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#052e16" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="hillGrad" cx="50%" cy="20%" r="80%">
+              <stop offset="0%" stopColor="#65a30d" />
+              <stop offset="55%" stopColor="#15803d" />
+              <stop offset="100%" stopColor="#052e16" />
+            </radialGradient>
+          </defs>
+
+          {/* Golden Sunrise Behind Tree */}
+          <circle cx="200" cy="215" r="145" fill="url(#sunGlowGrad)" className="anim-sun" />
+
+          {/* Lush Green Tree Canopy */}
+          <g>
+            <ellipse cx="200" cy="120" rx="135" ry="62" fill="#166534" />
+            <ellipse cx="135" cy="140" rx="85" ry="48" fill="#15803d" />
+            <ellipse cx="265" cy="140" rx="85" ry="48" fill="#15803d" />
+            <ellipse cx="200" cy="105" rx="105" ry="52" fill="#4d7c0f" />
+            <ellipse cx="165" cy="118" rx="70" ry="38" fill="#65a30d" />
+            <ellipse cx="235" cy="118" rx="70" ry="38" fill="#84cc16" opacity="0.85" />
+          </g>
+
+          {/* Tree Trunk & Branches */}
+          <path
+            d="M190 255 Q192 200 186 155 L145 125 M194 170 L200 120 M210 255 Q208 200 214 155 L255 125"
+            stroke="#27170c"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent pointer-events-none" />
-        </div>
-        <p className="mt-6 text-xs font-semibold tracking-widest uppercase text-emerald-200/90 animate-pulse">
-          Where Malayali hearts connect...
-        </p>
+          <path d="M188 258 Q194 210 192 165 L208 165 Q206 210 212 258 Z" fill="#1c1008" />
+
+          {/* Green Grass Hill */}
+          <path d="M40 285 Q200 220 360 285 Q290 315 200 315 Q110 315 40 285 Z" fill="url(#hillGrad)" />
+
+          {/* Walking Person Left (Walks in and fades as seated silhouette appears) */}
+          <g className="anim-walk-left">
+            <circle cx="158" cy="212" r="8.5" fill="#090d0a" />
+            <path d="M158 222 L158 246 L149 266 M158 246 L167 266 M158 228 L168 240 M158 228 L149 240" stroke="#090d0a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+
+          {/* Walking Person Right */}
+          <g className="anim-walk-right">
+            <circle cx="242" cy="212" r="8.5" fill="#090d0a" />
+            <path d="M242 222 L242 246 L233 266 M242 246 L251 266 M242 228 L232 240 M242 228 L251 240" stroke="#090d0a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+
+          {/* Seated Couple Under the Tree (Appears right when walkers arrive!) */}
+          <g className="anim-sit">
+            {/* Left Seated Silhouette */}
+            <circle cx="164" cy="222" r="8.5" fill="#090d0a" />
+            <path d="M164 232 Q160 246 164 256 L142 263 M162 238 L150 250 L160 256" stroke="#090d0a" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            {/* Right Seated Silhouette */}
+            <circle cx="232" cy="225" r="8" fill="#090d0a" />
+            <path d="M232 234 Q236 247 232 256 L256 262 M234 240 L246 251 L236 256" stroke="#090d0a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+
+          {/* Thanal Branding & Leaf Swoosh */}
+          <g className="anim-logo">
+            <path d="M115 265 Q65 315 135 352" stroke="#84cc16" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+            <path d="M300 265 Q318 245 332 252 Q322 270 300 265 Z" fill="#84cc16" />
+            <path d="M296 266 Q298 242 312 240 Q312 258 296 266 Z" fill="#a3e635" />
+            <text x="200" y="330" textAnchor="middle" fill="#ffffff" fontSize="58" fontWeight="900" letterSpacing="1">
+              തണൽ
+            </text>
+            <text x="200" y="362" textAnchor="middle" fill="#bef264" fontSize="22" fontWeight="800" letterSpacing="7">
+              THANAL
+            </text>
+            <text x="200" y="390" textAnchor="middle" fill="#f8fafc" fontSize="17" fontWeight="600" letterSpacing="0.5">
+              Together Always...
+            </text>
+          </g>
+        </svg>
       </div>
-      <div className="absolute bottom-10 flex items-center gap-2">
+
+      {/* Bottom Loading Indicator */}
+      <div className="absolute bottom-8 z-10 flex items-center gap-2">
         <span className="h-2 w-2 rounded-full bg-amber-300 animate-bounce [animation-delay:-0.3s]" />
         <span className="h-2 w-2 rounded-full bg-emerald-400 animate-bounce [animation-delay:-0.15s]" />
         <span className="h-2 w-2 rounded-full bg-lime-300 animate-bounce" />
