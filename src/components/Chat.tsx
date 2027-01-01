@@ -1,3 +1,4 @@
+import { ProfileAvatar } from "./ScenicAvatar";
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Send, Gift, Phone, Video, Coins, ShieldAlert, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';

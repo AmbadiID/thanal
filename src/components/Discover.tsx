@@ -1,3 +1,4 @@
+import { ProfileAvatar } from "./ScenicAvatar";
 import { useEffect, useState } from 'react';
 import { Heart, X, MapPin, Sparkles, Frown } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -126,11 +127,10 @@ export default function Discover({ me }: { me: Profile }) {
                     } ${!isTop ? 'pointer-events-none' : ''}`}
                   >
                     {p.photo_url ? (
-                      <img
-                        src={p.photo_url}
+                      <ProfileAvatar name={p.name} photoUrl={p.photo_url} 
                         alt={p.name}
                         className="h-[62%] w-full object-cover"
-                      />
+                       />
                     ) : (
                       <div className="flex h-[62%] w-full items-center justify-center bg-gradient-to-br from-rose-200 to-orange-200">
                         <span className="text-6xl font-extrabold text-rose-600/70">
@@ -206,11 +206,10 @@ export default function Discover({ me }: { me: Profile }) {
               You and {matchPopup.name} liked each other. Say a big hi!
             </p>
             {matchPopup.photo_url && (
-              <img
-                src={matchPopup.photo_url}
+              <ProfileAvatar name={matchPopup.name} photoUrl={matchPopup.photo_url} 
                 alt={matchPopup.name}
                 className="mx-auto mt-5 h-24 w-24 rounded-full object-cover ring-4 ring-white/60"
-              />
+               />
             )}
             <button
               type="button"
