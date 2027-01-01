@@ -101,7 +101,7 @@ export default function Matches({
             if (!p) return null;
             return (
               <button key={m.id} type="button" onClick={() => onOpenChat({ ...m, profile: p })} className="flex w-full items-center gap-3.5 rounded-2xl bg-white/90 p-3.5 text-left shadow-sm ring-1 ring-emerald-100 active:scale-[0.98]">
-                {p.photo_url ? <ProfileAvatar name={p.name} photoUrl={p.photo_url}  alt={p.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-emerald-200"  /> : <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-lg font-black text-emerald-700">{p.name.charAt(0)}</div>}
+                <ProfileAvatar name={p.name} photoUrl={p.photo_url}  alt={p.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-emerald-200"  />
                 <div className="min-w-0 flex-1"><p className="truncate font-extrabold text-slate-900">{p.name}, {p.age}</p><p className="truncate text-xs text-slate-500">{p.district}, Kerala</p></div>
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow"><MessageCircle className="h-4 w-4 fill-current" /></div>
               </button>
@@ -166,7 +166,7 @@ export default function Matches({
             if (!p) return null;
             return (
               <button key={m.id} type="button" onClick={() => onOpenChat({ ...m, profile: p })} className="flex w-full items-center gap-3.5 rounded-2xl bg-white/90 p-3.5 text-left shadow-sm ring-1 ring-emerald-100 active:scale-[0.98]">
-                {p.photo_url ? <ProfileAvatar name={p.name} photoUrl={p.photo_url}  alt={p.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-emerald-200"  /> : <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-lg font-black text-emerald-700">{p.name.charAt(0)}</div>}
+                <ProfileAvatar name={p.name} photoUrl={p.photo_url}  alt={p.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-emerald-200"  />
                 <div className="min-w-0 flex-1"><p className="truncate font-extrabold text-slate-900">{p.name}, {p.age}</p><p className="truncate text-xs text-slate-500">{p.district}, Kerala</p></div>
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow"><MessageCircle className="h-4 w-4 fill-current" /></div>
               </button>

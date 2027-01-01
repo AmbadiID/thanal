@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 export const AVATAR_STYLES = [
   { id: "av_0", label: "Sunset Beach" },
@@ -17,8 +17,11 @@ export function getScenicId(name?: string | null, photoUrl?: string | null) {
   return `av_${idx}`;
 }
 
-export function isCustomPhoto(photoUrl?: string | null) {
-  return Boolean(photoUrl && photoUrl.startsWith("http") && !photoUrl.includes("dicebear"));
+export function isValidHttpPhoto(photoUrl?: string | null) {
+  if (!photoUrl) return false;
+  if (!photoUrl.startsWith("http")) return false;
+  if (photoUrl.includes("dicebear")) return false;
+  return true;
 }
 
 export function ScenicAvatar({ id, className = "h-full w-full" }: { id: string; className?: string }) {
@@ -47,8 +50,9 @@ export function ScenicAvatar({ id, className = "h-full w-full" }: { id: string; 
 }
 
 export function ProfileAvatar({ name, photoUrl, alt, className = "h-full w-full object-cover" }: { name?: string | null; photoUrl?: string | null; alt?: string; className?: string }) {
-  if (isCustomPhoto(photoUrl)) {
-    return <img src={photoUrl!} alt={name || "Profile"} className={className} />;
+  const [failed, setFailed] = useState(false);
+  if (isValidHttpPhoto(photoUrl) && !failed) {
+    return <img src={photoUrl!} alt={alt || name || "Profile"} onError={() => setFailed(true)} className={className} />;
   }
   return <ScenicAvatar id={getScenicId(name, photoUrl)} className={className} />;
 }
