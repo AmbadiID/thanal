@@ -290,11 +290,7 @@ export default function App() {
                 <p className="text-[10px] font-semibold text-rose-500">തണൽ</p>
               </div>
             </button>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setShowWallet(true)} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold ${isMan ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                {isMan ? <><Coins className="h-4 w-4 text-amber-500" /><span>{ext.coins ?? 0} +</span></> : <><IndianRupee className="h-3.5 w-3.5" /><span>{(ext.earnings ?? 0).toFixed(2)}</span></>}
-              </button>
-            </div>
+            <div></div>
           </header>
           <main className="flex-1 overflow-y-auto no-scrollbar">
             {tab === 'home' && <HomeConnect me={ext} onProfileUpdated={refreshProfile} onOpenWallet={() => setShowWallet(true)} onStartDirectChat={handleDirectChat} />}
