@@ -30,11 +30,18 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
   const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
   const localStreamRef = useRef<MediaStream | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
+  const channelRef = useRef<any>(null);
 
   const isVideo = callType === 'video';
   const intervalSec = isVideo ? 15 : 10;
   const roseRate = isVideo ? 3 : 1;
   const coinCost = isVideo ? 6 : 2;
+
+  const cleanupAndLeave = () => {
+    localStreamRef.current?.getTracks().forEach((t) => t.stop());
+    pcRef.current?.close();
+    onLeave();
+  };
 
   useEffect(() => {
     if (!userId) return;
@@ -48,6 +55,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
     const pc = new RTCPeerConnection(ICE_SERVERS);
     pcRef.current = pc;
     const channel = supabase.channel(`webrtc-room-${roomId}`, { config: { broadcast: { self: false } } });
+    channelRef.current = channel;
 
     pc.onicecandidate = (e) => {
       if (e.candidate) channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, candidate: e.candidate } });
@@ -55,12 +63,19 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
     pc.ontrack = (e) => {
       const [remoteStream] = e.streams;
       if (!remoteStream) return;
-      setStatusText('Connected • Live'); if (isCaller && receiverId && !deductedRef.current) { deductedRef.current = true; supabase.rpc('deduct_call_coins', { caller_uuid: userId, receiver_uuid: receiverId, call_type: callType === 'video' ? 'video' : 'voice' }).then(() => onCoinsDeducted?.()); }
+      setStatusText('Connected • Live');
+      if (isCaller && receiverId && !deductedRef.current) {
+        deductedRef.current = true;
+        supabase.rpc('deduct_call_coins', { caller_uuid: userId, receiver_uuid: receiverId, call_type: callType === 'video' ? 'video' : 'voice' }).then(() => onCoinsDeducted?.());
+      }
       if (remoteVideoRef.current) { remoteVideoRef.current.srcObject = remoteStream; remoteVideoRef.current.play().catch(() => {}); }
       if (remoteAudioRef.current) { remoteAudioRef.current.srcObject = remoteStream; remoteAudioRef.current.play().catch(() => {}); }
     };
     pc.onconnectionstatechange = () => {
       if (pc.connectionState === 'connected') setStatusText('Connected • Live');
+      if (pc.connectionState === 'disconnected' || pc.connectionState === 'closed' || pc.connectionState === 'failed') {
+        cleanupAndLeave();
+      }
     };
 
     (async () => {
@@ -76,6 +91,10 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
 
       channel.on('broadcast', { event: 'signal' }, async ({ payload }) => {
         if (!payload || payload.sender === userId) return;
+        if (payload.hangup) {
+          cleanupAndLeave();
+          return;
+        }
         try {
           if (payload.ready) {
             const offer = await pc.createOffer();
@@ -107,8 +126,10 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
       supabase.removeChannel(channel);
     };
   }, [roomId, userId, isVideo]);
+
   useEffect(() => {
-    const timer = setInterval(() => { if (statusText !== "Connected") return;
+    const timer = setInterval(() => {
+      if (!statusText.startsWith('Connected')) return;
       setSeconds((prev) => {
         const next = prev + 1;
         if (next % intervalSec === 0) {
@@ -133,10 +154,12 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
     localStreamRef.current?.getVideoTracks().forEach((t) => { t.enabled = !next; });
   };
 
-  const handleEndCall = () => {
-    localStreamRef.current?.getTracks().forEach((t) => t.stop());
-    pcRef.current?.close();
-    onLeave();
+  const handleEndCall = async () => {
+    if (channelRef.current) {
+      await channelRef.current.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, hangup: true } });
+    }
+    await supabase.from('call_sessions').update({ status: 'ended' }).eq('id', roomId);
+    cleanupAndLeave();
   };
 
   const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
