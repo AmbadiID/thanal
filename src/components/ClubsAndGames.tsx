@@ -53,7 +53,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
   };
 
   const handleShareTask = () => {
-    window.open(`https://wa.me{encodeURIComponent("🌿 Thanal App: " + window.location.origin)}`, "_blank");
+    window.open(`https://wa.me/?text=${encodeURIComponent("🌿 Thanal App: " + window.location.origin)}`, "_blank");
     if (!sDone) {
       localStorage.setItem(`s_${me.id}_${day}`, "1");
       setSDone(true);

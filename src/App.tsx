@@ -129,7 +129,7 @@ export default function App() {
     const url = code ? `${window.location.origin}/?ref=${code}` : window.location.origin;
     const text = `🌿 Thanal App! എന്റെ ലിങ്ക് വഴി ജോയിൻ ചെയ്താൽ 25 Free Coins ലഭിക്കും (Code: ${code}):\n👉 ${url}`;
     if (navigator.share) navigator.share({ title: 'Thanal', text, url }).catch(() => {});
-    else window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
+    else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   }
 
   async function handleDirectChat(target: ExtendedProfile) {
