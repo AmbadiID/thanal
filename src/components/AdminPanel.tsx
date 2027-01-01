@@ -18,6 +18,7 @@ interface AdminPanelProps {
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
   const [orders, setOrders] = useState<any[]>([]);
+  const [roomProfit, setRoomProfit] = useState<number>(0);
   const [requests, setRequests] = useState<WithdrawalRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -31,6 +32,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
     if (data) setRequests(data);
     const { data: od } = await supabase.from("coin_orders").select("*").order("created_at", { ascending: false });
     if (od) setOrders(od);
+    const { data: rr } = await supabase.from("room_revenue").select("admin_profit_rupees");
+    if (rr) setRoomProfit(rr.reduce((a: number, b: any) => a + Number(b.admin_profit_rupees || 0), 0));
     setLoading(false);
   };
 
@@ -79,7 +82,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
 
         {/* List */}
         <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-slate-50">
-          <div className="grid grid-cols-3 gap-2 mb-3 text-center"><div className="rounded-xl bg-white p-2 border"><p className="text-[10px] text-slate-500">Sales</p><p className="font-black text-sm">Rs.{orders.filter(x=>x.status==="approved").reduce((a,b)=>a+Number(b.rupees||0),0)}</p></div><div className="rounded-xl bg-white p-2 border"><p className="text-[10px] text-slate-500">Payouts</p><p className="font-black text-sm text-amber-600">Rs.{requests.filter(x=>x.status==="paid").reduce((a,b)=>a+Number(b.rupees_amount||0),0)}</p></div><div className="rounded-xl bg-emerald-600 p-2 text-white"><p className="text-[10px]">Profit</p><p className="font-black text-sm">Rs.{orders.filter(x=>x.status==="approved").reduce((a,b)=>a+Number(b.rupees||0),0)-requests.filter(x=>x.status==="paid").reduce((a,b)=>a+Number(b.rupees_amount||0),0)}</p></div></div>{orders.filter(x=>x.status!=="approved").map(o=>(<div key={o.id} className="flex items-center justify-between rounded-2xl border bg-amber-50 p-3 mb-2"><div><p className="text-xs font-black">Rs.{o.rupees} ({o.coins} Coins) - {o.user_name}</p><p className="text-[11px] font-mono text-indigo-700">UTR: {o.utr_number}</p></div><button type="button" onClick={()=>approveOrder(o)} className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white">Approve</button></div>))}{loading ? (
+          <div className="grid grid-cols-3 gap-2 mb-3 text-center"><div className="rounded-xl bg-white p-2 border"><p className="text-[10px] text-slate-500">Sales</p><p className="font-black text-sm">Rs.{orders.filter(x=>x.status==="approved").reduce((a,b)=>a+Number(b.rupees||0),0)}</p></div><div className="rounded-xl bg-white p-2 border"><p className="text-[10px] text-slate-500">Payouts</p><p className="font-black text-sm text-amber-600">Rs.{requests.filter(x=>x.status==="paid").reduce((a,b)=>a+Number(b.rupees_amount||0),0)+roomProfit}</p></div><div className="rounded-xl bg-emerald-600 p-2 text-white"><p className="text-[10px]">Profit</p><p className="font-black text-sm">Rs.{orders.filter(x=>x.status==="approved").reduce((a,b)=>a+Number(b.rupees||0),0)-requests.filter(x=>x.status==="paid").reduce((a,b)=>a+Number(b.rupees_amount||0),0)+roomProfit}</p></div></div>{orders.filter(x=>x.status!=="approved").map(o=>(<div key={o.id} className="flex items-center justify-between rounded-2xl border bg-amber-50 p-3 mb-2"><div><p className="text-xs font-black">Rs.{o.rupees} ({o.coins} Coins) - {o.user_name}</p><p className="text-[11px] font-mono text-indigo-700">UTR: {o.utr_number}</p></div><button type="button" onClick={()=>approveOrder(o)} className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white">Approve</button></div>))}{loading ? (
             <p className="text-center text-sm text-slate-500 py-8">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p>
           ) : requests.length === 0 ? (
             <p className="text-center text-sm text-slate-500 py-8">

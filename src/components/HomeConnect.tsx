@@ -29,6 +29,19 @@ export default function HomeConnect({
   const [claimMsg, setClaimMsg] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState<string | null>(null);
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
+  const [roomErr, setRoomErr] = useState<string | null>(null);
+  async function enterPaidRoom(roomName: string, onSuccess?: () => void) {
+    setRoomErr(null);
+    const { data, error } = await supabase.rpc("charge_room_entry", { p_user_id: me.id, p_room_name: roomName, p_coins: 10 });
+    const res = data as { success: boolean; message?: string } | null;
+    if (error || !res?.success) {
+      setRoomErr(res?.message || "കുറഞ്ഞത് 10 Coins ആവശ്യമാണ്!");
+      return;
+    }
+    onProfileUpdated();
+    setActiveRoom(roomName);
+    if (onSuccess) onSuccess();
+  }
   const filteredUsers = activeRoom === "Thanal Celeb Connect" ? onlineUsers.filter((_, i) => i % 2 === 0) : activeRoom === "Love & Friendship" ? onlineUsers.filter((u) => u.gender !== me.gender) : onlineUsers;
 
   const isMan = me.gender === 'man';
@@ -215,7 +228,7 @@ export default function HomeConnect({
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
-            onClick={() => setActiveRoom('Thanal Celeb Connect')}
+            onClick={() => enterPaidRoom('Thanal Celeb Connect')}
             className="relative flex h-32 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-500 p-4 text-left text-white shadow-lg shadow-purple-500/20 transition active:scale-95"
           >
             <Crown className="h-6 w-6 text-amber-200" />
@@ -227,7 +240,7 @@ export default function HomeConnect({
 
           <button
             type="button"
-            onClick={() => setActiveRoom('Thanal Connect Rooms')}
+            onClick={() => enterPaidRoom('Thanal Connect Rooms')}
             className="relative flex h-32 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-pink-500 via-emerald-500 to-orange-500 p-4 text-left text-white shadow-lg shadow-emerald-500/20 transition active:scale-95"
           >
             <Users className="h-6 w-6 text-emerald-100" />
@@ -239,7 +252,7 @@ export default function HomeConnect({
 
           <button
             type="button"
-            onClick={() => setActiveRoom('Love & Friendship')}
+            onClick={() => enterPaidRoom('Love & Friendship')}
             className="relative flex h-28 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-left text-white shadow-lg shadow-orange-500/20 transition active:scale-95"
           >
             <Heart className="h-5 w-5 text-amber-100" />
@@ -251,7 +264,7 @@ export default function HomeConnect({
 
           <button
             type="button"
-            onClick={() => { setActiveRoom('Video Call Lounge'); handleRandomConnect(); }}
+            onClick={() => enterPaidRoom('Video Call Lounge', handleRandomConnect)}
             className="relative flex h-28 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 to-blue-600 p-4 text-left text-white shadow-lg shadow-indigo-500/20 transition active:scale-95"
           >
             <Video className="h-5 w-5 text-indigo-100" />
@@ -263,6 +276,7 @@ export default function HomeConnect({
         </div>
       </div>
 
+      {roomErr && <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-center text-xs font-bold text-red-700">{roomErr} <button type="button" onClick={onOpenWallet} className="ml-2 underline text-emerald-700">Buy Coins</button></div>}
       {/* Live Room Info Toast */}
       {activeRoom && (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-center">

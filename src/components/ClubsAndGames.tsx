@@ -30,6 +30,18 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
   const [inAudioRoom, setInAudioRoom] = useState(false);
   const [coins, setCoins] = useState<number>((me as any).coins ?? 0);
   const [msg, setMsg] = useState<string | null>(null);
+  const enterClubPaid = async (roomName: string, onSuccess: () => void) => {
+    const { data, error } = await supabase.rpc("charge_room_entry", { p_user_id: me.id, p_room_name: roomName, p_coins: 10 });
+    const res = data as { success: boolean; message?: string; new_coins?: number } | null;
+    if (error || !res?.success) {
+      setMsg(res?.message || "❌ കുറഞ്ഞത് 10 Coins ആവശ്യമാണ്!");
+      setTimeout(() => setMsg(null), 3500);
+      return;
+    }
+    if (typeof res.new_coins === "number") setCoins(res.new_coins);
+    onProfileUpdated?.();
+    onSuccess();
+  };
   const day = new Date().toISOString().slice(0, 10);
   const [qDone, setQDone] = useState(() => localStorage.getItem(`q_${me.id}_${day}`) === "1");
   const [sDone, setSDone] = useState(() => localStorage.getItem(`s_${me.id}_${day}`) === "1");
@@ -82,7 +94,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
         {CLUBS.map((c) => {
           const Icon = c.icon;
           return (
-            <button key={c.id} type="button" onClick={onJoinRandom} className={`snap-start shrink-0 w-36 rounded-3xl bg-gradient-to-br ${c.bg} p-4 text-left text-white shadow-md active:scale-95 transition flex flex-col justify-between h-32`}>
+            <button key={c.id} type="button" onClick={() => enterClubPaid(c.title, onJoinRandom)} className={`snap-start shrink-0 w-36 rounded-3xl bg-gradient-to-br ${c.bg} p-4 text-left text-white shadow-md active:scale-95 transition flex flex-col justify-between h-32`}>
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-black/25 px-2 py-0.5 text-[9px] font-black">{c.tag}</span>
                 <Icon className="h-5 w-5 text-white/90" />
@@ -122,7 +134,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
                   <p className="text-[11px] font-semibold text-slate-500 mt-0.5">★ {r.rating} • {r.lang} • 🎧 {r.listeners}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => { setActive(r); setInAudioRoom(true); }} className={`shrink-0 rounded-full px-4 py-2 text-xs font-black ${active?.id === r.id ? 'bg-emerald-600 text-white flex items-center gap-1' : 'bg-slate-900 text-white hover:bg-emerald-600'}`}>
+              <button type="button" onClick={() => enterClubPaid(r.title, () => { setActive(r); setInAudioRoom(true); })} className={`shrink-0 rounded-full px-4 py-2 text-xs font-black ${active?.id === r.id ? 'bg-emerald-600 text-white flex items-center gap-1' : 'bg-slate-900 text-white hover:bg-emerald-600'}`}>
                 {active?.id === r.id ? <><CheckCircle2 className="h-3.5 w-3.5" /> Live</> : 'Join'}
               </button>
             </div>
