@@ -1,3 +1,4 @@
+import { ProfileTopAndDrawer } from './ProfileMenuDrawer';
 import LegalModal, { type LegalTab } from './LegalModal';
 import React, { useRef, useState } from 'react';
 import { Camera, Check, Loader2 } from 'lucide-react';
@@ -124,6 +125,7 @@ export default function ProfileSetup({
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-rose-50 to-orange-50">
+      {existing && <ProfileTopAndDrawer name={name} district={district} earnings={Number((existing as any)?.earnings ?? 0)} coins={Number((existing as any)?.coins ?? 0)} onOpenWallet={onOpenWallet} onOpenLegal={setLegalTab} />}
       <div className="mx-auto max-w-lg px-5 py-8">
         <header className="mb-8 text-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
