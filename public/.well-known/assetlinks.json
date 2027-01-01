@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.thanal_kerala.twa",
+        "sha256_cert_fingerprints": ["04:F7:57:07:D4:F6:F1:CC:51:08:01:27:1E:7F:D0:0F:0D:21:27:74:66:FD:7F:6F:5E:E0:00:83:07:7C:57:C1"]
+      }
+    }]
