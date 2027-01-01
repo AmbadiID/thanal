@@ -25,41 +25,89 @@ const FREE_AVATARS = [
 ];
 
 const AVATAR_STYLES = [
-  { id: "av_0", bg: "#ffe4e6", skin: "#f8c8a0", hair: "#27272a", style: "long", shirt: "#e11d48", bindi: true },
-  { id: "av_1", bg: "#ffedd5", skin: "#eab38f", hair: "#3f2e21", style: "bun", shirt: "#ea580c", bindi: true },
-  { id: "av_2", bg: "#fce7f3", skin: "#fad2b4", hair: "#18181b", style: "long", shirt: "#db2777", bindi: true },
-  { id: "av_3", bg: "#e0e7ff", skin: "#e2a77f", hair: "#1e1b4b", style: "bun", shirt: "#4f46e5", bindi: false },
-  { id: "av_4", bg: "#dbeafe", skin: "#e0ac69", hair: "#18181b", style: "short", shirt: "#2563eb", glasses: false },
-  { id: "av_5", bg: "#fef3c7", skin: "#d49a6a", hair: "#27272a", style: "short", shirt: "#d97706", glasses: true },
-  { id: "av_6", bg: "#dcfce7", skin: "#eab68c", hair: "#1c1917", style: "short", shirt: "#059669", glasses: false },
-  { id: "av_7", bg: "#f3e8ff", skin: "#c68642", hair: "#09090b", style: "short", shirt: "#7c3aed", glasses: true },
+  { id: "av_0", g1: "#fda4af", g2: "#f43f5e", skin: "#fbd3b6", shade: "#eab08a", hair: "#1e1b4b", style: "wavy", top: "#be123c", bindi: true, earrings: true },
+  { id: "av_1", g1: "#fdba74", g2: "#f97316", skin: "#f5c29b", shade: "#dfa278", hair: "#292524", style: "bun", top: "#9a3412", bindi: true, earrings: false },
+  { id: "av_2", g1: "#f9a8d4", g2: "#ec4899", skin: "#fde0c8", shade: "#eab896", hair: "#312e81", style: "straight", top: "#831843", bindi: false, earrings: true },
+  { id: "av_3", g1: "#c4b5fd", g2: "#8b5cf6", skin: "#e8b490", shade: "#cc926c", hair: "#18181b", style: "ponytail", top: "#4c1d95", bindi: true, earrings: true },
+  { id: "av_4", g1: "#93c5fd", g2: "#2563eb", skin: "#eab68c", shade: "#cf9668", hair: "#18181b", style: "quiff", top: "#1e3a8a", beard: true, glasses: false },
+  { id: "av_5", g1: "#fcd34d", g2: "#d97706", skin: "#df9f73", shade: "#c28054", hair: "#27272a", style: "fade", top: "#78350f", beard: false, glasses: true },
+  { id: "av_6", g1: "#6ee7b7", g2: "#059669", skin: "#f1c29b", shade: "#d6a076", hair: "#1c1917", style: "side", top: "#064e3b", beard: true, glasses: false },
+  { id: "av_7", g1: "#a5b4fc", g2: "#4f46e5", skin: "#d19367", shade: "#b37449", hair: "#09090b", style: "curly", top: "#312e81", beard: true, glasses: true },
 ];
 
 function CartoonAvatar({ id, className = "" }: { id: string; className?: string }) {
   const a = AVATAR_STYLES.find((x) => x.id === id) || AVATAR_STYLES[0];
+  const gid = `bg_${a.id}`;
   return (
-    <svg viewBox="0 0 100 100" className={className}>
-      <rect width="100" height="100" fill={a.bg} />
-      {a.style === "long" && <path d="M24 55 C24 22 76 22 76 55 L78 88 L22 88 Z" fill={a.hair} />}
-      {a.style === "bun" && <><circle cx="50" cy="20" r="11" fill={a.hair} /><path d="M26 52 C26 24 74 24 74 52 Z" fill={a.hair} /></>}
-      {a.style === "short" && <path d="M27 46 C27 22 73 22 73 46 Z" fill={a.hair} />}
-      <path d="M24 96 C24 76 76 76 76 96 Z" fill={a.shirt} />
-      <rect x="43" y="63" width="14" height="14" rx="6" fill={a.skin} />
-      <circle cx="50" cy="48" r="20" fill={a.skin} />
-      {a.style === "long" && <path d="M28 45 Q50 24 72 45 Q65 34 50 36 Q35 34 28 45 Z" fill={a.hair} />}
-      {a.style === "bun" && <path d="M28 45 Q50 26 72 45 Q62 35 50 36 Q38 35 28 45 Z" fill={a.hair} />}
-      {a.style === "short" && <path d="M27 44 Q42 26 73 42 Q64 25 46 26 Q32 27 27 44 Z" fill={a.hair} />}
-      <circle cx="43" cy="47" r="2.4" fill="#1e293b" />
-      <circle cx="57" cy="47" r="2.4" fill="#1e293b" />
-      <circle cx="38" cy="53" r="3" fill="#fb7185" opacity="0.45" />
-      <circle cx="62" cy="53" r="3" fill="#fb7185" opacity="0.45" />
-      <path d="M44 55 Q50 61 56 55" stroke="#be123c" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      {a.bindi && <circle cx="50" cy="41.5" r="1.6" fill="#be123c" />}
+    <svg viewBox="0 0 120 120" className={className}>
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={a.g1} />
+          <stop offset="100%" stopColor={a.g2} />
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" fill={`url(#${gid})`} />
+      <circle cx="95" cy="25" r="22" fill="#ffffff" opacity="0.14" />
+      <circle cx="20" cy="95" r="26" fill="#ffffff" opacity="0.1" />
+
+      {a.style === "wavy" && <path d="M26 68 C22 25 98 25 94 68 C96 90 88 108 82 112 L38 112 C32 108 24 90 26 68 Z" fill={a.hair} />}
+      {a.style === "straight" && <path d="M28 60 C28 24 92 24 92 60 L94 114 L26 114 Z" fill={a.hair} />}
+      {a.style === "bun" && <><circle cx="60" cy="20" r="14" fill={a.hair} /><path d="M32 58 C32 28 88 28 88 58 Z" fill={a.hair} /></>}
+      {a.style === "ponytail" && <><path d="M84 36 C104 38 106 68 94 84 C88 72 86 55 82 46 Z" fill={a.hair} /><path d="M32 58 C32 28 88 28 88 58 Z" fill={a.hair} /></>}
+      {(a.style === "quiff" || a.style === "fade" || a.style === "side" || a.style === "curly") && (
+        <path d="M33 54 C33 26 87 26 87 54 Z" fill={a.hair} />
+      )}
+
+      <path d="M24 120 C26 92 94 92 96 120 Z" fill={a.top} />
+      <path d="M46 93 Q60 104 74 93" fill={a.shade} />
+      <rect x="51" y="74" width="18" height="20" rx="8" fill={a.skin} />
+      <path d="M51 74 H69 V83 Q60 87 51 83 Z" fill={a.shade} opacity="0.45" />
+
+      <circle cx="37" cy="58" r="5" fill={a.shade} />
+      <circle cx="83" cy="58" r="5" fill={a.shade} />
+      {a.earrings && (
+        <>
+          <circle cx="37" cy="65" r="2.6" fill="#fde047" />
+          <circle cx="83" cy="65" r="2.6" fill="#fde047" />
+        </>
+      )}
+
+      <rect x="37" y="32" width="46" height="50" rx="23" fill={a.skin} />
+
+      {a.style === "wavy" && <path d="M35 50 C36 30 84 30 85 50 C76 38 62 36 52 42 C44 37 38 42 35 50 Z" fill={a.hair} />}
+      {a.style === "straight" && <path d="M35 52 C35 30 85 30 85 52 C74 38 46 38 35 52 Z" fill={a.hair} />}
+      {a.style === "bun" && <path d="M36 48 C38 30 82 30 84 48 C72 37 48 37 36 48 Z" fill={a.hair} />}
+      {a.style === "ponytail" && <path d="M36 48 C38 30 82 30 84 48 C70 36 46 40 36 48 Z" fill={a.hair} />}
+      {a.style === "quiff" && <path d="M35 48 C34 24 66 18 85 34 C86 40 85 46 84 48 C74 34 46 34 35 48 Z" fill={a.hair} />}
+      {a.style === "fade" && <path d="M36 46 C36 28 84 28 84 46 C72 34 48 34 36 46 Z" fill={a.hair} />}
+      {a.style === "side" && <path d="M35 48 C36 25 84 26 85 48 C72 33 52 38 35 48 Z" fill={a.hair} />}
+      {a.style === "curly" && <path d="M34 48 C30 32 45 22 60 24 C75 22 90 32 86 48 C75 35 45 35 34 48 Z" fill={a.hair} />}
+
+      <path d="M44 50 Q49 47 54 50" stroke={a.hair} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <path d="M66 50 Q71 47 76 50" stroke={a.hair} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+
+      <ellipse cx="49" cy="56" rx="3.4" ry="3.8" fill="#1e293b" />
+      <ellipse cx="71" cy="56" rx="3.4" ry="3.8" fill="#1e293b" />
+      <circle cx="50.2" cy="54.6" r="1.2" fill="#ffffff" />
+      <circle cx="72.2" cy="54.6" r="1.2" fill="#ffffff" />
+
+      <ellipse cx="43" cy="63" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.35" />
+      <ellipse cx="77" cy="63" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.35" />
+
+      <path d="M59 58 L58 64 Q60 65.5 62 64" stroke={a.shade} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+
+      {a.beard && (
+        <path d="M38 62 C38 80 82 80 82 62 C80 74 70 77 60 77 C50 77 40 74 38 62 Z" fill={a.hair} opacity="0.85" />
+      )}
+
+      <path d="M53 69 Q60 75 67 69" stroke="#be123c" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+
+      {a.bindi && <circle cx="60" cy="46.5" r="1.8" fill="#be123c" />}
       {a.glasses && (
-        <g stroke="#1e293b" strokeWidth="1.8" fill="none">
-          <rect x="36" y="43" width="11" height="7" rx="2" />
-          <rect x="53" y="43" width="11" height="7" rx="2" />
-          <line x1="47" y1="46" x2="53" y2="46" />
+        <g stroke="#1e293b" strokeWidth="2.2" fill="rgba(255,255,255,0.18)">
+          <rect x="41" y="51" width="15" height="10" rx="3" />
+          <rect x="64" y="51" width="15" height="10" rx="3" />
+          <line x1="56" y1="56" x2="64" y2="56" />
         </g>
       )}
     </svg>
@@ -179,12 +227,12 @@ export default function ProfileSetup({
         <div className="mx-auto max-w-lg px-5 py-8">
           <div className="flex flex-col items-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-rose-100">
             <div className="relative">
-              <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-pink-500 opacity-75 blur-sm animate-pulse"></div>
+              <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-pink-500 opacity-75 blur-sm "></div>
               <div className="relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-white bg-rose-100 flex items-center justify-center shadow-md">
                 {(photoUrl && photoUrl.startsWith("http") && !photoUrl.includes("dicebear")) ? (
                   <img src={photoUrl} alt={name} className="h-full w-full object-cover" />
                 ) : (
-                  <CartoonAvatar id={(photoUrl && photoUrl.startsWith("av_")) ? photoUrl : getAnimatedAvatar(name, gender)} className="h-full w-full animate-[bounce_3s_infinite]" />
+                  <CartoonAvatar id={(photoUrl && photoUrl.startsWith("av_")) ? photoUrl : getAnimatedAvatar(name, gender)} className="h-full w-full " />
                 )}
               </div>
               <span className="absolute -bottom-1 right-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow">Live</span>
