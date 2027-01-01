@@ -24,6 +24,17 @@ const FREE_AVATARS = [
   "https://dicebear.com",
 ];
 
+const AVATAR_CHOICES = [
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+  "https://dicebear.com",
+];
+
 const getAnimatedAvatar = (name: string, gender: string) => {
   const seed = encodeURIComponent(name || "thanal");
   const style = gender === "woman" ? "lorelei" : gender === "man" ? "adventurer" : "bottts";
@@ -44,6 +55,7 @@ export default function ProfileSetup({
   onOpenWallet?: () => void;
 }) {
   const [isEditing, setIsEditing] = useState(!existing);
+  const [showAvatars, setShowAvatars] = useState(false);
   const [name, setName] = useState(existing?.name ?? '');
   const [age, setAge] = useState(existing?.age ? String(existing.age) : '');
   const [gender, setGender] = useState<Profile['gender'] | ''>(existing?.gender ?? '');
@@ -143,6 +155,31 @@ export default function ProfileSetup({
               </div>
               <span className="absolute -bottom-1 right-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow">Live</span>
             </div>
+            <button
+              type="button"
+              onClick={() => setShowAvatars(!showAvatars)}
+              className="mt-3 rounded-full bg-rose-50 px-3.5 py-1 text-xs font-bold text-rose-600 ring-1 ring-rose-200 hover:bg-rose-100 transition"
+            >
+              ✨ അവതാർ മാറ്റുക
+            </button>
+            {showAvatars && (
+              <div className="mt-3 grid grid-cols-4 gap-2.5 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+                {AVATAR_CHOICES.map((av, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={async () => {
+                      setPhotoUrl(av);
+                      setShowAvatars(false);
+                      await supabase.from("profiles").update({ photo_url: av }).eq("id", userId);
+                    }}
+                    className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av ? "border-rose-500 ring-2 ring-rose-300" : "border-white"}`}
+                  >
+                    <img src={av} alt="Avatar" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
             <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{name}{age ? `, ${age}` : ""}</h1>
             {district && <p className="mt-1 text-sm font-medium text-slate-500">{district}</p>}
             {bio && <p className="mt-4 text-sm text-slate-600">{bio}</p>}
@@ -240,7 +277,19 @@ export default function ProfileSetup({
                 <Camera className="h-4.5 w-4.5" />
               </div>
             </button>
-            <p className="text-sm text-slate-500">Add a clear, friendly photo</p>
+            <p className="text-sm text-slate-500">Add a photo or pick an animated avatar below</p>
+            <div className="grid grid-cols-4 gap-2.5 pt-1">
+              {AVATAR_CHOICES.map((av, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setPhotoUrl(av)}
+                  className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av ? "border-rose-500 ring-2 ring-rose-300" : "border-slate-200"}`}
+                >
+                  <img src={av} alt="Avatar" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
             {errors.photo && <p className="text-sm font-medium text-red-600">{errors.photo}</p>}
             <input
               ref={fileRef}
