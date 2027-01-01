@@ -79,7 +79,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
         {/* Brand Header */}
         <div className="mb-6 text-center">
           <div className="relative mx-auto mb-3 h-24 w-24 overflow-hidden rounded-full bg-white shadow-2xl shadow-emerald-950/30 ring-4 ring-white/50">
-            <img src="/favicon.svg" alt="Thanal" className="h-full w-full object-cover" />
+            <img src="/thanal-logo.svg" alt="Thanal" className="h-full w-full object-cover" />
           </div>
           <h1 className="text-4xl font-black tracking-tight text-white drop-shadow-sm">
             തണൽ <span className="text-2xl font-extrabold text-amber-200">• Thanal</span>
