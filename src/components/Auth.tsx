@@ -69,7 +69,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
   }
 
   return (
-    <div className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-gradient-to-br from-rose-600 via-pink-600 to-orange-500 px-5 py-8">
+    <div className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-gradient-to-br from-[#042410] via-[#0a4a24] to-[#15803d] px-5 py-8">
       {/* Decorative Glowing Orbs */}
       <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-purple-600/30 blur-3xl" />
@@ -78,13 +78,13 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
       <div className="relative z-10 mx-auto my-auto w-full max-w-md">
         {/* Brand Header */}
         <div className="mb-6 text-center">
-          <div className="relative mx-auto mb-3 h-24 w-24 overflow-hidden rounded-full bg-white shadow-2xl shadow-rose-950/30 ring-4 ring-white/50">
-            <ScenicAvatar id="av_0" className="h-full w-full object-cover" />
+          <div className="relative mx-auto mb-3 h-24 w-24 overflow-hidden rounded-full bg-white shadow-2xl shadow-emerald-950/30 ring-4 ring-white/50">
+            <img src="/favicon.svg" alt="Thanal" className="h-full w-full object-cover" />
           </div>
           <h1 className="text-4xl font-black tracking-tight text-white drop-shadow-sm">
             തണൽ <span className="text-2xl font-extrabold text-amber-200">• Thanal</span>
           </h1>
-          <p className="mt-1 text-sm font-medium text-rose-100">
+          <p className="mt-1 text-sm font-medium text-emerald-100">
             Where Malayali hearts find shade & real connections
           </p>
 
@@ -102,9 +102,9 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
         </div>
 
         {/* Modern Glassmorphic Card */}
-        <div className="rounded-[32px] border border-white/40 bg-white/95 p-6 shadow-2xl shadow-rose-950/30 backdrop-blur-xl">
+        <div className="rounded-[32px] border border-white/40 bg-white/95 p-6 shadow-2xl shadow-emerald-950/30 backdrop-blur-xl">
           {/* Segmented Mode Switcher */}
-          <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-rose-50/90 p-1.5">
+          <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-emerald-50/90 p-1.5">
             {(['signin', 'signup'] as const).map((m) => (
               <button
                 key={m}
@@ -115,8 +115,8 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
                 }}
                 className={`rounded-xl py-2.5 text-xs font-extrabold tracking-wide transition-all ${
                   mode === m
-                    ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md shadow-rose-500/25'
-                    : 'text-slate-500 hover:text-rose-600'
+                    ? 'bg-gradient-to-r from-emerald-700 to-green-600 text-white shadow-md shadow-emerald-500/25'
+                    : 'text-slate-500 hover:text-emerald-600'
                 }`}
               >
                 {m === 'signin' ? 'Sign In' : 'Create Account'}
@@ -129,7 +129,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
             type="button"
             disabled={busy}
             onClick={handleGoogleLogin}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white py-3.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-rose-200 hover:bg-rose-50/40 active:scale-[0.98] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white py-3.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50/40 active:scale-[0.98] disabled:opacity-60"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -159,7 +159,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Full Name"
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-rose-400 focus:bg-white focus:ring-2 focus:ring-rose-200"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-200"
                 />
               </div>
             )}
@@ -172,7 +172,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-rose-400 focus:bg-white focus:ring-2 focus:ring-rose-200"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-200"
               />
             </div>
 
@@ -185,13 +185,13 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password (min 6 chars)"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-rose-400 focus:bg-white focus:ring-2 focus:ring-rose-200"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-200"
               />
             </div>
 
             {mode === "signin" && (
               <div className="text-right">
-                <button type="button" onClick={handleForgotPassword} className="text-xs font-bold text-rose-600 hover:underline">
+                <button type="button" onClick={handleForgotPassword} className="text-xs font-bold text-emerald-600 hover:underline">
                   Set / Forgot Password?
                 </button>
               </div>
@@ -206,7 +206,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
             <button
               type="submit"
               disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-500/30 transition hover:opacity-95 active:scale-[0.98] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-700 via-green-600 to-lime-600 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-500/30 transition hover:opacity-95 active:scale-[0.98] disabled:opacity-60"
             >
               <span>{busy ? 'Please wait…' : mode === 'signin' ? 'Sign In Now' : 'Join Thanal Free'}</span>
               {!busy && <ArrowRight className="h-4 w-4" />}
@@ -217,7 +217,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
 
       {/* Footer & Legal Links */}
       <div className="relative z-10 mt-6 text-center">
-        <p className="text-xs font-medium text-rose-100/90">
+        <p className="text-xs font-medium text-emerald-100/90">
           Made with ❤️ for Malayalis • Safe & Private
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-white/95">
