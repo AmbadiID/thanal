@@ -108,7 +108,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
     };
   }, [roomId, userId, isVideo]);
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = setInterval(() => { if (statusText !== "Connected") return;
       setSeconds((prev) => {
         const next = prev + 1;
         if (next % intervalSec === 0) {
@@ -119,7 +119,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [intervalSec, roseRate, coinCost, userGender]);
+  }, [statusText, intervalSec, roseRate, coinCost, userGender]);
 
   const toggleMute = () => {
     const next = !muted;
