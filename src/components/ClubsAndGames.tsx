@@ -95,29 +95,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
           );
         })}
       </div>
-      <div className="rounded-[2rem] bg-gradient-to-br from-emerald-950 via-green-900 to-slate-900 p-5 text-white shadow-xl">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <Gamepad2 className="h-5 w-5 text-amber-400" />
-            <div><h2 className="text-sm font-black">Thanal Daily Tasks</h2><p className="text-[10px] text-emerald-200">Complete tasks to earn free coins</p></div>
-          </div>
-          <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">1x Daily</span>
-        </div>
-        <div className="rounded-2xl bg-white/10 p-3.5 space-y-2 mb-3">
-          <p className="text-[11px] font-extrabold text-lime-300">🎯 Task 1: Quiz (+5 Coins) {qDone ? "✓" : ""}</p>
-          <p className="text-xs font-bold">{QUIZ[qIdx].q}</p>
-          <div className="flex flex-col gap-1.5">
-            {QUIZ[qIdx].opts.map((o, idx) => (
-              <button key={o} type="button" disabled={qDone} onClick={() => handleQuiz(idx)} className={`rounded-xl py-2 px-3 text-xs font-bold ${qDone ? "bg-white/5 text-white/40" : "bg-white/15 hover:bg-emerald-500"}`}>{o}</button>
-            ))}
-          </div>
-        </div>
-        <div className="flex items-center justify-between rounded-2xl bg-white/10 p-3.5">
-          <div><p className="text-[11px] font-extrabold text-amber-300">📲 Task 2: WhatsApp Share (+10 Coins)</p><p className="text-[10px] text-emerald-100">Share app link with friends</p></div>
-          <button type="button" onClick={handleShareTask} className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-black text-slate-950">{sDone ? "✓ Done" : "Share"}</button>
-        </div>
-      </div>
-
+      <div className="rounded-[2rem] bg-emerald-950 p-5 text-white shadow-xl"><h2 className="text-sm font-black mb-1">Thanal Daily Tasks</h2><p className="text-[10px] text-emerald-200 mb-3">Win tasks to earn coins (1x Daily)</p><div className="rounded-2xl bg-white/10 p-3 space-y-2 mb-3"><p className="text-xs font-bold text-lime-300">Task 1: {QUIZ[qIdx].q} (+5 Coins)</p>{QUIZ[qIdx].opts.map((o,idx)=>(<button key={o} type="button" disabled={qDone} onClick={()=>handleQuiz(idx)} className="block w-full rounded-xl bg-white/15 py-2 text-xs font-bold hover:bg-emerald-500 disabled:opacity-40">{o}</button>))}</div><div className="flex items-center justify-between rounded-2xl bg-white/10 p-3"><span className="text-xs font-bold text-amber-300">Task 2: Share App (+10 Coins)</span><button type="button" onClick={handleShareTask} className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-black text-slate-950">{sDone?"Done":"Share"}</button></div></div>
       {active && (
         <div className="flex items-center justify-between rounded-full bg-gradient-to-r from-emerald-500 to-orange-500 px-4 py-2.5 text-white shadow-lg">
           <div className="flex items-center gap-2 min-w-0"><Volume2 className="h-4 w-4 animate-ping shrink-0" /><p className="truncate text-xs font-black">{active.title}</p></div>
