@@ -1,3 +1,4 @@
+import { ScenicAvatar } from "./ScenicAvatar";
 import { useState } from 'react';
 import { Heart, Leaf, ShieldCheck, Sparkles, Lock, Mail, User, ArrowRight } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -77,12 +78,11 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
       <div className="relative z-10 mx-auto my-auto w-full max-w-md">
         {/* Brand Header */}
         <div className="mb-6 text-center">
-          <div className="relative mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-[28px] bg-white/95 shadow-2xl shadow-rose-950/30 ring-4 ring-white/30">
-            <Leaf className="h-10 w-10 text-emerald-600" />
-            <Heart className="absolute h-5 w-5 translate-x-3 translate-y-3 fill-rose-500 text-rose-500" />
+          <div className="relative mx-auto mb-3 h-24 w-24 overflow-hidden rounded-full bg-white shadow-2xl shadow-rose-950/30 ring-4 ring-white/50">
+            <ScenicAvatar id="av_0" className="h-full w-full object-cover" />
           </div>
           <h1 className="text-4xl font-black tracking-tight text-white drop-shadow-sm">
-            Thanal
+            തണൽ <span className="text-2xl font-extrabold text-amber-200">• Thanal</span>
           </h1>
           <p className="mt-1 text-sm font-medium text-rose-100">
             Where Malayali hearts find shade & real connections
