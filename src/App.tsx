@@ -279,7 +279,7 @@ export default function App() {
       )}
       {activeChat ? <Chat me={ext} match={activeChat} onBack={() => { setActiveChat(null); refreshProfile(); }} onOpenWallet={() => setShowWallet(true)} onProfileUpdated={refreshProfile} /> : (
         <>
-          <header className="flex items-center justify-between border-b border-rose-100 bg-white px-4 py-2.5">
+          <header className="flex items-center justify-between border-b border-rose-100 thanal-animated-bg px-4 py-2.5">
             <div></div>
             <div className="flex items-center gap-2">
               <button onClick={() => setShowWallet(true)} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold ${isMan ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
@@ -309,7 +309,7 @@ const pin = window.prompt('Admin Passcode നൽകുക:');
               </div>
             )}
           </main>
-          <nav className="safe-bottom flex border-t bg-white">
+          <nav className="safe-bottom flex border-t thanal-animated-bg">
             {([{ id: 'home', label: 'Home', icon: Home }, { id: 'discover', label: 'Discover', icon: Flame }, { id: 'matches', label: 'Connect', icon: Heart }, { id: 'clubs', label: 'Clubs', icon: Radio }, { id: 'recents', label: 'Recents', icon: Clock }, { id: 'profile', label: 'Profile', icon: User }] as const).map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => setTab(id)} className={`flex flex-1 flex-col items-center py-2.5 text-[11px] font-extrabold ${tab === id ? 'text-rose-600' : 'text-slate-400'}`}><Icon className="h-5 w-5" />{label}</button>
             ))}

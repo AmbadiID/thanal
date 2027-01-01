@@ -99,6 +99,11 @@
   100% { background-position: 0% 50%; }
 }
 .thanal-animated-bg {
+  background: linear-gradient(-45deg, #d1fae5, #ffe4e6, #fef08a, #bae6fd, #fbcfe8) !important;
+  background-size: 400% 400% !important;
+  animation: thanalMovingBg 10s ease infinite !important;
+}
+.thanal-animated-bg {
   background: linear-gradient(-45deg, #ecfdf5, #fff1f2, #fefce8, #f0fdf4, #fdf2f8);
   background-size: 350% 350%;
   animation: thanalMovingBg 12s ease infinite;
