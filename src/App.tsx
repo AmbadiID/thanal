@@ -254,7 +254,7 @@ export default function App() {
   const isMan = ext.gender === 'man';
 
   return (
-    <div className="mx-auto flex h-dvh max-w-lg flex-col bg-white">
+    <div className="mx-auto flex h-dvh max-w-lg flex-col thanal-animated-bg">
       {incomingCall && !joinedCall && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-slate-900/95 p-8 text-white">
           <div className="mt-16 text-center"><span className="rounded-full bg-emerald-500/20 px-4 py-1 text-xs font-bold text-emerald-300">Incoming {incomingCall.call_type} call...</span><h2 className="mt-6 text-3xl font-black">{incomingCall.caller_name}</h2></div>
