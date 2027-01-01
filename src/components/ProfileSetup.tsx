@@ -24,20 +24,51 @@ const FREE_AVATARS = [
   "https://dicebear.com",
 ];
 
-const AVATAR_CHOICES = [
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe4e6%22/%3E%3Cpath%20d%3D%22M24%2055%20C24%2022%2076%2022%2076%2055%20L78%2088%20L22%2088%20Z%22%20fill%3D%22%2327272a%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%23e11d48%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23f8c8a0%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23f8c8a0%22/%3E%3Cpath%20d%3D%22M28%2045%20Q50%2024%2072%2045%20Q65%2034%2050%2036%20Q35%2034%2028%2045%20Z%22%20fill%3D%22%2327272a%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2242%22%20r%3D%221.5%22%20fill%3D%22%23be123c%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffedd5%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2220%22%20r%3D%2211%22%20fill%3D%22%233f2e21%22/%3E%3Cpath%20d%3D%22M26%2052%20C26%2024%2074%2024%2074%2052%20Z%22%20fill%3D%22%233f2e21%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%23ea580c%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23eab38f%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23eab38f%22/%3E%3Cpath%20d%3D%22M28%2045%20Q50%2026%2072%2045%20Q62%2035%2050%2036%20Q38%2035%2028%2045%20Z%22%20fill%3D%22%233f2e21%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2242%22%20r%3D%221.5%22%20fill%3D%22%23be123c%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23fce7f3%22/%3E%3Cpath%20d%3D%22M24%2055%20C24%2022%2076%2022%2076%2055%20L78%2088%20L22%2088%20Z%22%20fill%3D%22%2318181b%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%23db2777%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23fad2b4%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23fad2b4%22/%3E%3Cpath%20d%3D%22M28%2045%20Q50%2024%2072%2045%20Q65%2034%2050%2036%20Q35%2034%2028%2045%20Z%22%20fill%3D%22%2318181b%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2256%22%20r%3D%222.5%22%20fill%3D%22%23facc15%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2256%22%20r%3D%222.5%22%20fill%3D%22%23facc15%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23e0e7ff%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2220%22%20r%3D%2211%22%20fill%3D%22%231e1b4b%22/%3E%3Cpath%20d%3D%22M26%2052%20C26%2024%2074%2024%2074%2052%20Z%22%20fill%3D%22%231e1b4b%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%234f46e5%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23e2a77f%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23e2a77f%22/%3E%3Cpath%20d%3D%22M28%2045%20Q50%2026%2072%2045%20Q62%2035%2050%2036%20Q38%2035%2028%2045%20Z%22%20fill%3D%22%231e1b4b%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23dbeafe%22/%3E%3Cpath%20d%3D%22M27%2046%20C27%2022%2073%2022%2073%2046%20Z%22%20fill%3D%22%2318181b%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%232563eb%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23e0ac69%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23e0ac69%22/%3E%3Cpath%20d%3D%22M27%2044%20Q42%2026%2073%2042%20Q64%2025%2046%2026%20Q32%2027%2027%2044%20Z%22%20fill%3D%22%2318181b%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23fef3c7%22/%3E%3Cpath%20d%3D%22M27%2046%20C27%2022%2073%2022%2073%2046%20Z%22%20fill%3D%22%2327272a%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%23d97706%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23d49a6a%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23d49a6a%22/%3E%3Cpath%20d%3D%22M27%2044%20Q42%2026%2073%2042%20Q64%2025%2046%2026%20Q32%2027%2027%2044%20Z%22%20fill%3D%22%2327272a%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2243%22%20width%3D%2211%22%20height%3D%227%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%221.8%22/%3E%3Crect%20x%3D%2253%22%20y%3D%2243%22%20width%3D%2211%22%20height%3D%227%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%221.8%22/%3E%3Cline%20x1%3D%2247%22%20y1%3D%2246%22%20x2%3D%2253%22%20y2%3D%2246%22%20stroke%3D%22%231e293b%22%20stroke-width%3D%221.8%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23dcfce7%22/%3E%3Cpath%20d%3D%22M27%2046%20C27%2022%2073%2022%2073%2046%20Z%22%20fill%3D%22%231c1917%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%23059669%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23eab68c%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23eab68c%22/%3E%3Cpath%20d%3D%22M27%2044%20Q42%2026%2073%2042%20Q64%2025%2046%2026%20Q32%2027%2027%2044%20Z%22%20fill%3D%22%231c1917%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E",
-  "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23f3e8ff%22/%3E%3Cpath%20d%3D%22M27%2046%20C27%2022%2073%2022%2073%2046%20Z%22%20fill%3D%22%2309090b%22/%3E%3Cpath%20d%3D%22M24%2096%20C24%2076%2076%2076%2076%2096%20Z%22%20fill%3D%22%237c3aed%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%23c68642%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%2220%22%20fill%3D%22%23c68642%22/%3E%3Cpath%20d%3D%22M27%2044%20Q42%2026%2073%2042%20Q64%2025%2046%2026%20Q32%2027%2027%2044%20Z%22%20fill%3D%22%2309090b%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2247%22%20r%3D%222.3%22%20fill%3D%22%231e293b%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2253%22%20r%3D%223%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M44%2055%20Q50%2061%2056%2055%22%20stroke%3D%22%23be123c%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E",
+const AVATAR_STYLES = [
+  { id: "av_0", bg: "#ffe4e6", skin: "#f8c8a0", hair: "#27272a", style: "long", shirt: "#e11d48", bindi: true },
+  { id: "av_1", bg: "#ffedd5", skin: "#eab38f", hair: "#3f2e21", style: "bun", shirt: "#ea580c", bindi: true },
+  { id: "av_2", bg: "#fce7f3", skin: "#fad2b4", hair: "#18181b", style: "long", shirt: "#db2777", bindi: true },
+  { id: "av_3", bg: "#e0e7ff", skin: "#e2a77f", hair: "#1e1b4b", style: "bun", shirt: "#4f46e5", bindi: false },
+  { id: "av_4", bg: "#dbeafe", skin: "#e0ac69", hair: "#18181b", style: "short", shirt: "#2563eb", glasses: false },
+  { id: "av_5", bg: "#fef3c7", skin: "#d49a6a", hair: "#27272a", style: "short", shirt: "#d97706", glasses: true },
+  { id: "av_6", bg: "#dcfce7", skin: "#eab68c", hair: "#1c1917", style: "short", shirt: "#059669", glasses: false },
+  { id: "av_7", bg: "#f3e8ff", skin: "#c68642", hair: "#09090b", style: "short", shirt: "#7c3aed", glasses: true },
 ];
+
+function CartoonAvatar({ id, className = "" }: { id: string; className?: string }) {
+  const a = AVATAR_STYLES.find((x) => x.id === id) || AVATAR_STYLES[0];
+  return (
+    <svg viewBox="0 0 100 100" className={className}>
+      <rect width="100" height="100" fill={a.bg} />
+      {a.style === "long" && <path d="M24 55 C24 22 76 22 76 55 L78 88 L22 88 Z" fill={a.hair} />}
+      {a.style === "bun" && <><circle cx="50" cy="20" r="11" fill={a.hair} /><path d="M26 52 C26 24 74 24 74 52 Z" fill={a.hair} /></>}
+      {a.style === "short" && <path d="M27 46 C27 22 73 22 73 46 Z" fill={a.hair} />}
+      <path d="M24 96 C24 76 76 76 76 96 Z" fill={a.shirt} />
+      <rect x="43" y="63" width="14" height="14" rx="6" fill={a.skin} />
+      <circle cx="50" cy="48" r="20" fill={a.skin} />
+      {a.style === "long" && <path d="M28 45 Q50 24 72 45 Q65 34 50 36 Q35 34 28 45 Z" fill={a.hair} />}
+      {a.style === "bun" && <path d="M28 45 Q50 26 72 45 Q62 35 50 36 Q38 35 28 45 Z" fill={a.hair} />}
+      {a.style === "short" && <path d="M27 44 Q42 26 73 42 Q64 25 46 26 Q32 27 27 44 Z" fill={a.hair} />}
+      <circle cx="43" cy="47" r="2.4" fill="#1e293b" />
+      <circle cx="57" cy="47" r="2.4" fill="#1e293b" />
+      <circle cx="38" cy="53" r="3" fill="#fb7185" opacity="0.45" />
+      <circle cx="62" cy="53" r="3" fill="#fb7185" opacity="0.45" />
+      <path d="M44 55 Q50 61 56 55" stroke="#be123c" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      {a.bindi && <circle cx="50" cy="41.5" r="1.6" fill="#be123c" />}
+      {a.glasses && (
+        <g stroke="#1e293b" strokeWidth="1.8" fill="none">
+          <rect x="36" y="43" width="11" height="7" rx="2" />
+          <rect x="53" y="43" width="11" height="7" rx="2" />
+          <line x1="47" y1="46" x2="53" y2="46" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
 const getAnimatedAvatar = (name: string, gender: string) => {
   const idx = (name || "a").split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
-  return gender === "man" ? AVATAR_CHOICES[4 + idx] : AVATAR_CHOICES[idx];
+  return gender === "man" ? `av_${4 + idx}` : `av_${idx}`;
 };
 
 export default function ProfileSetup({
@@ -150,7 +181,11 @@ export default function ProfileSetup({
             <div className="relative">
               <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-pink-500 opacity-75 blur-sm animate-pulse"></div>
               <div className="relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-white bg-rose-100 flex items-center justify-center shadow-md">
-                <img src={(photoUrl && !photoUrl.includes("dicebear")) ? photoUrl : getAnimatedAvatar(name, gender)} alt={name} className="h-full w-full object-cover animate-[bounce_3s_infinite]" />
+                {(photoUrl && photoUrl.startsWith("http") && !photoUrl.includes("dicebear")) ? (
+                  <img src={photoUrl} alt={name} className="h-full w-full object-cover" />
+                ) : (
+                  <CartoonAvatar id={(photoUrl && photoUrl.startsWith("av_")) ? photoUrl : getAnimatedAvatar(name, gender)} className="h-full w-full animate-[bounce_3s_infinite]" />
+                )}
               </div>
               <span className="absolute -bottom-1 right-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white shadow">Live</span>
             </div>
@@ -163,18 +198,18 @@ export default function ProfileSetup({
             </button>
             {showAvatars && (
               <div className="mt-3 grid grid-cols-4 gap-2.5 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
-                {AVATAR_CHOICES.map((av, idx) => (
+                {AVATAR_STYLES.map((av) => (
                   <button
-                    key={idx}
+                    key={av.id}
                     type="button"
                     onClick={async () => {
-                      setPhotoUrl(av);
+                      setPhotoUrl(av.id);
                       setShowAvatars(false);
-                      await supabase.from("profiles").update({ photo_url: av }).eq("id", userId);
+                      await supabase.from("profiles").update({ photo_url: av.id }).eq("id", userId);
                     }}
-                    className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av ? "border-rose-500 ring-2 ring-rose-300" : "border-white"}`}
+                    className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av.id ? "border-rose-500 ring-2 ring-rose-300" : "border-white"}`}
                   >
-                    <img src={av} alt="Avatar" className="h-full w-full object-cover" />
+                    <CartoonAvatar id={av.id} className="h-full w-full" />
                   </button>
                 ))}
               </div>
@@ -278,14 +313,14 @@ export default function ProfileSetup({
             </button>
             <p className="text-sm text-slate-500">Add a photo or pick an animated avatar below</p>
             <div className="grid grid-cols-4 gap-2.5 pt-1">
-              {AVATAR_CHOICES.map((av, idx) => (
+              {AVATAR_STYLES.map((av) => (
                 <button
-                  key={idx}
+                  key={av.id}
                   type="button"
-                  onClick={() => setPhotoUrl(av)}
-                  className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av ? "border-rose-500 ring-2 ring-rose-300" : "border-slate-200"}`}
+                  onClick={() => setPhotoUrl(av.id)}
+                  className={`h-14 w-14 overflow-hidden rounded-full border-2 transition hover:scale-105 ${photoUrl === av.id ? "border-rose-500 ring-2 ring-rose-300" : "border-slate-200"}`}
                 >
-                  <img src={av} alt="Avatar" className="h-full w-full object-cover" />
+                  <CartoonAvatar id={av.id} className="h-full w-full" />
                 </button>
               ))}
             </div>
