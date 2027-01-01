@@ -30,44 +30,35 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
   const [inAudioRoom, setInAudioRoom] = useState(false);
   const [coins, setCoins] = useState<number>((me as any).coins ?? 0);
   const [msg, setMsg] = useState<string | null>(null);
-  const [wheelDeg, setWheelDeg] = useState(0);
-  const [spinning, setSpinning] = useState(false);
-  const [flipping, setFlipping] = useState(false);
-  const [gameTab, setGameTab] = useState<'spin' | 'toss' | 'quiz'>('spin');
-  const [qIdx, setQIdx] = useState(0);
+  const day = new Date().toISOString().slice(0, 10);
+  const [qDone, setQDone] = useState(() => localStorage.getItem(`q_${me.id}_${day}`) === "1");
+  const [sDone, setSDone] = useState(() => localStorage.getItem(`s_${me.id}_${day}`) === "1");
+  const qIdx = new Date().getDate() % QUIZ.length;
 
   const winCoins = async (amt: number, name: string) => {
     const next = coins + amt;
     setCoins(next);
-    setMsg(`🎉 +${amt} Coins won in ${name}!`);
+    setMsg(`🎉 ടാസ്ക് വിജയിച്ചു! +${amt} Coins (${name})`);
     setTimeout(() => setMsg(null), 3500);
-    await supabase.from('profiles').update({ coins: next }).eq('id', me.id);
+    await supabase.from("profiles").update({ coins: next }).eq("id", me.id);
     onProfileUpdated?.();
   };
 
-  const handleSpin = () => {
-    if (spinning) return;
-    setSpinning(true);
-    setWheelDeg((prev) => prev + 1080 + Math.floor(Math.random() * 360));
-    const won = [5, 10, 15, 20, 25][Math.floor(Math.random() * 5)];
-    setTimeout(() => { setSpinning(false); winCoins(won, 'Lucky Wheel'); }, 1600);
-  };
-
-  const handleToss = (pick: string) => {
-    if (flipping) return;
-    setFlipping(true);
-    setTimeout(() => {
-      setFlipping(false);
-      const res = Math.random() > 0.5 ? 'Heads' : 'Tails';
-      if (res === pick) winCoins(10, `Coin Toss (${res})`);
-      else { setMsg(`😅 Landed on ${res}! Try again.`); setTimeout(() => setMsg(null), 2500); }
-    }, 900);
-  };
-
   const handleQuiz = (i: number) => {
-    if (i === QUIZ[qIdx].ans) winCoins(15, 'Kerala Quiz');
-    else { setMsg('❌ Wrong answer! Next question.'); setTimeout(() => setMsg(null), 2500); }
-    setQIdx((p) => (p + 1) % QUIZ.length);
+    if (qDone) return;
+    localStorage.setItem(`q_${me.id}_${day}`, "1");
+    setQDone(true);
+    if (i === QUIZ[qIdx].ans) winCoins(5, "Daily Quiz");
+    else { setMsg("❌ ഉത്തരം തെറ്റാണ്! നാളെ വീണ്ടും ശ്രമിക്കാം."); setTimeout(() => setMsg(null), 3000); }
+  };
+
+  const handleShareTask = () => {
+    window.open(`https://wa.me{encodeURIComponent("🌿 Thanal App: " + window.location.origin)}`, "_blank");
+    if (!sDone) {
+      localStorage.setItem(`s_${me.id}_${day}`, "1");
+      setSDone(true);
+      setTimeout(() => winCoins(10, "WhatsApp Share"), 1500);
+    }
   };
 
   const list = tag === 'All' ? ROOMS : ROOMS.filter((r) => r.tag === tag);
@@ -104,54 +95,27 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
           );
         })}
       </div>
-      <div className="rounded-[2rem] bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 p-5 text-white shadow-xl">
-        <div className="flex items-center justify-between mb-4">
+      <div className="rounded-[2rem] bg-gradient-to-br from-emerald-950 via-green-900 to-slate-900 p-5 text-white shadow-xl">
+        <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-400/20 text-amber-400"><Gamepad2 className="h-4 w-4" /></span>
-            <div><h2 className="text-sm font-black">Thanal Arcade</h2><p className="text-[10px] text-purple-200">Play free & earn real coins</p></div>
+            <Gamepad2 className="h-5 w-5 text-amber-400" />
+            <div><h2 className="text-sm font-black">Thanal Daily Tasks</h2><p className="text-[10px] text-emerald-200">Complete tasks to earn free coins</p></div>
           </div>
-          <div className="flex rounded-full bg-white/10 p-1 text-[10px] font-bold">
-            <button type="button" onClick={() => setGameTab('spin')} className={`rounded-full px-2.5 py-1 ${gameTab === 'spin' ? 'bg-amber-400 text-slate-950 font-black' : 'text-white/75'}`}>Wheel</button>
-            <button type="button" onClick={() => setGameTab('toss')} className={`rounded-full px-2.5 py-1 ${gameTab === 'toss' ? 'bg-cyan-400 text-slate-950 font-black' : 'text-white/75'}`}>Toss</button>
-            <button type="button" onClick={() => setGameTab('quiz')} className={`rounded-full px-2.5 py-1 ${gameTab === 'quiz' ? 'bg-emerald-400 text-slate-950 font-black' : 'text-white/75'}`}>Quiz</button>
+          <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">1x Daily</span>
+        </div>
+        <div className="rounded-2xl bg-white/10 p-3.5 space-y-2 mb-3">
+          <p className="text-[11px] font-extrabold text-lime-300">🎯 Task 1: Quiz (+5 Coins) {qDone ? "✓" : ""}</p>
+          <p className="text-xs font-bold">{QUIZ[qIdx].q}</p>
+          <div className="flex flex-col gap-1.5">
+            {QUIZ[qIdx].opts.map((o, idx) => (
+              <button key={o} type="button" disabled={qDone} onClick={() => handleQuiz(idx)} className={`rounded-xl py-2 px-3 text-xs font-bold ${qDone ? "bg-white/5 text-white/40" : "bg-white/15 hover:bg-emerald-500"}`}>{o}</button>
+            ))}
           </div>
         </div>
-
-        {gameTab === 'spin' && (
-          <div className="flex flex-col items-center py-2">
-            <div className="relative flex items-center justify-center">
-              <div className="absolute -top-2 z-10 h-0 w-0 border-x-8 border-t-8 border-x-transparent border-t-white" />
-              <div style={{ transform: `rotate(${wheelDeg}deg)`, transition: 'transform 1.6s cubic-bezier(0.17, 0.67, 0.12, 0.99)' }} className="h-28 w-28 rounded-full border-4 border-amber-300 shadow-lg flex items-center justify-center bg-[conic-gradient(#f59e0b_0deg_72deg,#ec4899_72deg_144deg,#06b6d4_144deg_216deg,#10b981_216deg_288deg,#8b5cf6_288deg_360deg)]">
-                <div className="h-9 w-9 rounded-full bg-slate-900 border-2 border-white flex items-center justify-center text-[10px] font-black text-amber-300">WIN</div>
-              </div>
-            </div>
-            <button type="button" onClick={handleSpin} disabled={spinning} className="mt-4 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-7 py-2 text-xs font-black text-slate-950 shadow-md active:scale-95">
-              {spinning ? 'Spinning...' : '🎡 Spin Lucky Wheel'}
-            </button>
-          </div>
-        )}
-
-        {gameTab === 'toss' && (
-          <div className="flex flex-col items-center py-2">
-            <div className={`h-20 w-20 rounded-full bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-500 border-4 border-amber-200 shadow-lg flex items-center justify-center text-slate-900 font-black text-sm ${flipping ? 'animate-spin' : ''}`}>{flipping ? '🪙' : '+10'}</div>
-            <p className="text-[11px] text-purple-200 mt-2.5">Guess the side & win +10 Coins</p>
-            <div className="mt-3 flex gap-3">
-              <button type="button" onClick={() => handleToss('Heads')} className="rounded-full bg-cyan-500 px-5 py-1.5 text-xs font-black shadow">Heads</button>
-              <button type="button" onClick={() => handleToss('Tails')} className="rounded-full bg-emerald-500 px-5 py-1.5 text-xs font-black shadow">Tails</button>
-            </div>
-          </div>
-        )}
-
-        {gameTab === 'quiz' && (
-          <div className="py-1 space-y-3">
-            <p className="text-center text-xs font-bold text-emerald-300">🧠 {QUIZ[qIdx].q}</p>
-            <div className="flex flex-col gap-2">
-              {QUIZ[qIdx].opts.map((o, idx) => (
-                <button key={o} type="button" onClick={() => handleQuiz(idx)} className="rounded-full bg-white/15 py-2 px-4 text-xs font-bold hover:bg-emerald-500 text-center">{o}</button>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="flex items-center justify-between rounded-2xl bg-white/10 p-3.5">
+          <div><p className="text-[11px] font-extrabold text-amber-300">📲 Task 2: WhatsApp Share (+10 Coins)</p><p className="text-[10px] text-emerald-100">Share app link with friends</p></div>
+          <button type="button" onClick={handleShareTask} className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-black text-slate-950">{sDone ? "✓ Done" : "Share"}</button>
+        </div>
       </div>
 
       {active && (
