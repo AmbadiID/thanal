@@ -34,6 +34,43 @@ export default function App() {
   const [showWallet, setShowWallet] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [incomingCall, setIncomingCall] = useState<IncomingCall | null>(null);
+
+  useEffect(() => {
+    if (!incomingCall) return;
+    let active = true;
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = AudioCtx ? new AudioCtx() : null;
+
+    const playRing = () => {
+      if (!active) return;
+      if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+      if (!ctx) return;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 0.3);
+      });
+    };
+
+    playRing();
+    const iv = setInterval(playRing, 2000);
+    return () => {
+      active = false;
+      clearInterval(iv);
+      if (navigator.vibrate) navigator.vibrate(0);
+      if (ctx) ctx.close().catch(() => {});
+    };
+  }, [incomingCall]);
   const [joinedCall, setJoinedCall] = useState<IncomingCall | null>(null);
   const { profile, loading, setProfile } = useProfile(session?.user?.id);
 
