@@ -1,3 +1,4 @@
+import LiveCallRoom from "./LiveCallRoom";
 import { ProfileAvatar } from "./ScenicAvatar";
 import { useEffect, useState } from 'react';
 import { Sparkles, Phone, Video, Shuffle, Crown, Users, Heart, Flame, CheckCircle2, Clock } from 'lucide-react';
@@ -29,6 +30,7 @@ export default function HomeConnect({
   const [claimMsg, setClaimMsg] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState<string | null>(null);
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
+  const [inDirectRoom, setInDirectRoom] = useState(false);
   const [roomErr, setRoomErr] = useState<string | null>(null);
   async function enterPaidRoom(roomName: string, onSuccess?: () => void) {
     setRoomErr(null);
@@ -40,7 +42,7 @@ export default function HomeConnect({
     }
     onProfileUpdated();
     setActiveRoom(roomName);
-    if (onSuccess) onSuccess();
+    setInDirectRoom(true);
   }
   const filteredUsers = activeRoom === "Thanal Celeb Connect" ? onlineUsers.filter((_, i) => i % 2 === 0) : activeRoom === "Love & Friendship" ? onlineUsers.filter((u) => u.gender !== me.gender) : onlineUsers;
 
@@ -264,7 +266,7 @@ export default function HomeConnect({
 
           <button
             type="button"
-            onClick={() => enterPaidRoom('Video Call Lounge', handleRandomConnect)}
+            onClick={() => enterPaidRoom('Video Call Lounge')}
             className="relative flex h-28 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 to-blue-600 p-4 text-left text-white shadow-lg shadow-indigo-500/20 transition active:scale-95"
           >
             <Video className="h-5 w-5 text-indigo-100" />
@@ -276,6 +278,15 @@ export default function HomeConnect({
         </div>
       </div>
 
+      {activeRoom && inDirectRoom && (
+        <LiveCallRoom
+          roomId={`home-room-${activeRoom.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
+          userId={me.id}
+          userName={me.name}
+          callType={activeRoom === "Video Call Lounge" ? "video" : "voice"}
+          onLeave={() => { setInDirectRoom(false); setActiveRoom(null); }}
+        />
+      )}
       {roomErr && <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-center text-xs font-bold text-red-700">{roomErr} <button type="button" onClick={onOpenWallet} className="ml-2 underline text-emerald-700">Buy Coins</button></div>}
       {/* Live Room Info Toast */}
       {activeRoom && (

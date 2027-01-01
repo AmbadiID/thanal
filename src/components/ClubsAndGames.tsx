@@ -94,7 +94,7 @@ export default function ClubsAndGames({ me, onJoinRandom, onProfileUpdated }: { 
         {CLUBS.map((c) => {
           const Icon = c.icon;
           return (
-            <button key={c.id} type="button" onClick={() => enterClubPaid(c.title, onJoinRandom)} className={`snap-start shrink-0 w-36 rounded-3xl bg-gradient-to-br ${c.bg} p-4 text-left text-white shadow-md active:scale-95 transition flex flex-col justify-between h-32`}>
+            <button key={c.id} type="button" onClick={() => enterClubPaid(c.title, () => { setActive({ id: c.id, host: "Thanal Host", title: c.title, tag: "#Live", rating: "5.0", listeners: 15, lang: "മലയാളം", color: "" }); setInAudioRoom(true); })} className={`snap-start shrink-0 w-36 rounded-3xl bg-gradient-to-br ${c.bg} p-4 text-left text-white shadow-md active:scale-95 transition flex flex-col justify-between h-32`}>
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-black/25 px-2 py-0.5 text-[9px] font-black">{c.tag}</span>
                 <Icon className="h-5 w-5 text-white/90" />
