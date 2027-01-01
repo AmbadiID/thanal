@@ -25,98 +25,135 @@ const FREE_AVATARS = [
 ];
 
 const AVATAR_STYLES = [
-  { id: "av_0", g1: "#fda4af", g2: "#f43f5e", skin: "#fbd3b6", shade: "#eab08a", hair: "#1e1b4b", style: "wavy", top: "#be123c", bindi: true, earrings: true },
-  { id: "av_1", g1: "#fdba74", g2: "#f97316", skin: "#f5c29b", shade: "#dfa278", hair: "#292524", style: "bun", top: "#9a3412", bindi: true, earrings: false },
-  { id: "av_2", g1: "#f9a8d4", g2: "#ec4899", skin: "#fde0c8", shade: "#eab896", hair: "#312e81", style: "straight", top: "#831843", bindi: false, earrings: true },
-  { id: "av_3", g1: "#c4b5fd", g2: "#8b5cf6", skin: "#e8b490", shade: "#cc926c", hair: "#18181b", style: "ponytail", top: "#4c1d95", bindi: true, earrings: true },
-  { id: "av_4", g1: "#93c5fd", g2: "#2563eb", skin: "#eab68c", shade: "#cf9668", hair: "#18181b", style: "quiff", top: "#1e3a8a", beard: true, glasses: false },
-  { id: "av_5", g1: "#fcd34d", g2: "#d97706", skin: "#df9f73", shade: "#c28054", hair: "#27272a", style: "fade", top: "#78350f", beard: false, glasses: true },
-  { id: "av_6", g1: "#6ee7b7", g2: "#059669", skin: "#f1c29b", shade: "#d6a076", hair: "#1c1917", style: "side", top: "#064e3b", beard: true, glasses: false },
-  { id: "av_7", g1: "#a5b4fc", g2: "#4f46e5", skin: "#d19367", shade: "#b37449", hair: "#09090b", style: "curly", top: "#312e81", beard: true, glasses: true },
+  { id: "av_0", label: "Sunset Beach" },
+  { id: "av_1", label: "Pink Lotus" },
+  { id: "av_2", label: "Misty Hills" },
+  { id: "av_3", label: "Butterfly Garden" },
+  { id: "av_4", label: "Starry Night" },
+  { id: "av_5", label: "Golden Horizon" },
+  { id: "av_6", label: "Emerald Lake" },
+  { id: "av_7", label: "Cherry Blossom" },
 ];
 
 function CartoonAvatar({ id, className = "" }: { id: string; className?: string }) {
-  const a = AVATAR_STYLES.find((x) => x.id === id) || AVATAR_STYLES[0];
-  const gid = `bg_${a.id}`;
   return (
-    <svg viewBox="0 0 120 120" className={className}>
+    <svg viewBox="0 0 200 200" className={className}>
       <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={a.g1} />
-          <stop offset="100%" stopColor={a.g2} />
-        </linearGradient>
+        <linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ff7e5f"/><stop offset="55%" stopColor="#feb47b"/><stop offset="100%" stopColor="#2b5876"/></linearGradient>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#ff9a9e"/><stop offset="100%" stopColor="#fecfef"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#a1c4fd"/><stop offset="100%" stopColor="#c2e9fb"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#84fab0"/><stop offset="100%" stopColor="#8fd3f4"/></linearGradient>
+        <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0f2027"/><stop offset="50%" stopColor="#203a43"/><stop offset="100%" stopColor="#2c5364"/></linearGradient>
+        <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f6d365"/><stop offset="100%" stopColor="#fda085"/></linearGradient>
+        <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#43e97b"/><stop offset="100%" stopColor="#38f9d7"/></linearGradient>
+        <linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#fbc2eb"/><stop offset="100%" stopColor="#a6c1ee"/></linearGradient>
       </defs>
-      <rect width="120" height="120" fill={`url(#${gid})`} />
-      <circle cx="95" cy="25" r="22" fill="#ffffff" opacity="0.14" />
-      <circle cx="20" cy="95" r="26" fill="#ffffff" opacity="0.1" />
 
-      {a.style === "wavy" && <path d="M26 68 C22 25 98 25 94 68 C96 90 88 108 82 112 L38 112 C32 108 24 90 26 68 Z" fill={a.hair} />}
-      {a.style === "straight" && <path d="M28 60 C28 24 92 24 92 60 L94 114 L26 114 Z" fill={a.hair} />}
-      {a.style === "bun" && <><circle cx="60" cy="20" r="14" fill={a.hair} /><path d="M32 58 C32 28 88 28 88 58 Z" fill={a.hair} /></>}
-      {a.style === "ponytail" && <><path d="M84 36 C104 38 106 68 94 84 C88 72 86 55 82 46 Z" fill={a.hair} /><path d="M32 58 C32 28 88 28 88 58 Z" fill={a.hair} /></>}
-      {(a.style === "quiff" || a.style === "fade" || a.style === "side" || a.style === "curly") && (
-        <path d="M33 54 C33 26 87 26 87 54 Z" fill={a.hair} />
-      )}
-
-      <path d="M24 120 C26 92 94 92 96 120 Z" fill={a.top} />
-      <path d="M46 93 Q60 104 74 93" fill={a.shade} />
-      <rect x="51" y="74" width="18" height="20" rx="8" fill={a.skin} />
-      <path d="M51 74 H69 V83 Q60 87 51 83 Z" fill={a.shade} opacity="0.45" />
-
-      <circle cx="37" cy="58" r="5" fill={a.shade} />
-      <circle cx="83" cy="58" r="5" fill={a.shade} />
-      {a.earrings && (
+      {id === "av_0" && (
         <>
-          <circle cx="37" cy="65" r="2.6" fill="#fde047" />
-          <circle cx="83" cy="65" r="2.6" fill="#fde047" />
+          <rect width="200" height="200" fill="url(#g0)" />
+          <circle cx="100" cy="112" r="34" fill="#fff3b0" opacity="0.95" />
+          <path d="M0 128 Q50 122 100 128 T200 128 L200 200 L0 200 Z" fill="#1d3557" />
+          <path d="M20 142 Q60 138 95 142 M110 152 Q150 148 185 152 M45 168 Q100 164 155 168" stroke="#feb47b" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+          <path d="M62 72 Q68 66 74 72 Q80 66 86 72" stroke="#4a1c1c" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M118 58 Q123 53 128 58 Q133 53 138 58" stroke="#4a1c1c" strokeWidth="2" fill="none" strokeLinecap="round" />
         </>
       )}
 
-      <rect x="37" y="32" width="46" height="50" rx="23" fill={a.skin} />
-
-      {a.style === "wavy" && <path d="M35 50 C36 30 84 30 85 50 C76 38 62 36 52 42 C44 37 38 42 35 50 Z" fill={a.hair} />}
-      {a.style === "straight" && <path d="M35 52 C35 30 85 30 85 52 C74 38 46 38 35 52 Z" fill={a.hair} />}
-      {a.style === "bun" && <path d="M36 48 C38 30 82 30 84 48 C72 37 48 37 36 48 Z" fill={a.hair} />}
-      {a.style === "ponytail" && <path d="M36 48 C38 30 82 30 84 48 C70 36 46 40 36 48 Z" fill={a.hair} />}
-      {a.style === "quiff" && <path d="M35 48 C34 24 66 18 85 34 C86 40 85 46 84 48 C74 34 46 34 35 48 Z" fill={a.hair} />}
-      {a.style === "fade" && <path d="M36 46 C36 28 84 28 84 46 C72 34 48 34 36 46 Z" fill={a.hair} />}
-      {a.style === "side" && <path d="M35 48 C36 25 84 26 85 48 C72 33 52 38 35 48 Z" fill={a.hair} />}
-      {a.style === "curly" && <path d="M34 48 C30 32 45 22 60 24 C75 22 90 32 86 48 C75 35 45 35 34 48 Z" fill={a.hair} />}
-
-      <path d="M44 50 Q49 47 54 50" stroke={a.hair} strokeWidth="2.2" fill="none" strokeLinecap="round" />
-      <path d="M66 50 Q71 47 76 50" stroke={a.hair} strokeWidth="2.2" fill="none" strokeLinecap="round" />
-
-      <ellipse cx="49" cy="56" rx="3.4" ry="3.8" fill="#1e293b" />
-      <ellipse cx="71" cy="56" rx="3.4" ry="3.8" fill="#1e293b" />
-      <circle cx="50.2" cy="54.6" r="1.2" fill="#ffffff" />
-      <circle cx="72.2" cy="54.6" r="1.2" fill="#ffffff" />
-
-      <ellipse cx="43" cy="63" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.35" />
-      <ellipse cx="77" cy="63" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.35" />
-
-      <path d="M59 58 L58 64 Q60 65.5 62 64" stroke={a.shade} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-
-      {a.beard && (
-        <path d="M38 62 C38 80 82 80 82 62 C80 74 70 77 60 77 C50 77 40 74 38 62 Z" fill={a.hair} opacity="0.85" />
+      {id === "av_1" && (
+        <>
+          <rect width="200" height="200" fill="url(#g1)" />
+          <circle cx="100" cy="100" r="78" fill="#ffffff" opacity="0.2" />
+          <ellipse cx="100" cy="148" rx="68" ry="18" fill="#2d6a4f" opacity="0.85" />
+          <path d="M100 52 C82 82 82 118 100 138 C118 118 118 82 100 52 Z" fill="#f72585" />
+          <path d="M100 64 C70 86 64 118 94 138 C86 112 90 86 100 64 Z" fill="#ff4d6d" />
+          <path d="M100 64 C130 86 136 118 106 138 C114 112 110 86 100 64 Z" fill="#ff4d6d" />
+          <path d="M100 80 C55 96 52 126 88 140 C76 120 82 98 100 80 Z" fill="#ff758f" />
+          <path d="M100 80 C145 96 148 126 112 140 C124 120 118 98 100 80 Z" fill="#ff758f" />
+          <circle cx="100" cy="105" r="7" fill="#ffd166" />
+        </>
       )}
 
-      <path d="M53 69 Q60 75 67 69" stroke="#be123c" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      {id === "av_2" && (
+        <>
+          <rect width="200" height="200" fill="url(#g2)" />
+          <circle cx="145" cy="52" r="22" fill="#ffffff" opacity="0.85" />
+          <path d="M0 135 L55 75 L115 135 Z" fill="#52b788" />
+          <path d="M75 135 L140 62 L200 135 Z" fill="#40916c" />
+          <path d="M0 155 Q65 110 130 150 T200 140 L200 200 L0 200 Z" fill="#1b4332" />
+          <ellipse cx="95" cy="136" rx="85" ry="12" fill="#ffffff" opacity="0.45" />
+        </>
+      )}
 
-      {a.bindi && <circle cx="60" cy="46.5" r="1.8" fill="#be123c" />}
-      {a.glasses && (
-        <g stroke="#1e293b" strokeWidth="2.2" fill="rgba(255,255,255,0.18)">
-          <rect x="41" y="51" width="15" height="10" rx="3" />
-          <rect x="64" y="51" width="15" height="10" rx="3" />
-          <line x1="56" y1="56" x2="64" y2="56" />
-        </g>
+      {id === "av_3" && (
+        <>
+          <rect width="200" height="200" fill="url(#g3)" />
+          <circle cx="48" cy="152" r="24" fill="#ff758f" opacity="0.8" />
+          <circle cx="155" cy="145" r="28" fill="#ffd166" opacity="0.85" />
+          <g transform="translate(100,92) rotate(-12)">
+            <path d="M0 0 C-38 -36 -58 4 -12 12 C-48 24 -26 52 0 18 Z" fill="#7209b7" />
+            <path d="M0 0 C38 -36 58 4 12 12 C48 24 26 52 0 18 Z" fill="#b5179e" />
+            <circle cx="-22" cy="-6" r="5" fill="#fde047" />
+            <circle cx="22" cy="-6" r="5" fill="#fde047" />
+            <rect x="-2.5" y="-14" width="5" height="34" rx="2.5" fill="#1e1b4b" />
+          </g>
+        </>
+      )}
+
+      {id === "av_4" && (
+        <>
+          <rect width="200" height="200" fill="url(#g4)" />
+          <circle cx="138" cy="54" r="20" fill="#fef08a" />
+          <circle cx="146" cy="49" r="17" fill="#132a35" />
+          <circle cx="42" cy="42" r="2" fill="#ffffff" /><circle cx="78" cy="30" r="1.5" fill="#ffffff" />
+          <circle cx="105" cy="68" r="2" fill="#ffffff" /><circle cx="55" cy="85" r="1.8" fill="#ffffff" />
+          <circle cx="168" cy="92" r="2" fill="#ffffff" /><circle cx="32" cy="110" r="1.5" fill="#ffffff" />
+          <path d="M0 155 Q55 128 115 152 T200 142 L200 200 L0 200 Z" fill="#081217" />
+        </>
+      )}
+
+      {id === "av_5" && (
+        <>
+          <rect width="200" height="200" fill="url(#g5)" />
+          <circle cx="100" cy="105" r="42" fill="#fffbeb" opacity="0.9" />
+          <path d="M0 145 Q50 120 105 142 T200 135 L200 200 L0 200 Z" fill="#9a3412" opacity="0.85" />
+          <path d="M0 165 Q70 145 140 168 T200 160 L200 200 L0 200 Z" fill="#431407" />
+        </>
+      )}
+
+      {id === "av_6" && (
+        <>
+          <rect width="200" height="200" fill="url(#g6)" />
+          <path d="M0 115 Q50 85 100 110 T200 100 L200 200 L0 200 Z" fill="#047857" />
+          <path d="M0 140 L200 140 L200 200 L0 200 Z" fill="#065f46" />
+          <ellipse cx="100" cy="168" rx="75" ry="16" fill="#a7f3d0" opacity="0.45" />
+          <circle cx="62" cy="54" r="18" fill="#ffffff" opacity="0.6" />
+          <circle cx="80" cy="58" r="14" fill="#ffffff" opacity="0.6" />
+        </>
+      )}
+
+      {id === "av_7" && (
+        <>
+          <rect width="200" height="200" fill="url(#g7)" />
+          <path d="M15 180 Q75 110 165 65" stroke="#582f0e" strokeWidth="6" fill="none" strokeLinecap="round" />
+          <g fill="#ff4d6d">
+            <circle cx="85" cy="112" r="11" /><circle cx="102" cy="105" r="11" />
+            <circle cx="128" cy="84" r="12" /><circle cx="152" cy="70" r="10" />
+            <circle cx="62" cy="135" r="10" />
+          </g>
+          <g fill="#fff0f3">
+            <circle cx="85" cy="112" r="4" /><circle cx="102" cy="105" r="4" />
+            <circle cx="128" cy="84" r="4" /><circle cx="152" cy="70" r="3.5" />
+          </g>
+        </>
       )}
     </svg>
   );
 }
 
 const getAnimatedAvatar = (name: string, gender: string) => {
-  const idx = (name || "a").split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
-  return gender === "man" ? `av_${4 + idx}` : `av_${idx}`;
+  const idx = (name || "a").split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 8;
+  return `av_${idx}`;
 };
 
 export default function ProfileSetup({
@@ -242,7 +279,7 @@ export default function ProfileSetup({
               onClick={() => setShowAvatars(!showAvatars)}
               className="mt-3 rounded-full bg-rose-50 px-3.5 py-1 text-xs font-bold text-rose-600 ring-1 ring-rose-200 hover:bg-rose-100 transition"
             >
-              ✨ അവതാർ മാറ്റുക
+              🌿 പ്രൊഫൈൽ തീം മാറ്റുക
             </button>
             {showAvatars && (
               <div className="mt-3 grid grid-cols-4 gap-2.5 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
