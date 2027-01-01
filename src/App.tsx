@@ -310,7 +310,7 @@ const pin = window.prompt('Admin Passcode നൽകുക:');
             )}
           </main>
           <nav className="safe-bottom flex border-t thanal-animated-bg">
-            {([{ id: 'home', label: 'Home', icon: Home }, { id: 'discover', label: 'Discover', icon: Flame }, { id: 'matches', label: 'Connect', icon: Heart }, { id: 'clubs', label: 'Clubs', icon: Radio }, { id: 'recents', label: 'Recents', icon: Clock }, { id: 'profile', label: 'Profile', icon: User }] as const).map(({ id, label, icon: Icon }) => (
+            {([{ id: 'home', label: 'Home', icon: Home }, { id: 'discover', label: 'Discover', icon: Flame }, { id: 'matches', label: 'Connect', icon: Heart }, { id: 'clubs', label: 'Clubs', icon: Radio }, { id: 'recents', label: 'Recents', icon: Clock }, { id: 'profile', label: 'Me', icon: User }] as const).map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => setTab(id)} className={`flex flex-1 flex-col items-center py-2.5 text-[11px] font-extrabold ${tab === id ? 'text-rose-600' : 'text-slate-400'}`}><Icon className="h-5 w-5" />{label}</button>
             ))}
           </nav>
