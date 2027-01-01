@@ -79,7 +79,7 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
         {/* Brand Header */}
         <div className="mb-6 text-center">
           <div className="relative mx-auto mb-3 h-24 w-24 overflow-hidden rounded-full bg-white shadow-2xl shadow-emerald-950/30 ring-4 ring-white/50">
-            <img src="/thanal-logo.svg" alt="Thanal" className="h-full w-full object-cover" />
+            <svg viewBox="0 0 120 120" className="h-full w-full"><rect width="120" height="120" fill="#052e16"/><circle cx="60" cy="56" r="42" fill="#fef08a" opacity="0.25"/><ellipse cx="60" cy="42" rx="38" ry="18" fill="#166534"/><ellipse cx="42" cy="48" rx="24" ry="14" fill="#15803d"/><ellipse cx="78" cy="48" rx="24" ry="14" fill="#15803d"/><ellipse cx="60" cy="36" rx="30" ry="15" fill="#65a30d"/><ellipse cx="68" cy="40" rx="20" ry="11" fill="#84cc16"/><path d="M57 84 Q58 66 56 52 L44 43 M59 57 L60 41 M63 84 Q62 66 64 52 L76 43" stroke="#27170c" strokeWidth="4" strokeLinecap="round" fill="none"/><path d="M56 85 Q58 70 57 55 L63 55 Q62 70 64 85 Z" fill="#1c1008"/><path d="M22 90 Q60 74 98 90 Q80 98 60 98 Q40 98 22 90 Z" fill="#4d7c0f"/><path d="M84 68 Q94 60 100 64 Q94 72 84 68 Z" fill="#a3e635"/></svg>
           </div>
           <h1 className="text-4xl font-black tracking-tight text-white drop-shadow-sm">
             തണൽ <span className="text-2xl font-extrabold text-amber-200">• Thanal</span>
