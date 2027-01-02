@@ -14,15 +14,11 @@ interface LiveCallRoomProps {
 }
 
 const ICE_SERVERS: RTCConfiguration = {
-  iceCandidatePoolSize: 10,
   iceServers: [
-    { urls: "stun:https://google.com" },
     { urls: "stun:https://google.com" },
     { urls: "stun:stun.relay.metered.ca:80" },
     { urls: "turn:global.relay.metered.ca:80", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
-    { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
-    { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
-    { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }
+    { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }
   ]
 };
 
@@ -66,7 +62,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
   useEffect(() => {
     let active = true;
     connectedRef.current = false;
-    const pc = new RTCPeerConnection(ICE_SERVERS);
+    let pc: RTCPeerConnection; try { pc = new RTCPeerConnection(ICE_SERVERS); } catch { pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:https://google.com' }] }); }
     pcRef.current = pc;
     const pendingCandidates: RTCIceCandidateInit[] = [];
     let makingOffer = false;

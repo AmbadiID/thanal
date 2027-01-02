@@ -1,29 +1,29 @@
 import React, { Component, type ReactNode } from "react";
 
 interface Props { children: ReactNode; }
-interface State { errMsg: string | null; }
+interface State { hasError: boolean; }
 
 export class AutoHealGuard extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { errMsg: null };
+    this.state = { hasError: false };
   }
-  static getDerivedStateFromError(error: Error): State {
-    return { errMsg: error?.message || String(error) };
+  static getDerivedStateFromError(): State {
+    return { hasError: true };
+  }
+  componentDidCatch() {
+    const now = Date.now();
+    const lastHeal = Number(sessionStorage.getItem("thanal_last_heal") || "0");
+    if (now - lastHeal > 6000) {
+      sessionStorage.setItem("thanal_last_heal", String(now));
+      setTimeout(() => window.location.reload(), 300);
+    }
   }
   render() {
-    if (this.state.errMsg) {
+    if (this.state.hasError) {
       return (
-        <div className="flex h-dvh flex-col items-center justify-center bg-white p-6 text-center">
-          <p className="text-sm font-bold text-red-600">{this.state.errMsg}</p>
-          <button
-            onClick={() => {
-              this.setState({ errMsg: null });
-            }}
-            className="mt-4 rounded-full bg-emerald-600 px-5 py-2 text-xs font-bold text-white"
-          >
-            Back
-          </button>
+        <div className="flex h-dvh flex-col items-center justify-center bg-emerald-50 p-6 text-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
         </div>
       );
     }
@@ -31,4 +31,21 @@ export class AutoHealGuard extends Component<Props, State> {
   }
 }
 
-export function startAutoUpdateWatcher() {}
+export function startAutoUpdateWatcher() {
+  if (typeof window === "undefined") return;
+  let currentEtag: string | null = null;
+  const checkUpdate = async () => {
+    try {
+      const res = await fetch(`/?v=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+      const etag = res.headers.get("etag") || res.headers.get("last-modified");
+      if (!etag) return;
+      if (!currentEtag) currentEtag = etag;
+      else if (currentEtag !== etag) {
+        currentEtag = etag;
+        window.location.reload();
+      }
+    } catch {}
+  };
+  setTimeout(checkUpdate, 5000);
+  setInterval(checkUpdate, 90000);
+}
