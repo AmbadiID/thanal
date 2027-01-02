@@ -104,10 +104,21 @@ export default function App() {
   }, [profile, refreshProfile]);
 
   useEffect(() => {
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+  }, []);
+
+  useEffect(() => {
     if (!profile?.id) return;
     const ch = supabase.channel(`calls-${profile.id}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'call_sessions', filter: `receiver_id=eq.${profile.id}` },
-        (p) => { const r = p.new as IncomingCall & { status: string }; if (r.status === 'ringing') setIncomingCall(r); })
+        (p) => { const r = p.new as IncomingCall & { status: string }; if (r.status === 'ringing') {
+            setIncomingCall(r);
+            if ("Notification" in window && Notification.permission === "granted") {
+              new Notification("Incoming " + r.call_type + " call", { body: r.caller_name + " is calling you on Thanal Connect" });
+            }
+          } })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'call_sessions', filter: `receiver_id=eq.${profile.id}` },
         (p) => { const r = p.new as IncomingCall & { status: string }; if (r.status !== 'ringing') setIncomingCall((prev) => (prev?.id === r.id ? null : prev)); })
       .subscribe();
