@@ -165,14 +165,14 @@ export default function App() {
   async function handleDirectChat(target: ExtendedProfile) {
     if (!profile) return;
     try {
-      const { data: ex } = await supabase.from('matches').select('*').or(`and(user1_id.eq.${activeProfile.id},user2_id.eq.${target.id}),and(user1_id.eq.${target.id},user2_id.eq.${activeProfile.id})`).maybeSingle();
-      if (ex) { setActiveChat({ id: ex.id, user_a: activeProfile.id, user_b: target.id, created_at: ex.created_at, profile: target } as any); return; }
-      const { data: cr } = await supabase.from('matches').insert({ user1_id: activeProfile.id, user2_id: target.id }).select().maybeSingle();
-      if (cr) { setActiveChat({ id: cr.id, user_a: activeProfile.id, user_b: target.id, created_at: cr.created_at, profile: target } as any); return; }
+      const { data: ex } = await supabase.from('matches').select('*').or(`and(user1_id.eq.${profile.id},user2_id.eq.${target.id}),and(user1_id.eq.${target.id},user2_id.eq.${profile.id})`).maybeSingle();
+      if (ex) { setActiveChat({ id: ex.id, user_a: profile.id, user_b: target.id, created_at: ex.created_at, profile: target } as any); return; }
+      const { data: cr } = await supabase.from('matches').insert({ user1_id: profile.id, user2_id: target.id }).select().maybeSingle();
+      if (cr) { setActiveChat({ id: cr.id, user_a: profile.id, user_b: target.id, created_at: cr.created_at, profile: target } as any); return; }
     } catch (e) {
       console.warn("Direct chat fallback:", e);
     }
-    setActiveChat({ id: `direct-${activeProfile.id}-${target.id}`, user_a: activeProfile.id, user_b: target.id, created_at: new Date().toISOString(), profile: target } as any);
+    setActiveChat({ id: `direct-${profile.id}-${target.id}`, user_a: profile.id, user_b: target.id, created_at: new Date().toISOString(), profile: target } as any);
   }
 
   if (showSplash) return (
@@ -316,23 +316,9 @@ export default function App() {
   );
   if (!authReady || (session && loading && !profile)) return <Spinner label="Loading…" />;
   if (!session) return <Auth onSignedIn={() => supabase.auth.getSession().then(({ data }) => setSession(data.session))} />;
-  const fallbackProfile = (() => {
-    try {
-      const s = localStorage.getItem(`thanal_prof_${session.user.id}`) || localStorage.getItem("thanal_last_profile");
-      if (s) { const p = JSON.parse(s); if (p && p.id === session.user.id) return p; }
-    } catch {}
-    return null;
-  })();
-  const activeProfile = profile || fallbackProfile;
-  if (!activeProfile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={null} onDone={() => {
-    try {
-      const s = localStorage.getItem(`thanal_prof_${session.user.id}`) || localStorage.getItem("thanal_last_profile");
-      if (s) setProfile(JSON.parse(s));
-    } catch {}
-    refreshProfile();
-  }} />;
+  if (!profile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ""} existing={null} onDone={refreshProfile} />;
 
-  const ext = activeProfile as ExtendedProfile;
+  const ext = profile as ExtendedProfile;
   const isMan = ext.gender === 'man';
 
   return (
@@ -375,11 +361,11 @@ export default function App() {
           </header>
           <main className="flex-1 overflow-y-auto no-scrollbar">
             {tab === 'home' && <HomeConnect me={ext} onProfileUpdated={refreshProfile} onOpenWallet={() => setShowWallet(true)} onStartDirectChat={handleDirectChat} />}
-            {tab === 'discover' && <Discover me={activeProfile} />}
-            {tab === 'matches' && <Matches me={activeProfile} onOpenChat={setActiveChat} onFindMate={() => setTab("discover")} onInvite={handleShareApp} />}
-            {tab === 'clubs' && <ClubsAndGames me={activeProfile} onJoinRandom={() => setTab('home')} onProfileUpdated={refreshProfile} />}
-            {tab === 'recents' && <Recents me={activeProfile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
-            {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={activeProfile} onOpenWallet={() => setShowWallet(true)} onDone={(s) => { refreshProfile(s); setTab('home'); }} />}
+            {tab === 'discover' && <Discover me={profile} />}
+            {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} onFindMate={() => setTab("discover")} onInvite={handleShareApp} />}
+            {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} onProfileUpdated={refreshProfile} />}
+            {tab === 'recents' && <Recents me={profile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
+            {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onOpenWallet={() => setShowWallet(true)} onDone={(s) => { refreshProfile(s); setTab('home'); }} />}
             {tab === 'profile' && (
               <div className="mt-4 text-center">
                 <button
