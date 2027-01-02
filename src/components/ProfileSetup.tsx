@@ -247,6 +247,10 @@ export default function ProfileSetup({
         .select()
         .maybeSingle();
       if (error) throw error;
+      try {
+        localStorage.setItem(`thanal_prof_${userId}`, JSON.stringify(payload));
+        localStorage.setItem("thanal_last_profile", JSON.stringify(payload));
+      } catch {}
       const finalProf = savedData || payload;
       try { localStorage.setItem(`thanal_prof_${userId}`, JSON.stringify(finalProf)); } catch {}
       if (existing) setIsEditing(false);

@@ -2,44 +2,53 @@ import { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import type { Profile } from "./supabase";
 
-export function useProfile(userId: string | undefined) {
-  const [profile, setProfileState] = useState<Profile | null>(() => {
-    if (!userId) return null;
-    try {
-      const cached = localStorage.getItem(`thanal_prof_${userId}`);
-      return cached ? JSON.parse(cached) : null;
-    } catch {
-      return null;
+export function getSavedProfile(userId?: string): Profile | null {
+  try {
+    if (userId) {
+      const p = localStorage.getItem(`thanal_prof_${userId}`);
+      if (p) return JSON.parse(p);
     }
-  });
-  const [loading, setLoading] = useState<boolean>(!!userId);
+    const last = localStorage.getItem("thanal_last_profile");
+    if (last) {
+      const parsed = JSON.parse(last);
+      if (!userId || parsed.id === userId) return parsed;
+    }
+  } catch {}
+  return null;
+}
+
+export function saveProfileLocally(p: Profile | null, userId?: string) {
+  try {
+    if (p && p.id) {
+      localStorage.setItem(`thanal_prof_${p.id}`, JSON.stringify(p));
+      localStorage.setItem("thanal_last_profile", JSON.stringify(p));
+    } else if (userId) {
+      localStorage.removeItem(`thanal_prof_${userId}`);
+      localStorage.removeItem("thanal_last_profile");
+    }
+  } catch {}
+}
+
+export function useProfile(userId: string | undefined) {
+  const [profile, setProfileState] = useState<Profile | null>(() => getSavedProfile(userId));
+  const [loading, setLoading] = useState<boolean>(true);
 
   const setProfile = (p: Profile | null) => {
     setProfileState(p);
-    if (userId) {
-      try {
-        if (p) localStorage.setItem(`thanal_prof_${userId}`, JSON.stringify(p));
-        else localStorage.removeItem(`thanal_prof_${userId}`);
-      } catch {}
-    }
+    saveProfileLocally(p, userId);
   };
 
   useEffect(() => {
     if (!userId) {
-      setProfileState(null);
       setLoading(false);
       return;
     }
     let active = true;
-    try {
-      const cached = localStorage.getItem(`thanal_prof_${userId}`);
-      if (cached) {
-        setProfileState(JSON.parse(cached));
-        setLoading(false);
-      } else {
-        setLoading(true);
-      }
-    } catch {
+    const cached = getSavedProfile(userId);
+    if (cached) {
+      setProfileState(cached);
+      setLoading(false);
+    } else {
       setLoading(true);
     }
 
@@ -62,4 +71,20 @@ export function useProfile(userId: string | undefined) {
   }, [userId]);
 
   return { profile, loading, setProfile };
+}
+
+export async function uploadProfilePhoto(userId: string, file: File): Promise<string> {
+  const ext = file.name.split(".").pop() || "jpg";
+  const path = `${userId}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage.from("avatars").upload(path, file, { upsert: true });
+  if (error) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  const { data } = supabase.storage.from("avatars").getPublicUrl(path);
+  return data.publicUrl;
 }
