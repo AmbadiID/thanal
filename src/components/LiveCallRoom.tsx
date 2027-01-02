@@ -13,7 +13,7 @@ interface LiveCallRoomProps {
   onLeave: () => void;
 }
 
-const ICE_SERVERS = { iceServers: [{ urls: "stun:twilio.com" }, { urls: "stun:cloudflare.com" }] };
+const ICE_SERVERS = { iceServers: [{ urls: "stun:stun.relay.metered.ca:80" }, { urls: "turn:global.relay.metered.ca:80", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }, { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }] };
 
 export default function LiveCallRoom({ roomId, userId, userName, callType, receiverId, isCaller, onCoinsDeducted, onLeave }: LiveCallRoomProps) {
   const deductedRef = useRef(false);
