@@ -28,6 +28,29 @@ export default function HomeConnect({
   const [onlineUsers, setOnlineUsers] = useState<ExtendedProfile[]>([]);
   const [claiming, setClaiming] = useState(false);
   const [claimMsg, setClaimMsg] = useState<string | null>(null);
+  const [directCall, setDirectCall] = useState<{ roomId: string; sessionId?: string; target: ExtendedProfile } | null>(null);
+
+  async function startDirectVoiceCall(target: ExtendedProfile) {
+    if (isMan && (me.coins ?? 0) < 2) {
+      onOpenWallet();
+      return;
+    }
+    const roomId = `call-${me.id}-${target.id}-${Date.now()}`;
+    const { data: sess } = await supabase
+      .from('call_sessions')
+      .insert({
+        caller_id: me.id,
+        receiver_id: target.id,
+        caller_name: me.name,
+        call_type: 'voice',
+        room_id: roomId,
+        status: 'ringing',
+      })
+      .select()
+      .maybeSingle();
+
+    setDirectCall({ roomId, sessionId: sess?.id, target });
+  }
   const [timeLeft, setTimeLeft] = useState<string | null>(null);
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
   const [inDirectRoom, setInDirectRoom] = useState(false);
@@ -212,7 +235,7 @@ export default function HomeConnect({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onStartDirectChat(u)}
+                  onClick={() => (isMan ? startDirectVoiceCall(u) : onStartDirectChat(u))}
                   className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-teal-500 py-2 text-xs font-extrabold text-white shadow-sm shadow-cyan-500/20 transition active:scale-95"
                 >
                   <Phone className="h-3.5 w-3.5" />
@@ -278,6 +301,24 @@ export default function HomeConnect({
         </div>
       </div>
 
+      {directCall && (
+        <LiveCallRoom
+          roomId={directCall.roomId}
+          userId={me.id}
+          userName={me.name}
+          callType="voice"
+          receiverId={directCall.target.id}
+          isCaller={true}
+          onCoinsDeducted={onProfileUpdated}
+          onLeave={() => {
+            if (directCall.sessionId) {
+              supabase.from('call_sessions').update({ status: 'ended' }).eq('id', directCall.sessionId);
+            }
+            setDirectCall(null);
+            onProfileUpdated();
+          }}
+        />
+      )}
       {activeRoom && inDirectRoom && (
         <LiveCallRoom
           roomId={`home-room-${activeRoom.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
