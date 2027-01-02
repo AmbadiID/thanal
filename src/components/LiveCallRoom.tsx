@@ -18,7 +18,9 @@ const ICE_SERVERS: RTCConfiguration = {
     { urls: "stun:https://google.com" },
     { urls: "stun:stun.relay.metered.ca:80" },
     { urls: "turn:global.relay.metered.ca:80", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
-    { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }
+    { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
+    { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
+    { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }
   ]
 };
 
