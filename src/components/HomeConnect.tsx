@@ -30,13 +30,16 @@ export default function HomeConnect({
   const [claimMsg, setClaimMsg] = useState<string | null>(null);
   const [directCall, setDirectCall] = useState<{ roomId: string; sessionId?: string; target: ExtendedProfile } | null>(null);
 
-  async function startDirectVoiceCall(target: ExtendedProfile) {
+  function startDirectVoiceCall(target: ExtendedProfile) {
     if (isMan && (me.coins ?? 0) < 2) {
       onOpenWallet();
       return;
     }
     const roomId = `call-${me.id}-${target.id}-${Date.now()}`;
-    const { data: sess } = await supabase
+    // Open call screen IMMEDIATELY (0ms delay - never hangs)
+    setDirectCall({ roomId, target });
+    // Send ringing notification in background
+    supabase
       .from('call_sessions')
       .insert({
         caller_id: me.id,
@@ -46,10 +49,13 @@ export default function HomeConnect({
         room_id: roomId,
         status: 'ringing',
       })
-      .select()
-      .maybeSingle();
-
-    setDirectCall({ roomId, sessionId: sess?.id, target });
+      .select('id')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data?.id) {
+          setDirectCall((prev) => (prev && prev.roomId === roomId ? { ...prev, sessionId: data.id } : prev));
+        }
+      });
   }
   const [timeLeft, setTimeLeft] = useState<string | null>(null);
   const [activeRoom, setActiveRoom] = useState<string | null>(null);
