@@ -108,3 +108,5 @@
   background-size: 350% 350%;
   animation: thanalMovingBg 12s ease infinite;
 }
+
+.thanal-animated-bg { animation: none !important; background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 100%) !important; }

@@ -26,8 +26,15 @@ type IncomingCall = { id: string; caller_name: string; call_type: 'voice' | 'vid
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
-  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 3800); return () => clearTimeout(t); }, []);
+  const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem("thanal_splashed"));
+  useEffect(() => {
+    if (!showSplash) return;
+    const t = setTimeout(() => {
+      sessionStorage.setItem("thanal_splashed", "1");
+      setShowSplash(false);
+    }, 2200);
+    return () => clearTimeout(t);
+  }, [showSplash]);
   const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
   const [tab, setTab] = useState<Tab>('home');
   const [activeChat, setActiveChat] = useState<MatchWithProfile | null>(null);
@@ -299,7 +306,7 @@ export default function App() {
       </div>
     </div>
   );
-  if (!authReady || loading) return <Spinner label="Loading…" />;
+  if (!authReady || (session && loading && !profile)) return <Spinner label="Loading…" />;
   if (!session) return <Auth onSignedIn={() => supabase.auth.getSession().then(({ data }) => setSession(data.session))} />;
   if (!profile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={null} onDone={refreshProfile} />;
 
