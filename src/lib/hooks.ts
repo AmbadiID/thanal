@@ -31,7 +31,7 @@ export function saveProfileLocally(p: Profile | null, userId?: string) {
 
 export function useProfile(userId: string | undefined) {
   const [profile, setProfileState] = useState<Profile | null>(() => getSavedProfile(userId));
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => (userId ? !getSavedProfile(userId) : false));
 
   const setProfile = (p: Profile | null) => {
     setProfileState(p);
@@ -52,6 +52,11 @@ export function useProfile(userId: string | undefined) {
       setLoading(true);
     }
 
+    // Failsafe timeout: NEVER let spinner hang for more than 2.5 seconds
+    const timer = setTimeout(() => {
+      if (active) setLoading(false);
+    }, 2500);
+
     supabase
       .from("profiles")
       .select("*")
@@ -59,6 +64,7 @@ export function useProfile(userId: string | undefined) {
       .maybeSingle()
       .then(({ data, error }) => {
         if (!active) return;
+        clearTimeout(timer);
         if (!error && data) {
           setProfile(data as Profile);
         }
@@ -67,6 +73,7 @@ export function useProfile(userId: string | undefined) {
 
     return () => {
       active = false;
+      clearTimeout(timer);
     };
   }, [userId]);
 

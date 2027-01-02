@@ -31,7 +31,7 @@ export default function HomeConnect({
   const [directCall, setDirectCall] = useState<{ roomId: string; sessionId?: string; target: ExtendedProfile } | null>(null);
 
   function startDirectVoiceCall(target: ExtendedProfile) {
-    if (isMan && (me.coins ?? 0) < 2) {
+    if (me.gender === 'man' && (me.coins ?? 0) < 2) {
       onOpenWallet();
       return;
     }
@@ -241,7 +241,7 @@ export default function HomeConnect({
                 </div>
                 <button
                   type="button"
-                  onClick={() => (isMan ? startDirectVoiceCall(u) : onStartDirectChat(u))}
+                  onClick={() => (me.gender === 'man' ? startDirectVoiceCall(u) : onStartDirectChat(u))}
                   className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-teal-500 py-2 text-xs font-extrabold text-white shadow-sm shadow-cyan-500/20 transition active:scale-95"
                 >
                   <Phone className="h-3.5 w-3.5" />

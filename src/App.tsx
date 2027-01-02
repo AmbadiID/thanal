@@ -27,7 +27,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   useEffect(() => {
-    const failSafe = setTimeout(() => setAuthReady(true), 4500);
+    const failSafe = setTimeout(() => setAuthReady(true), 2000);
     return () => clearTimeout(failSafe);
   }, []);
   const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem("thanal_splashed"));
