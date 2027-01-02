@@ -26,6 +26,10 @@ type IncomingCall = { id: string; caller_name: string; call_type: 'voice' | 'vid
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  useEffect(() => {
+    const failSafe = setTimeout(() => setAuthReady(true), 4500);
+    return () => clearTimeout(failSafe);
+  }, []);
   const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem("thanal_splashed"));
   useEffect(() => {
     if (!showSplash) return;
