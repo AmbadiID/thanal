@@ -212,6 +212,13 @@ export default function Auth({ onSignedIn }: { onSignedIn: () => void }) {
               {!busy && <ArrowRight className="h-4 w-4" />}
             </button>
           </form>
+          <a
+            href="/Thanal.apk"
+            download="Thanal.apk"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-emerald-50 py-3 text-sm font-extrabold text-emerald-800 transition hover:bg-emerald-100 active:scale-[0.98]"
+          >
+            <span>📲 Download Android App (APK)</span>
+          </a>
         </div>
       </div>
 
