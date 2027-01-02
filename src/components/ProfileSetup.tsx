@@ -166,7 +166,7 @@ export default function ProfileSetup({
   userId: string;
   email: string;
   existing: Profile | null;
-  onDone: () => void;
+  onDone: (saved?: Profile) => void;
   onOpenWallet?: () => void;
 }) {
   const [isEditing, setIsEditing] = useState(!existing);
@@ -241,13 +241,16 @@ export default function ProfileSetup({
         interests,
         photo_url: photoUrl || getAnimatedAvatar(name.trim(), gender),
       };
-      const { error } = await supabase
+      const { data: savedData, error } = await supabase
         .from('profiles')
         .upsert(payload, { onConflict: 'id' })
         .select()
         .maybeSingle();
       if (error) throw error;
-      if (existing) setIsEditing(false); else onDone();
+      const finalProf = savedData || payload;
+      try { localStorage.setItem(`thanal_prof_${userId}`, JSON.stringify(finalProf)); } catch {}
+      if (existing) setIsEditing(false);
+      onDone(finalProf as any);
     } catch (err) {
       setErrors({
         form: JSON.stringify(err) + ' - ' + String(err),

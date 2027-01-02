@@ -97,7 +97,11 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  const refreshProfile = useCallback(() => {
+  const refreshProfile = useCallback((saved?: Profile) => {
+    if (saved && saved.id) {
+      setProfile(saved);
+      return;
+    }
     if (!session?.user?.id) return;
     supabase.from('profiles').select('*').eq('id', session.user.id).maybeSingle().then(({ data }) => { if (data) setProfile(data as Profile); });
   }, [session?.user?.id, setProfile]);
@@ -357,7 +361,7 @@ export default function App() {
             {tab === 'matches' && <Matches me={profile} onOpenChat={setActiveChat} onFindMate={() => setTab("discover")} onInvite={handleShareApp} />}
             {tab === 'clubs' && <ClubsAndGames me={profile} onJoinRandom={() => setTab('home')} onProfileUpdated={refreshProfile} />}
             {tab === 'recents' && <Recents me={profile} onlineIds={onlineUsers} onRandomConnect={() => setTab('home')} onOpenChat={setActiveChat} />}
-            {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onOpenWallet={() => setShowWallet(true)} onDone={() => { refreshProfile(); setTab('home'); }} />}
+            {tab === 'profile' && <ProfileSetup userId={session.user.id} email={session.user.email ?? ''} existing={profile} onOpenWallet={() => setShowWallet(true)} onDone={(s) => { refreshProfile(s); setTab('home'); }} />}
             {tab === 'profile' && (
               <div className="mt-4 text-center">
                 <button

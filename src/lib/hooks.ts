@@ -50,8 +50,8 @@ export function useProfile(userId: string | undefined) {
       .maybeSingle()
       .then(({ data, error }) => {
         if (!active) return;
-        if (!error) {
-          setProfile(data as Profile | null);
+        if (!error && data) {
+          setProfile(data as Profile);
         }
         setLoading(false);
       });
