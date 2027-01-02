@@ -132,8 +132,18 @@ export const LiveSelfieVerification: React.FC<LiveSelfieVerificationProps> = ({
             const savedDescriptor = new Float32Array(record.face_descriptor);
             const distance = faceapi.euclideanDistance(detection.descriptor, savedDescriptor);
             if (distance < 0.45) {
-              setError('ഈ മുഖം ഉപയോഗിച്ച് മറ്റൊരു അക്കൗണ്ട് നിലവിലുണ്ട്. ഒരാൾക്ക് ഒരു അക്കൗണ്ട് മാത്രമേ അനുവദിക്കൂ.');
+              const msg = "ഈ മുഖം ഉപയോഗിച്ച് മറ്റൊരു അക്കൗണ്ട് നിലവിലുണ്ട്. ഒരാൾക്ക് ഒരു അക്കൗണ്ട് മാത്രമേ അനുവദിക്കൂ.";
+              setError(msg);
               setProcessing(false);
+              setTimeout(async () => {
+                alert(msg);
+                try {
+                  localStorage.removeItem("thanal_last_profile");
+                  if (userId) localStorage.removeItem(`thanal_prof_${userId}`);
+                } catch {}
+                await supabase.auth.signOut();
+                window.location.href = "/";
+              }, 1200);
               return;
             }
           }
