@@ -45,6 +45,7 @@ export default function App() {
   const [showWallet, setShowWallet] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [incomingCall, setIncomingCall] = useState<IncomingCall | null>(null);
+  const [incomingMsg, setIncomingMsg] = useState<{ senderId: string; senderName: string; text: string; matchId: string } | null>(null);
 
   useEffect(() => {
     if (!incomingCall) return;
@@ -153,6 +154,52 @@ export default function App() {
     });
     return () => { supabase.removeChannel(ch); };
   }, [profile?.id]);
+
+
+  useEffect(() => {
+    if (!profile?.id) return;
+    const playMsgTone = () => {
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch {}
+    };
+
+    const msgCh = supabase.channel(`global-msg-${profile.id}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async (payload) => {
+        const m = payload.new as { id: string; sender_id: string; receiver_id?: string; match_id?: string; content?: string; text?: string };
+        if (!m || m.sender_id === profile.id) return;
+        const isForMe = m.receiver_id === profile.id || (m.match_id && m.match_id.includes(profile.id));
+        if (!isForMe) return;
+        if (activeChat && (activeChat.id === m.match_id || activeChat.profile?.id === m.sender_id)) return;
+
+        const { data: senderProf } = await supabase.from('profiles').select('*').eq('id', m.sender_id).maybeSingle();
+        const sName = senderProf?.name || 'New Message';
+        const bodyText = m.content || m.text || 'നിങ്ങൾക്ക് ഒരു പുതിയ സന്ദേശം വന്നിട്ടുണ്ട്';
+
+        playMsgTone();
+        setIncomingMsg({ senderId: m.sender_id, senderName: sName, text: bodyText, matchId: m.match_id || `direct-${profile.id}-${m.sender_id}` });
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(`💬 ${sName}`, { body: bodyText });
+        }
+        setTimeout(() => setIncomingMsg((prev) => (prev?.senderId === m.sender_id ? null : prev)), 6000);
+      })
+      .subscribe();
+
+    return () => { supabase.removeChannel(msgCh); };
+  }, [profile?.id, activeChat]);
 
   function handleShareApp() {
     const code = (profile as ExtendedProfile | null)?.referral_code || '';
@@ -323,12 +370,29 @@ export default function App() {
 
   return (
     <div className="mx-auto flex h-dvh max-w-lg flex-col thanal-animated-bg">
+      {incomingMsg && (
+        <div
+          onClick={async () => {
+            const msg = incomingMsg;
+            setIncomingMsg(null);
+            const { data: sp } = await supabase.from('profiles').select('*').eq('id', msg.senderId).maybeSingle();
+            if (sp) handleDirectChat(sp as ExtendedProfile);
+          }}
+          className="fixed top-3 left-1/2 z-50 flex w-[92%] max-w-md -translate-x-1/2 cursor-pointer items-center justify-between rounded-2xl bg-slate-900/95 px-4 py-3 text-white shadow-xl ring-1 ring-emerald-400/50"
+        >
+          <div className="min-w-0 flex-1 pr-2">
+            <p className="text-xs font-extrabold text-emerald-400">💬 {incomingMsg.senderName}</p>
+            <p className="truncate text-xs text-slate-200">{incomingMsg.text}</p>
+          </div>
+          <span className="rounded-full bg-emerald-500 px-2.5 py-1 text-[10px] font-bold text-white">Reply</span>
+        </div>
+      )}
       {incomingCall && !joinedCall && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-slate-900/95 p-8 text-white">
           <div className="mt-16 text-center"><span className="rounded-full bg-emerald-500/20 px-4 py-1 text-xs font-bold text-emerald-300">Incoming {incomingCall.call_type} call...</span><h2 className="mt-6 text-3xl font-black">{incomingCall.caller_name}</h2></div>
           <div className="mb-12 flex gap-8">
             <button onClick={() => { supabase.from('call_sessions').update({ status: 'rejected' }).eq('id', incomingCall.id); setIncomingCall(null); }} className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600"><PhoneOff className="h-7 w-7" /></button>
-            <button onClick={() => { supabase.from('call_sessions').update({ status: 'accepted' }).eq('id', incomingCall.id); setJoinedCall(incomingCall); setIncomingCall(null); }} className="flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-emerald-500"><PhoneIncoming className="h-7 w-7" /></button>
+            <button onClick={async () => { const c = incomingCall; setJoinedCall(c); setIncomingCall(null); await supabase.from('call_sessions').update({ status: 'accepted' }).eq('id', c.id); }} className="flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-emerald-500"><PhoneIncoming className="h-7 w-7" /></button>
           </div>
         </div>
       )}
@@ -338,6 +402,7 @@ export default function App() {
           userId={ext.id}
           userName={ext.name}
           callType={joinedCall.call_type}
+          isCaller={false}
           onLeave={() => {
             supabase.from('call_sessions').update({ status: 'ended' }).eq('id', joinedCall.id);
             setJoinedCall(null);
