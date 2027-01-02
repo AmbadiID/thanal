@@ -25,7 +25,12 @@ export default function HomeConnect({
   onOpenWallet: () => void;
   onStartDirectChat: (targetUser: ExtendedProfile) => void;
 }) {
-  const [onlineUsers, setOnlineUsers] = useState<ExtendedProfile[]>([]);
+  const [onlineUsers, setOnlineUsers] = useState<ExtendedProfile[]>(() => {
+    try {
+      const c = localStorage.getItem("thanal_cached_users");
+      return c ? JSON.parse(c) : [];
+    } catch { return []; }
+  });
   const [claiming, setClaiming] = useState(false);
   const [claimMsg, setClaimMsg] = useState<string | null>(null);
   const [directCall, setDirectCall] = useState<{ roomId: string; sessionId?: string; target: ExtendedProfile } | null>(null);
@@ -86,7 +91,10 @@ export default function HomeConnect({
         .order('created_at', { ascending: false })
         .limit(20)
         .then(({ data }) => {
-          if (data) setOnlineUsers(data as ExtendedProfile[]);
+          if (data && data.length > 0) {
+            setOnlineUsers(data as ExtendedProfile[]);
+            try { localStorage.setItem("thanal_cached_users", JSON.stringify(data)); } catch {}
+          }
         });
     };
 
