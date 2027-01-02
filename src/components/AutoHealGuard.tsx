@@ -8,31 +8,27 @@ export class AutoHealGuard extends Component<Props, State> {
     super(props);
     this.state = { hasError: false };
   }
-
   static getDerivedStateFromError(): State {
     return { hasError: true };
   }
-
   componentDidCatch() {
     const now = Date.now();
     const lastHeal = Number(sessionStorage.getItem("thanal_last_heal") || "0");
-    if (now - lastHeal > 8000) {
+    if (now - lastHeal > 6000) {
       sessionStorage.setItem("thanal_last_heal", String(now));
       try {
         Object.keys(sessionStorage).forEach((k) => {
           if (k !== "thanal_last_heal" && k !== "thanal_splashed") sessionStorage.removeItem(k);
         });
       } catch {}
-      setTimeout(() => window.location.reload(), 400);
+      setTimeout(() => window.location.reload(), 300);
     }
   }
-
   render() {
     if (this.state.hasError) {
       return (
         <div className="flex h-dvh flex-col items-center justify-center bg-emerald-50 p-6 text-center">
-          <div className="h-9 w-9 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
-          <p className="mt-3 text-sm font-bold text-emerald-800">തണൽ ലോഡ് ചെയ്യുന്നു...</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent" />
         </div>
       );
     }
