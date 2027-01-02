@@ -85,6 +85,8 @@ export default function App() {
   }, [incomingCall]);
   const [joinedCall, setJoinedCall] = useState<IncomingCall | null>(null);
   const { profile, loading, setProfile } = useProfile(session?.user?.id);
+  const [profileTimeout, setProfileTimeout] = useState(false);
+  useEffect(() => { if (!session) { setProfileTimeout(false); return; } const t = setTimeout(() => setProfileTimeout(true), 2500); return () => clearTimeout(t); }, [session]);
 
   useEffect(() => {
     if (window.location.search.includes('code=') || (window.location.hash && window.location.hash.includes('access_token'))) {
@@ -361,7 +363,7 @@ export default function App() {
       </div>
     </div>
   );
-  if (!authReady || (session && loading && !profile)) return <Spinner label="Loading…" />;
+  if (!authReady || (session && loading && !profile && !profileTimeout)) return <Spinner label="Loading…" />;
   if (!session) return <Auth onSignedIn={() => supabase.auth.getSession().then(({ data }) => setSession(data.session))} />;
   if (!profile) return <ProfileSetup userId={session.user.id} email={session.user.email ?? ""} existing={null} onDone={refreshProfile} />;
 
