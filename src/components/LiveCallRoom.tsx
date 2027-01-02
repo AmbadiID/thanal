@@ -13,7 +13,18 @@ interface LiveCallRoomProps {
   onLeave: () => void;
 }
 
-const ICE_SERVERS = { iceServers: [{ urls: "stun:stun.relay.metered.ca:80" }, { urls: "turn:global.relay.metered.ca:80", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }, { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }] };
+const ICE_SERVERS: RTCConfiguration = {
+  iceCandidatePoolSize: 10,
+  iceServers: [
+    { urls: "stun:https://google.com" },
+    { urls: "stun:https://google.com" },
+    { urls: "stun:stun.relay.metered.ca:80" },
+    { urls: "turn:global.relay.metered.ca:80", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
+    { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
+    { urls: "turn:global.relay.metered.ca:443", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" },
+    { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "a673c6c4f10f41c8bf38128a", credential: "iUA26EO/trcoMlR7" }
+  ]
+};
 
 export default function LiveCallRoom({ roomId, userId, userName, callType, receiverId, isCaller, onCoinsDeducted, onLeave }: LiveCallRoomProps) {
   const deductedRef = useRef(false);
@@ -31,6 +42,7 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
   const localStreamRef = useRef<MediaStream | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
   const channelRef = useRef<any>(null);
+  const connectedRef = useRef(false);
 
   const isVideo = callType === 'video';
   const intervalSec = isVideo ? 15 : 10;
@@ -38,8 +50,9 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
   const coinCost = isVideo ? 6 : 2;
 
   const cleanupAndLeave = () => {
-    localStreamRef.current?.getTracks().forEach((t) => t.stop());
-    pcRef.current?.close();
+    try { localStreamRef.current?.getTracks().forEach((t) => t.stop()); } catch {}
+    try { pcRef.current?.close(); } catch {}
+    try { if (channelRef.current) supabase.removeChannel(channelRef.current); } catch {}
     onLeave();
   };
 
@@ -52,17 +65,46 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
 
   useEffect(() => {
     let active = true;
+    connectedRef.current = false;
     const pc = new RTCPeerConnection(ICE_SERVERS);
     pcRef.current = pc;
+    const pendingCandidates: RTCIceCandidateInit[] = [];
+    let makingOffer = false;
+    let readyPingTimer: any = null;
+    let disconnectTimer: any = null;
+
     const channel = supabase.channel(`webrtc-room-${roomId}`, { config: { broadcast: { self: false } } });
     channelRef.current = channel;
 
-    pc.onicecandidate = (e) => {
-      if (e.candidate) channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, candidate: e.candidate } });
+    const sendSignal = (payload: any) => {
+      if (!active) return;
+      channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, ...payload } }).catch(() => {});
     };
+
+    const makeOffer = async () => {
+      if (makingOffer || pc.signalingState !== 'stable') return;
+      try {
+        makingOffer = true;
+        const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: isVideo });
+        if (pc.signalingState !== 'stable') return;
+        await pc.setLocalDescription(offer);
+        sendSignal({ sdp: pc.localDescription });
+      } catch (e) {
+        console.warn('Offer error:', e);
+      } finally {
+        makingOffer = false;
+      }
+    };
+
+    pc.onicecandidate = (e) => {
+      if (e.candidate) sendSignal({ candidate: e.candidate.toJSON() });
+    };
+
     pc.ontrack = (e) => {
       const [remoteStream] = e.streams;
       if (!remoteStream) return;
+      connectedRef.current = true;
+      if (readyPingTimer) clearInterval(readyPingTimer);
       setStatusText('Connected • Live');
       if (isCaller && receiverId && !deductedRef.current) {
         deductedRef.current = true;
@@ -71,16 +113,30 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
       if (remoteVideoRef.current) { remoteVideoRef.current.srcObject = remoteStream; remoteVideoRef.current.play().catch(() => {}); }
       if (remoteAudioRef.current) { remoteAudioRef.current.srcObject = remoteStream; remoteAudioRef.current.play().catch(() => {}); }
     };
+
     pc.onconnectionstatechange = () => {
-      if (pc.connectionState === 'connected') setStatusText('Connected • Live');
-      if (pc.connectionState === 'disconnected' || pc.connectionState === 'closed' || pc.connectionState === 'failed') {
-        cleanupAndLeave();
+      if (pc.connectionState === 'connected') {
+        connectedRef.current = true;
+        if (disconnectTimer) clearTimeout(disconnectTimer);
+        if (readyPingTimer) clearInterval(readyPingTimer);
+        setStatusText('Connected • Live');
+      } else if (pc.connectionState === 'disconnected') {
+        setStatusText('Reconnecting...');
+        try { pc.restartIce(); } catch {}
+        disconnectTimer = setTimeout(() => {
+          if (pc.connectionState !== 'connected' && active) cleanupAndLeave();
+        }, 7000);
+      } else if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+        if (active) cleanupAndLeave();
       }
     };
 
     (async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo ? { facingMode: 'user' } : false });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: isVideo ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false
+        });
         if (!active) { stream.getTracks().forEach((t) => t.stop()); return; }
         localStreamRef.current = stream;
         if (localVideoRef.current) localVideoRef.current.srcObject = stream;
@@ -90,31 +146,60 @@ export default function LiveCallRoom({ roomId, userId, userName, callType, recei
       }
 
       channel.on('broadcast', { event: 'signal' }, async ({ payload }) => {
-        if (!payload || payload.sender === userId) return;
+        if (!payload || payload.sender === userId || !active) return;
         if (payload.hangup) {
           cleanupAndLeave();
           return;
         }
         try {
           if (payload.ready) {
-            const offer = await pc.createOffer();
-            await pc.setLocalDescription(offer);
-            channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, sdp: pc.localDescription } });
+            // Deterministic role: caller initiates offer, receiver replies with ready-ack
+            if (isCaller || userId > payload.sender) {
+              await makeOffer();
+            } else {
+              sendSignal({ readyAck: true });
+            }
+          } else if (payload.readyAck) {
+            await makeOffer();
           } else if (payload.sdp) {
-            await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));
-            if (payload.sdp.type === 'offer') {
+            const desc = new RTCSessionDescription(payload.sdp);
+            // Handle glare safely
+            if (desc.type === 'offer' && pc.signalingState !== 'stable') {
+              if (isCaller || userId > payload.sender) return;
+              await pc.setLocalDescription({ type: 'rollback' });
+            }
+            await pc.setRemoteDescription(desc);
+            while (pendingCandidates.length > 0) {
+              const cand = pendingCandidates.shift();
+              if (cand) await pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+            }
+            if (desc.type === 'offer') {
               const answer = await pc.createAnswer();
               await pc.setLocalDescription(answer);
-              channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, sdp: pc.localDescription } });
+              sendSignal({ sdp: pc.localDescription });
             }
           } else if (payload.candidate) {
-            await pc.addIceCandidate(new RTCIceCandidate(payload.candidate));
+            if (pc.remoteDescription && pc.remoteDescription.type) {
+              await pc.addIceCandidate(new RTCIceCandidate(payload.candidate)).catch(() => {});
+            } else {
+              pendingCandidates.push(payload.candidate);
+            }
           }
-        } catch {}
+        } catch (err) {
+          console.warn('WebRTC signal error:', err);
+        }
       }).subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
+        if (status === 'SUBSCRIBED' && active) {
           setStatusText('Waiting for partner...');
-          channel.send({ type: 'broadcast', event: 'signal', payload: { sender: userId, ready: true } });
+          sendSignal({ ready: true });
+          // Retry handshake every 1.5s until connected so signal is NEVER missed
+          readyPingTimer = setInterval(() => {
+            if (!connectedRef.current && active) {
+              sendSignal({ ready: true });
+            } else if (readyPingTimer) {
+              clearInterval(readyPingTimer);
+            }
+          }, 1500);
         }
       });
     })();
